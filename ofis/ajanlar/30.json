@@ -6,7 +6,13 @@
   "hayvan": "🦢",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:20:10.470Z",
-  "teslimler": [],
+  "guncelleme": "2026-12-04T17:28:32.675Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:28:32.675Z",
+      "is": "K1 kod incelemesi (bulmaca/, oynanis/, dil.ts): onay; T5 derinliği için koşullu",
+      "rapor": "ofis/raporlar/inceleme/2026-12-04-k1.md"
+    }
+  ],
   "dinleniyor": false
 }
