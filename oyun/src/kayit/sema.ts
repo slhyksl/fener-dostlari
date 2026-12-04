@@ -102,7 +102,10 @@ export interface KayitV1 {
   sonSurumGoruldu: string | null;
 }
 
-/** Günde sınırlı bir hakkın sayacı. `gun`: meta katmanının yerel gün numarası (YYYYAAGG, `meta/ekonomi.ts gunNo`). */
+/**
+ * Günde sınırlı bir hakkın sayacı. `gun`: meta katmanının yerel gün numarası (YYYYAAGG, `meta/ekonomi.ts gunNo`).
+ * İstisna: `gunlukHediye*` haklarında `gun` UTC gün numarasıdır (`meta/odul.ts gunNoUtc`).
+ */
 export interface GunlukHak {
   gun: number | null;
   sayi: number;
@@ -127,6 +130,10 @@ export interface KayitV2 extends Omit<KayitV1, 'surum' | 'seriler'> {
   gunlukHaklar: {
     seriKurtarma: GunlukHak;
     yardimEli: GunlukHak;
+    /** Bedava günlük hediye (`gun`: UTC). V2 içinde sonradan eklendi; eski V2 kayıtlarında `kayitTamamla` doldurur. */
+    gunlukHediye: GunlukHak;
+    /** Reklamla ek günlük hediye (`gun`: UTC). */
+    gunlukHediyeReklam: GunlukHak;
   };
   /** Gelir durumu (Ajan 21, `gelir/durum.ts`): reklam sayaçları, verilen işlem kimlikleri, kalıcı haklar. */
   gelir: GelirDurumu;
@@ -184,7 +191,12 @@ export function yeniKayit(simdi: Date = new Date()): Kayit {
     basarimlar: { acilan: {}, sayaclar: {} },
     gorevler: { gun: null, liste: [] },
     sonSurumGoruldu: null,
-    gunlukHaklar: { seriKurtarma: { gun: null, sayi: 0 }, yardimEli: { gun: null, sayi: 0 } },
+    gunlukHaklar: {
+      seriKurtarma: { gun: null, sayi: 0 },
+      yardimEli: { gun: null, sayi: 0 },
+      gunlukHediye: { gun: null, sayi: 0 },
+      gunlukHediyeReklam: { gun: null, sayi: 0 },
+    },
     gelir: yeniGelirDurumu(),
     kozmetik: { sahip: [] },
   };
@@ -209,17 +221,39 @@ function eksikleriDoldur(hedef: Nesne, varsayilan: Nesne): void {
   }
 }
 
+/** Bir `GunlukHak` değeri biçimce geçerli mi (kayitDenetle ile aynı ölçüt). */
+function gecerliHak(v: unknown): boolean {
+  return (
+    nesneMi(v) &&
+    (v.gun === null || (typeof v.gun === 'number' && Number.isFinite(v.gun))) &&
+    typeof v.sayi === 'number' &&
+    Number.isFinite(v.sayi) &&
+    v.sayi >= 0
+  );
+}
+
 /**
  * Eksik alanları varsayılanla doldurur (yerinde). Bilinmeyen alanlara dokunmaz,
- * var olan değerleri değiştirmez. Kimlik eksikse yeni kimlik üretir.
+ * var olan değerleri değiştirmez (bozuk hediye hakları hariç: varsayılana düşer). Kimlik eksikse yeni kimlik üretir.
  */
 export function kayitTamamla(ham: Nesne, simdi: Date = new Date()): Nesne {
   eksikleriDoldur(ham, yeniKayit(simdi) as unknown as Nesne);
   // Gelir alanı Ajan 21'in hoşgörülü okuyucusundan geçer: bozuk alt alanlar varsayılana düşer,
   // geçerli sahiplikler ve işlem kimlikleri korunur, bilinmeyen alt alanlar kalır.
   ham.gelir = { ...(nesneMi(ham.gelir) ? ham.gelir : {}), ...gelirDurumuOku(ham.gelir) };
+  // Hediye hakları V2'ye sonradan girdi; şemadan önce meta katmanı bunları denetimsiz yazıyordu.
+  // Bozuk bir değer bütün kaydı geçersiz kılmasın: varsayılana (alınmadı) düşer.
+  const gh = ham.gunlukHaklar;
+  if (nesneMi(gh)) {
+    for (const ad of ['gunlukHediye', 'gunlukHediyeReklam'] as const) {
+      if (!gecerliHak(gh[ad])) gh[ad] = { gun: null, sayi: 0 };
+    }
+  }
   return ham;
 }
+
+/** `gunlukHaklar` içindeki bütün haklar (denetim sırası). */
+export const GUNLUK_HAK_ADLARI = ['seriKurtarma', 'yardimEli', 'gunlukHediye', 'gunlukHediyeReklam'] as const;
 
 const sayiMi = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
 const metinMi = (x: unknown): x is string => typeof x === 'string';
@@ -327,9 +361,9 @@ export function kayitDenetle(x: unknown): string[] {
 
   const gh = x.gunlukHaklar;
   if (nesneMi(gh)) {
-    for (const ad of ['seriKurtarma', 'yardimEli'] as const) {
+    for (const ad of GUNLUK_HAK_ADLARI) {
       const v = gh[ad];
-      bak(nesneMi(v) && (v.gun === null || sayiMi(v.gun)) && sayiMi(v.sayi) && v.sayi >= 0, `gunlukHaklar.${ad}`);
+      bak(gecerliHak(v), `gunlukHaklar.${ad}`);
     }
   } else h.push('gunlukHaklar');
 

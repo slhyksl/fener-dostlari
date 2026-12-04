@@ -27,6 +27,7 @@ Anahtarlar: `kayit` (ana), `kayit.yedek.0..2` (döner yedek, her başarılı yaz
 `sema.ts` → `KayitV2` (`Kayit`). V1'e göre yeni alanlar:
 - `seriler.kusursuz.kayip` — kaybedilen Kusursuz Seri sayacı (kurtarma teklifi; 0 = yok).
 - `gunlukHaklar.seriKurtarma` / `gunlukHaklar.yardimEli` — `{ gun: YYYYAAGG sayı | null, sayi }` (meta `gunNo`).
+- `gunlukHaklar.gunlukHediye` / `gunlukHaklar.gunlukHediyeReklam` — aynı biçim, ama `gun` **UTC** (meta `gunNoUtc`). V2 içinde sonradan eklendi (sürüm artmadı): alanı olmayan kayıtta `kayitTamamla` varsayılanı doldurur, bozuk değer kaydı reddettirmez, varsayılana düşer.
 - `gelir` — `GelirDurumu` (`gelir/durum.ts`, Ajan 21): reklam sayaçları, verilen işlem kimlikleri, kalıcı haklar.
   Yüklemede `gelirDurumuOku` süzgecinden geçer: bozuk alt alan varsayılana düşer, kayıt bozuk sayılmaz.
 - `kozmetik.sahip` — sahip olunan kozmetik kimlikleri; `kozmetikEkle(k, ids)` ile eşgüçlü eklenir.

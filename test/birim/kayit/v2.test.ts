@@ -76,7 +76,12 @@ describe('V2 şeması', () => {
     expect(k.surum).toBe(2);
     expect(kayitDenetle(k)).toEqual([]);
     expect(k.seriler.kusursuz.kayip).toBe(0);
-    expect(k.gunlukHaklar).toEqual({ seriKurtarma: { gun: null, sayi: 0 }, yardimEli: { gun: null, sayi: 0 } });
+    expect(k.gunlukHaklar).toEqual({
+      seriKurtarma: { gun: null, sayi: 0 },
+      yardimEli: { gun: null, sayi: 0 },
+      gunlukHediye: { gun: null, sayi: 0 },
+      gunlukHediyeReklam: { gun: null, sayi: 0 },
+    });
     expect(k.gelir).toEqual(yeniGelirDurumu());
     expect(k.kozmetik).toEqual({ sahip: [] });
   });
@@ -115,6 +120,9 @@ describe('V1 → V2 geçişi', () => {
     expect(k.gunlukHaklar).toEqual({
       seriKurtarma: { gun: 20261203, sayi: 2 },
       yardimEli: { gun: 20261202, sayi: 1 },
+      // V1 hediye taşımaz: varsayılan "alınmadı".
+      gunlukHediye: { gun: null, sayi: 0 },
+      gunlukHediyeReklam: { gun: null, sayi: 0 },
     });
     // meta.* anahtarları taşındı; diğer sayaçlar yerinde
     for (const a of Object.values(V1_META_SAYACLARI)) expect(k.basarimlar.sayaclar).not.toHaveProperty(a);

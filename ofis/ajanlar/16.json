@@ -5,9 +5,14 @@
   "oda": "Mühendislik Odası",
   "hayvan": "🐢",
   "durum": "inceleniyor",
-  "is": "KayitV2 (meta alanları, gelir, kozmetik)",
-  "guncelleme": "2026-12-04T18:11:21.626Z",
+  "is": "V2 günlük hediye hakları",
+  "guncelleme": "2026-12-04T18:39:26.418Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T18:39:26.418Z",
+      "is": "V2 günlük hediye hakları",
+      "ozet": "gunlukHaklar.gunlukHediye/gunlukHediyeReklam V2 tipine, yeniKayit varsayılanına, kayitDenetle denetimine eklendi; sürüm artmadı, eski V2 kaydı açılır; bozuk hediye değeri varsayılana düşer; odul.ts dönüşümü kaldırıldı; 7 yeni test (yedek dahil)"
+    },
     {
       "zaman": "2026-12-04T18:11:21.626Z",
       "is": "KayitV2 (meta alanları, gelir, kozmetik)",

@@ -28,15 +28,14 @@ export function ipucuEkle(k: Kayit, n: number): number {
 
 /**
  * Günlük hediye hakları `kayit.gunlukHaklar.gunlukHediye` ve `.gunlukHediyeReklam` içinde (`gun`: UTC gunNoUtc).
- * Kayıt şeması bu alanları henüz varsayılanla doldurmuyor (Ajan 16'ya istek): yoksa "hiç alınmadı" sayılır.
- * `kayitTamamla` bilinmeyen alanlara dokunmadığından eski ve yeni kayıtta değer korunur.
+ * Kayıt şeması (V2) bu alanları varsayılanla doldurur ve denetler; bellekte bozulmuş bir değer yine de
+ * "hiç alınmadı" sayılır ve onarılır.
  */
-type HediyeHaklari = Kayit['gunlukHaklar'] & { gunlukHediye?: GunlukHak; gunlukHediyeReklam?: GunlukHak };
 type HediyeAdi = 'gunlukHediye' | 'gunlukHediyeReklam';
 
 function hak(k: Kayit, ad: HediyeAdi): GunlukHak {
-  const h = k.gunlukHaklar as HediyeHaklari;
-  const v = h[ad];
+  const h = k.gunlukHaklar;
+  const v = h[ad] as GunlukHak | undefined;
   if (v && (v.gun === null || typeof v.gun === 'number') && typeof v.sayi === 'number') return v;
   const yeni: GunlukHak = { gun: null, sayi: 0 };
   h[ad] = yeni;
@@ -44,7 +43,7 @@ function hak(k: Kayit, ad: HediyeAdi): GunlukHak {
 }
 
 const bugunAlindi = (k: Kayit, ad: HediyeAdi, gun: number): boolean => {
-  const h = (k.gunlukHaklar as HediyeHaklari)[ad];
+  const h = k.gunlukHaklar[ad] as GunlukHak | undefined;
   return !!h && h.gun === gun && h.sayi > 0;
 };
 

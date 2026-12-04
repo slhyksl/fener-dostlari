@@ -12,3 +12,5 @@ Fark: bu iki hakta `gun` **UTC** gün numarasıdır (`meta/odul.ts gunNoUtc`, YY
 3. `GunlukHak.gun` belgesine "gunlukHediye* UTC" notu.
 
 Şimdilik meta alanı kendisi yaratır ve yoksa "alınmadı" sayar; `kayitTamamla` bilinmeyen alana dokunmadığı için değer yeniden yüklemede korunuyor (`test/birim/meta/odul.test.ts`). Şemaya girince meta'daki `HediyeHaklari` dönüşümü kaldırılabilir; davranış değişmez.
+
+**Yapıldı (Ajan 16, 2026-12-04):** iki alan KayitV2 tipinde, `yeniKayit` varsayılanında ve `kayitDenetle` denetiminde (`GUNLUK_HAK_ADLARI`); `GunlukHak.gun` belgesine UTC notu. Sürüm 2 kaldı; alanı olmayan V2 kaydı açılır; bozuk hediye değeri kaydı reddettirmez, `kayitTamamla` varsayılana düşürür. `meta/odul.ts` içindeki `HediyeHaklari` dönüşümü kaldırıldı (davranış aynı). Testler: `test/birim/kayit/hediye.test.ts` (yedek dışa/içe aktarma dahil).
