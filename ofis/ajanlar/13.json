@@ -5,9 +5,13 @@
   "oda": "Mühendislik Odası",
   "hayvan": "✨",
   "durum": "inceleniyor",
-  "is": "Tahta sesleri teslim edildi",
-  "guncelleme": "2026-12-04T17:37:33.335Z",
+  "is": "Dost titreme/nefes süreleri tek kaynakta",
+  "guncelleme": "2026-12-04T18:04:02.808Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T18:04:02.808Z",
+      "ozet": "DOST_TITREME_MS 360 ve DOST_NEFES_MS 3200 zamanlama.ts içine §7 kaynağıyla eklendi; test"
+    },
     {
       "zaman": "2026-12-04T17:37:33.335Z",
       "ozet": "Tahta sesleri: fenerKondu (yeni aydınlanan sayısı), ışık akışı gecikmeli, kalktı/yanlış/konamaz/yaprak; sessizce() ile geri al çift ses yok; 4 test"

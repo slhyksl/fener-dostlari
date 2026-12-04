@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { DOST_LISTESI, DOST_SURELERI, dostSvg, dostVarMi, dostAnimasyonCss, type Ifade } from '../../../oyun/src/sanat/dostlar.ts';
-import { SEVINC_MS } from '../../../oyun/src/tahta/zamanlama.ts';
+import { SEVINC_MS, DOST_TITREME_MS, DOST_NEFES_MS } from '../../../oyun/src/tahta/zamanlama.ts';
 import { svgSorunlari } from './svg-denetim.ts';
 
 const IFADELER: Ifade[] = ['normal', 'sevinc', 'saskin', 'uyku'];
@@ -94,6 +94,13 @@ describe('dost animasyon süreleri (tasarim/kurallar.md §7)', () => {
   it('sevinç süresi §7 ile aynı: 400 ms, koddaki tek kaynak SEVINC_MS', () => {
     expect(SEVINC_MS).toBe(400);
     expect(DOST_SURELERI.sevinc).toBe(SEVINC_MS);
+  });
+
+  it('titreme 360 ms, nefes 3200 ms döngü (§7); tek kaynak zamanlama.ts', () => {
+    expect(DOST_TITREME_MS).toBe(360);
+    expect(DOST_NEFES_MS).toBe(3200);
+    expect(DOST_SURELERI.titreme).toBe(DOST_TITREME_MS);
+    expect(DOST_SURELERI.nefes).toBe(DOST_NEFES_MS);
   });
 
   it('süreler .dost üzerindeki CSS değişkenlerinden gelir, animasyonlarda sabit süre yok', () => {

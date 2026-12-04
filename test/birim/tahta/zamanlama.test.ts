@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { adimSuresi, isinma, belirmeOlcegi, ziplamaYuksekligi, ADIM_MS, ISIN_EN_UZUN_MS } from '../../../oyun/src/tahta/zamanlama.ts';
+import { adimSuresi, isinma, belirmeOlcegi, ziplamaYuksekligi, ADIM_MS, ISIN_EN_UZUN_MS, DOST_TITREME_MS, DOST_NEFES_MS } from '../../../oyun/src/tahta/zamanlama.ts';
 
 describe('ışık zamanlaması (kurallar.md 7)', () => {
   it('kısa hatta 35 ms/kare, uzun hatta toplam ≤ 300 ms', () => {
@@ -32,5 +32,9 @@ describe('ışık zamanlaması (kurallar.md 7)', () => {
     expect(ziplamaYuksekligi(0)).toBe(0);
     expect(ziplamaYuksekligi(200)).toBeGreaterThan(0.1);
     expect(ziplamaYuksekligi(400)).toBe(0);
+  });
+  it('dost titreme ve nefes süreleri §7 ile aynı (360 ms, 3,2 sn)', () => {
+    expect(DOST_TITREME_MS).toBe(360);
+    expect(DOST_NEFES_MS).toBe(3200);
   });
 });

@@ -6,7 +6,7 @@
 // `tur` alanları yalnızca iç koddur.
 
 import { ORTAK, koyulastir, aclastir } from './palet.ts';
-import { SEVINC_MS } from '../tahta/zamanlama.ts';
+import { SEVINC_MS, DOST_TITREME_MS, DOST_NEFES_MS } from '../tahta/zamanlama.ts';
 
 export type Ifade = 'normal' | 'sevinc' | 'saskin' | 'uyku';
 export type RenkSecimi = 'A' | 'B';
@@ -1210,16 +1210,15 @@ export function dostSvg(id: string, ifade: Ifade = 'normal', renkSecimi?: RenkSe
 
 /**
  * Dost animasyon süreleri (ms). Tek kaynak: `tasarim/kurallar.md` §7 "Dokunuş hissi hedefleri".
- * - `sevinc`: §7 "Dost sevinci (doğru parça) … 400 ms sürer"; koddaki karşılığı `SEVINC_MS`
- *   (oyun/src/tahta/zamanlama.ts), oradan okunur, burada yeniden yazılmaz.
- * - `titreme`, `nefes`: §7'de karşılığı YOK; mevcut değer korunur, §7'ye eklenmesi için
- *   Ajan 05'e istek bırakıldı (ofis/istekler/2026-12-04-25-dost-titreme-nefes-suresi.md).
- *   §7'ye girince buradaki sayılar oradaki değerle değiştirilir.
+ * Sayılar burada yeniden yazılmaz; koddaki karşılıkları oyun/src/tahta/zamanlama.ts içindedir:
+ * - `sevinc`: §7 "Dost sevinci (doğru parça) … 400 ms sürer" → `SEVINC_MS`.
+ * - `titreme`: §7 "dost şaşırma titremesi … 360 ms, tek sefer" → `DOST_TITREME_MS`.
+ * - `nefes`: §7 "Dost uyku nefesi (boşta) … 3,2 sn döngü" → `DOST_NEFES_MS`.
  */
 export const DOST_SURELERI = {
   sevinc: SEVINC_MS,
-  titreme: 360,
-  nefes: 3200,
+  titreme: DOST_TITREME_MS,
+  nefes: DOST_NEFES_MS,
 } as const;
 
 /**

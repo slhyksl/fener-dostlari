@@ -14,6 +14,10 @@ export const GERI_SEKME_MS = 250;
 export const SEVINC_MS = 400;
 /** Dost şaşırma görünümü süresi (ms). */
 export const SASKIN_MS = 520;
+/** Dost şaşırma titremesi, tek sefer (ms). §7 "dost şaşırma titremesi … 360 ms". */
+export const DOST_TITREME_MS = 360;
+/** Dost uyku nefesi döngüsü, sürekli (ms). §7 "Dost uyku nefesi (boşta) … 3,2 sn döngü". */
+export const DOST_NEFES_MS = 3200;
 /** Konamaz hücre titremesi (ms). */
 export const TITREME_MS = 220;
 /** Uzun basma eşiği (ms). */
