@@ -121,7 +121,7 @@ export class Oturum {
 
   private sifirla(): void {
     const n = this.seviye.g * this.seviye.y;
-    this.parcalar = new Array<Parca | null>(n).fill(null);
+    this.parcalar = Array.from({ length: n }, (_, i) => this.seviye.verilen[i] ?? null);
     this.yapraklar = new Array<boolean>(n).fill(false);
     this.gecmis = [];
     this.ileri = [];
@@ -161,6 +161,10 @@ export class Oturum {
   parca(hucre: number): Parca | null {
     if (this.bekleyen && this.bekleyen.hucre === hucre) return this.bekleyen.simdi;
     return this.parcalar[hucre] ?? null;
+  }
+  /** Hücredeki parça seviyeyle verilmiş (sabit) mi. */
+  verilenMi(hucre: number): boolean {
+    return (this.seviye.verilen[hucre] ?? null) !== null;
   }
   /** Hücrede yaprak (not) var mı. */
   yaprak(hucre: number): boolean {
@@ -254,7 +258,7 @@ export class Oturum {
   /** Hücreye dokunuş: not kipinde yaprak; yapraklı hücrede yaprağı kaldırır; yoksa parça türünü döndürür. */
   dokun(hucre: number): void {
     if (!this.oynanabilir(hucre)) return;
-    if (!parcaKonabilir(this.seviye.hucreler[hucre]!)) {
+    if (!parcaKonabilir(this.seviye.hucreler[hucre]!) || this.verilenMi(hucre)) {
       this.oturt();
       this.yay({ tur: 'konamaz', hucre });
       return;
@@ -332,7 +336,7 @@ export class Oturum {
   /** Uzun basma: boş hücreye yaprak koyar, yapraklıdan kaldırır, parçalıda bir şey yapmaz. */
   uzunBas(hucre: number): void {
     if (!this.oynanabilir(hucre)) return;
-    if (!parcaKonabilir(this.seviye.hucreler[hucre]!)) {
+    if (!parcaKonabilir(this.seviye.hucreler[hucre]!) || this.verilenMi(hucre)) {
       this.oturt();
       this.yay({ tur: 'konamaz', hucre });
       return;
@@ -511,7 +515,7 @@ export class Oturum {
     const n = this.seviye.g * this.seviye.y;
     if (a.parcalar.length !== n || a.yapraklar.length !== n) throw new Error('Anlık görüntü boyutu uyuşmuyor');
     this.bekleyen = null;
-    this.parcalar = [...a.parcalar].map(karakterdenParca);
+    this.parcalar = [...a.parcalar].map((k, i) => this.seviye.verilen[i] ?? karakterdenParca(k));
     this.yapraklar = [...a.yapraklar].map((k) => k === 'y');
     this._kalp = a.kalp;
     this._kalpKaybi = a.kalpKaybi;

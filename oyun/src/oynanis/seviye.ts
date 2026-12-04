@@ -12,6 +12,8 @@ export interface SeviyeVerisi {
   y: number;
   tahta: readonly string[];
   cozum: string;
+  /** Başta yerinde duran, kaldırılamayan parçalar (`cozum` biçiminde). */
+  verilen?: string;
   mumlar?: boolean;
   renkli?: boolean;
 }
@@ -25,6 +27,8 @@ export interface OyunSeviyesi {
   hucreler: readonly string[];
   /** Her hücre için çözümdeki parça (yoksa null). */
   cozum: readonly (Parca | null)[];
+  /** Her hücre için verilen (sabit) parça, yoksa null. Verilenler çözümün parçasıdır. */
+  verilen: readonly (Parca | null)[];
   /** Dokunuşla dönülen parça türleri (boş hariç), sırasıyla. */
   dongu: readonly Parca[];
 }
@@ -80,9 +84,17 @@ export function seviyeAyristir(v: SeviyeVerisi): OyunSeviyesi {
       throw new Error(`Çözümde parça konamayan hücrede parça var: ${i}`);
     }
   });
+  let verilen: (Parca | null)[] = new Array<Parca | null>(g * y).fill(null);
+  if (v.verilen !== undefined) {
+    if (v.verilen.length !== g * y) throw new Error(`Verilen ${g * y} karakter olmalı`);
+    verilen = [...v.verilen].map(karakterdenParca);
+    verilen.forEach((p, i) => {
+      if (p !== null && cozum[i] !== p) throw new Error(`Verilen parça çözümle uyuşmuyor: ${i}`);
+    });
+  }
   const mumlu = v.mumlar === true || cozum.includes('mum');
   const renkli = v.renkli === true || cozum.includes('fenerA') || cozum.includes('fenerB');
   if (mumlu && renkli) throw new Error('Mum ve renk aynı seviyede olamaz');
   const dongu: Parca[] = renkli ? ['fenerA', 'fenerB'] : mumlu ? ['fener', 'mum'] : ['fener'];
-  return { id: v.id, g, y, hucreler, cozum, dongu };
+  return { id: v.id, g, y, hucreler, cozum, verilen, dongu };
 }

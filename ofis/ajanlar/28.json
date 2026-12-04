@@ -6,7 +6,12 @@
   "hayvan": "🦀",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:20:10.463Z",
-  "teslimler": [],
+  "guncelleme": "2026-12-04T17:15:27.188Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:15:27.188Z",
+      "ozet": "test/birim/sanat: 64×4 dost SVG, A/B fener, varsayılan dost, 12 karo × 8 dünya, sayılı kütük 0–4 × durum, arka plan; paketsiz SVG denetçisi + kendi testi"
+    }
+  ],
   "dinleniyor": false
 }

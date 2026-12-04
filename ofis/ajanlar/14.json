@@ -6,8 +6,12 @@
   "hayvan": "🐸",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T17:07:23.511Z",
+  "guncelleme": "2026-12-04T17:15:27.188Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T17:15:27.188Z",
+      "ozet": "Verilen parçalar: seviye.ts verilen alanı, oturumda sabit/konamaz, verilenMi(); 7 test"
+    },
     {
       "zaman": "2026-12-04T17:07:23.511Z",
       "ozet": "Oturum durum makinesi (oyun/src/oynanis/): dokunuş döngüsü, 450 ms oturma, kalp, not kipi, geri/ileri al, usta denetimi, yıldız, süre/ceza, anlık görüntü; 35 test"
