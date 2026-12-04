@@ -13,6 +13,7 @@ const metin = yonetici.yedekDisaAktar();          // base64 JSON
 await yonetici.yedekIceAktar(metin);              // GecisHatasi atabilir: kod = bicim | surum | dogrulama
 ```
 `sonuc.kaynak`: `ana` | `yedek` (ana bozuktu, kurtarıldı) | `v0` (K1 geçici verisi taşındı) | `yeni`.
+`sonuc.gelirBirlesti`: eski `fd.gelir` deposundan kayda yeni bir şey alındı.
 `sonuc.bozukAnahtar` doluysa arayüz "kaydın kurtarıldı" bildirimi gösterebilir (metin `dil/` dosyasından).
 
 ## Depo
@@ -20,15 +21,34 @@ IndexedDB (`fener-dostlari` veritabanı, `kayit` deposu) → açılamazsa `local
 
 Anahtarlar: `kayit` (ana), `kayit.yedek.0..2` (döner yedek, her başarılı yazımda sıradaki yuva; en yeni `yazimSayaci` kazanır),
 `bozukKayit-<ISO zaman>` (okunamayan ana kayıt; silinmez), `iceAktarimOncesi-<ISO zaman>` (içe aktarmadan önceki kayıt).
+İçe aktarma ilerlemeyi yedektekiyle değiştirir; sahip olunan ürünler, verilen işlem kimlikleri ve kozmetikler cihazdaki kayıttan korunur (birleşim).
 
 ## Şema
-`sema.ts` → `KayitV1`. Bilinmeyen alanlar korunur; eksik alanlar `yeniKayit()` varsayılanlarıyla tamamlanır.
+`sema.ts` → `KayitV2` (`Kayit`). V1'e göre yeni alanlar:
+- `seriler.kusursuz.kayip` — kaybedilen Kusursuz Seri sayacı (kurtarma teklifi; 0 = yok).
+- `gunlukHaklar.seriKurtarma` / `gunlukHaklar.yardimEli` — `{ gun: YYYYAAGG sayı | null, sayi }` (meta `gunNo`).
+- `gelir` — `GelirDurumu` (`gelir/durum.ts`, Ajan 21): reklam sayaçları, verilen işlem kimlikleri, kalıcı haklar.
+  Yüklemede `gelirDurumuOku` süzgecinden geçer: bozuk alt alan varsayılana düşer, kayıt bozuk sayılmaz.
+- `kozmetik.sahip` — sahip olunan kozmetik kimlikleri; `kozmetikEkle(k, ids)` ile eşgüçlü eklenir.
+
+Bilinmeyen alanlar korunur; eksik alanlar `yeniKayit()` varsayılanlarıyla tamamlanır.
 Başlangıç ekonomisi `BASLANGIC` sabitindedir (testte `tasarim/ekonomi/ekonomi.json` `baslangic` ile eşitliği denetlenir).
 
+## Gelir durumu (V2)
+`kayitGelirDeposu(yonetici)` → `GelirDeposu`: gelir yöneticisi durumu kaydın `gelir` alanına yazar, her yazım hemen diske gider.
+Tarayıcıda: `tarayiciGeliri({ ..., depo: kayitGelirDeposu(yonetici) })`. Eski `localStorage fd.gelir` anahtarı her yüklemede
+`gelirBirlestir` ile kayda birleştirilir (sahiplik ve işlem kimlikleri birleşim, sayaçlar en büyük; eşgüçlü) ve silinmez.
+
+## Geçmiş sürümler
+- V0 → V1: K1 geçici localStorage verisi (aşağıda).
+- V1 → V2: `basarimlar.sayaclar` içindeki `meta.seriKayip`, `meta.seriKurtarmaGun/Sayisi`, `meta.yardimEliGun/Sayisi`
+  (`V1_META_SAYACLARI`) kendi alanlarına taşınır ve sayaç tablosundan çıkarılır; diğer sayaçlar yerinde kalır.
+  Gerçek V1 örneği: `test/birim/kayit/ornekler/v1.json` (V1 koduyla üretildi); zincir testleri `test/birim/kayit/v2.test.ts`.
+
 ## Yeni sürüm eklemek
-1. `sema.ts`: `KayitV2` arayüzü, `KAYIT_SURUM = 2`, `Kayit = KayitV2`, `yeniKayit` ve `kayitDenetle` güncellenir.
-2. `gecis.ts`: `gecisler[1] = (v1) => v2` eklenir. Geçiş hiçbir ilerlemeyi silmez; bilinmeyen alanları taşır.
-3. `test/birim/kayit/`: V1 örnek kaydının V2'ye geçişi ve ilerlemenin korunduğu test edilir.
+1. `sema.ts`: `KayitV(n+1)` arayüzü, `KAYIT_SURUM = n+1`, `Kayit = KayitV(n+1)`, `yeniKayit` ve `kayitDenetle` güncellenir.
+2. `gecis.ts`: `gecisler[n] = (vn) => v(n+1)` eklenir. Geçiş hiçbir ilerlemeyi silmez; bilinmeyen alanları taşır.
+3. `test/birim/kayit/`: eski sürümün gerçek örnek kaydı `ornekler/` altına (o sürümün koduyla üretilmiş) konur; zincirin en yeniye geçişi ve ilerlemenin korunduğu test edilir.
 
 ## V0 (K1 geçici verisi)
 Arayüzün K1'deki `localStorage` anahtarları: `fener-dostlari.ilerleme` (`{surum, seviyeler:{id:{yildiz}}, son}`) ve

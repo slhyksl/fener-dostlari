@@ -1,8 +1,9 @@
 // Kayıt şeması (Ajan 16). Sürüm artarsa: yeni arayüz + gecis.ts'e geçiş + test.
+import { gelirDurumuOku, yeniGelirDurumu, type GelirDurumu } from '../gelir/durum.ts';
 import type { AnlikGoruntu } from '../oynanis/oturum.ts';
 
 /** Şimdiki kayıt şeması sürümü. */
-export const KAYIT_SURUM = 1;
+export const KAYIT_SURUM = 2;
 
 /**
  * Başlangıç değerleri. Bilerek `ekonomi.json`'dan okunmaz: uzak ayar değişse bile
@@ -101,8 +102,42 @@ export interface KayitV1 {
   sonSurumGoruldu: string | null;
 }
 
+/** Günde sınırlı bir hakkın sayacı. `gun`: meta katmanının yerel gün numarası (YYYYAAGG, `meta/ekonomi.ts gunNo`). */
+export interface GunlukHak {
+  gun: number | null;
+  sayi: number;
+}
+
+/**
+ * V2 (K3): V1'de `basarimlar.sayaclar['meta.*']` içinde geçici duran meta durumları kendi alanlarına,
+ * `localStorage fd.gelir` içindeki gelir durumu kayda alındı; kozmetik sahipliği eklendi.
+ */
+export interface KayitV2 extends Omit<KayitV1, 'surum' | 'seriler'> {
+  surum: 2;
+  seriler: {
+    kusursuz: {
+      kademe: number;
+      sayac: number;
+      /** Kaybedilen seri sayacı; kurtarma teklifi için (0 = teklif yok). */
+      kayip: number;
+    };
+    giris: { gun: number; sonGunUtc: string | null };
+  };
+  /** Günde sınırlı haklar (meta katmanı). */
+  gunlukHaklar: {
+    seriKurtarma: GunlukHak;
+    yardimEli: GunlukHak;
+  };
+  /** Gelir durumu (Ajan 21, `gelir/durum.ts`): reklam sayaçları, verilen işlem kimlikleri, kalıcı haklar. */
+  gelir: GelirDurumu;
+  kozmetik: {
+    /** Sahip olunan kozmetik kimlikleri (paketlerden; eşgüçlü eklenir). */
+    sahip: string[];
+  };
+}
+
 /** Şimdiki şema. */
-export type Kayit = KayitV1;
+export type Kayit = KayitV2;
 
 /** Rastgele oyuncu kimliği (UUID v4). `crypto.randomUUID` yoksa (güvensiz bağlam) elle üretir. */
 export function rastgeleKimlik(): string {
@@ -132,9 +167,9 @@ export function varsayilanAyarlar(): AyarlarV1 {
 }
 
 /** Yepyeni kayıt. */
-export function yeniKayit(simdi: Date = new Date()): KayitV1 {
+export function yeniKayit(simdi: Date = new Date()): Kayit {
   return {
-    surum: 1,
+    surum: 2,
     yazimSayaci: 0,
     olusturma: simdi.toISOString(),
     oyuncu: { kimlik: rastgeleKimlik(), takmaAd: '' },
@@ -143,12 +178,15 @@ export function yeniKayit(simdi: Date = new Date()): KayitV1 {
     sonSeviye: null,
     surenOturum: null,
     ekonomi: { isik: BASLANGIC.isik, ipucu: BASLANGIC.ipucu, seriDondurucu: BASLANGIC.seriDondurucu },
-    seriler: { kusursuz: { kademe: 0, sayac: 0 }, giris: { gun: 0, sonGunUtc: null } },
+    seriler: { kusursuz: { kademe: 0, sayac: 0, kayip: 0 }, giris: { gun: 0, sonGunUtc: null } },
     album: { acilan: [], secili: null },
     gunluk: {},
     basarimlar: { acilan: {}, sayaclar: {} },
     gorevler: { gun: null, liste: [] },
     sonSurumGoruldu: null,
+    gunlukHaklar: { seriKurtarma: { gun: null, sayi: 0 }, yardimEli: { gun: null, sayi: 0 } },
+    gelir: yeniGelirDurumu(),
+    kozmetik: { sahip: [] },
   };
 }
 
@@ -177,6 +215,9 @@ function eksikleriDoldur(hedef: Nesne, varsayilan: Nesne): void {
  */
 export function kayitTamamla(ham: Nesne, simdi: Date = new Date()): Nesne {
   eksikleriDoldur(ham, yeniKayit(simdi) as unknown as Nesne);
+  // Gelir alanı Ajan 21'in hoşgörülü okuyucusundan geçer: bozuk alt alanlar varsayılana düşer,
+  // geçerli sahiplikler ve işlem kimlikleri korunur, bilinmeyen alt alanlar kalır.
+  ham.gelir = { ...(nesneMi(ham.gelir) ? ham.gelir : {}), ...gelirDurumuOku(ham.gelir) };
   return ham;
 }
 
@@ -186,7 +227,7 @@ const mantikMi = (x: unknown): x is boolean => typeof x === 'boolean';
 const metinYaDaNull = (x: unknown) => x === null || metinMi(x);
 
 /**
- * Tamamlanmış bir V1 kaydını denetler. Hata listesi döner (boş = geçerli).
+ * Tamamlanmış (en yeni sürümdeki) bir kaydı denetler. Hata listesi döner (boş = geçerli).
  * Yalnızca bilinen alanların türüne bakar; bilinmeyen alanlar serbesttir.
  */
 export function kayitDenetle(x: unknown): string[] {
@@ -246,7 +287,10 @@ export function kayitDenetle(x: unknown): string[] {
 
   const sr = x.seriler;
   if (nesneMi(sr) && nesneMi(sr.kusursuz) && nesneMi(sr.giris)) {
-    bak(sayiMi(sr.kusursuz.kademe) && sayiMi(sr.kusursuz.sayac), 'seriler.kusursuz');
+    bak(
+      sayiMi(sr.kusursuz.kademe) && sayiMi(sr.kusursuz.sayac) && sayiMi(sr.kusursuz.kayip) && sr.kusursuz.kayip >= 0,
+      'seriler.kusursuz',
+    );
     bak(sayiMi(sr.giris.gun) && metinYaDaNull(sr.giris.sonGunUtc), 'seriler.giris');
   } else h.push('seriler');
 
@@ -280,5 +324,22 @@ export function kayitDenetle(x: unknown): string[] {
   } else h.push('gorevler');
 
   bak(metinYaDaNull(x.sonSurumGoruldu), 'sonSurumGoruldu');
+
+  const gh = x.gunlukHaklar;
+  if (nesneMi(gh)) {
+    for (const ad of ['seriKurtarma', 'yardimEli'] as const) {
+      const v = gh[ad];
+      bak(nesneMi(v) && (v.gun === null || sayiMi(v.gun)) && sayiMi(v.sayi) && v.sayi >= 0, `gunlukHaklar.${ad}`);
+    }
+  } else h.push('gunlukHaklar');
+
+  const ge = x.gelir;
+  bak(
+    nesneMi(ge) && Array.isArray(ge.sahipOlunan) && Array.isArray(ge.verilenIslemler) && nesneMi(ge.gunluk),
+    'gelir',
+  );
+
+  const kz = x.kozmetik;
+  bak(nesneMi(kz) && Array.isArray(kz.sahip) && kz.sahip.every(metinMi), 'kozmetik');
   return h;
 }

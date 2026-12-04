@@ -16,6 +16,18 @@ export const V0_ILERLEME_ANAHTARI = 'fener-dostlari.ilerleme';
 /** Arayüzün K1'deki geçici `localStorage` ayar anahtarı (`oyun/src/arayuz/ayarlar.ts`). */
 export const V0_AYAR_ANAHTARI = 'fener-dostlari.ayarlar';
 
+/**
+ * V1'de meta katmanının (Ajan 15, K3) `basarimlar.sayaclar` içinde geçici tuttuğu anahtarlar.
+ * V1 → V2 geçişi bunları kendi alanlarına taşır ve sayaç tablosundan çıkarır. Değiştirilmez (tarihî biçim).
+ */
+export const V1_META_SAYACLARI = {
+  seriKayip: 'meta.seriKayip',
+  kurtarmaGun: 'meta.seriKurtarmaGun',
+  kurtarmaSayisi: 'meta.seriKurtarmaSayisi',
+  yardimEliGun: 'meta.yardimEliGun',
+  yardimEliSayisi: 'meta.yardimEliSayisi',
+} as const;
+
 /** V0: K1'in geçici localStorage verisi (ilerleme + ayarlar), tek nesnede toplanmış hâli. */
 export interface KayitV0 {
   surum: 0;
@@ -112,6 +124,38 @@ export const gecisler: Gecis[] = [
     if (typeof a.yaziOlcek === 'number' && Number.isFinite(a.yaziOlcek))
       v1.ayarlar.yaziOlcek = Math.min(YAZI_OLCEK_EN_COK, Math.max(YAZI_OLCEK_EN_AZ, a.yaziOlcek));
     return v1 as unknown as Record<string, unknown>;
+  },
+
+  // V1 → V2: meta.* sayaçlarını kendi alanlarına taşı. Gelir ve kozmetik alanları varsayılanla tamamlanır;
+  // eski `fd.gelir` deposu yükleme sırasında birleştirilir (yonetici.ts, gelir.ts gelirBirlestir).
+  (k) => {
+    const b = nesneMi(k.basarimlar) ? k.basarimlar : null;
+    const sc: Record<string, unknown> = b && nesneMi(b.sayaclar) ? b.sayaclar : {};
+    const al = (ad: string): number | null => {
+      if (!(ad in sc)) return null;
+      const x = sc[ad];
+      delete sc[ad];
+      return typeof x === 'number' && Number.isFinite(x) ? Math.max(0, Math.trunc(x)) : null;
+    };
+    const m = V1_META_SAYACLARI;
+    const kayip = al(m.seriKayip);
+    const kurtarmaGun = al(m.kurtarmaGun);
+    const kurtarmaSayisi = al(m.kurtarmaSayisi);
+    const yardimGun = al(m.yardimEliGun);
+    const yardimSayisi = al(m.yardimEliSayisi);
+
+    if (k.seriler === undefined) k.seriler = {};
+    if (nesneMi(k.seriler)) {
+      if (k.seriler.kusursuz === undefined) k.seriler.kusursuz = { kademe: 0, sayac: 0 };
+      if (nesneMi(k.seriler.kusursuz) && k.seriler.kusursuz.kayip === undefined) k.seriler.kusursuz.kayip = kayip ?? 0;
+    }
+    if (!nesneMi(k.gunlukHaklar)) {
+      k.gunlukHaklar = {
+        seriKurtarma: { gun: kurtarmaGun, sayi: kurtarmaGun === null ? 0 : (kurtarmaSayisi ?? 0) },
+        yardimEli: { gun: yardimGun, sayi: yardimGun === null ? 0 : (yardimSayisi ?? 0) },
+      };
+    }
+    return k;
   },
 ];
 

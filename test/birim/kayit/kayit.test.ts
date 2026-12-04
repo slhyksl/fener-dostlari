@@ -113,7 +113,7 @@ describe('V0 → V1 geçişi', () => {
     ayarlarKaydet(d, { surum: 1, hareketAzalt: true, solEl: true, yaziOlcek: 1.25 });
     const v0 = v0Ayristir(d.getItem(ILERLEME_ANAHTARI), d.getItem(AYAR_ANAHTARI))!;
     const k = enYeniyeTasi(v0, SAAT());
-    expect(k.surum).toBe(1);
+    expect(k.surum).toBe(KAYIT_SURUM);
     expect(k.ilerleme['d1-001']).toEqual({ yildiz: 3, cozuldu: true, deneme: 1 });
     expect(k.ilerleme['d1-002']).toEqual({ yildiz: 1, cozuldu: true, deneme: 1 });
     expect(Object.keys(k.ilerleme)).toHaveLength(2);

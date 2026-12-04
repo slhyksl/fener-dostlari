@@ -1,7 +1,7 @@
 // Gelir katmanının dışa açık yüzü (Ajan 21). DOM'suz; tarayıcı kabuğu `./tarayici.ts` içindedir.
 export * from './tipler.ts';
 export { reklamAyariOlustur, urunKatalogu, ODULLU_SONRASI_EN_AZ_SANIYE, type ReklamAyari } from './ayar.ts';
-export { gelirDurumuOku, yeniGelirDurumu, utcGunAnahtari, type GelirDurumu } from './durum.ts';
+export { GELIR_DEPO_ANAHTARI, gelirDurumuOku, yeniGelirDurumu, utcGunAnahtari, type GelirDurumu } from './durum.ts';
 export {
   gecisKarari,
   odulluKarari,

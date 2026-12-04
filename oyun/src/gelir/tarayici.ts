@@ -5,6 +5,7 @@ import { t } from '../dil/dil.ts';
 import { pencereAc } from '../arayuz/pencere.ts';
 import type { UzakAyar } from '../guncelleme/uzakSema.ts';
 import { reklamAyariOlustur, urunKatalogu } from './ayar.ts';
+import { GELIR_DEPO_ANAHTARI } from './durum.ts';
 import { sahteReklamSaglayici, type SahteReklamGorunumu } from './sahteReklam.ts';
 import { sahteSatinAlma } from './sahteSatinAlma.ts';
 import type { OdulluKullanim } from './tipler.ts';
@@ -38,9 +39,9 @@ export const domReklamGorunumu: SahteReklamGorunumu = {
   },
 };
 
-const DEPO_ANAHTARI = 'fd.gelir';
+const DEPO_ANAHTARI = GELIR_DEPO_ANAHTARI;
 
-/** localStorage deposu. Erişilemezse null (gizli kip): durum yalnızca bellekte tutulur. */
+/** Eski localStorage deposu (kayıt V2 öncesi). Yeni kurulumda `depo` olarak `kayitGelirDeposu(yonetici)` verilir. Erişilemezse null (gizli kip): durum yalnızca bellekte tutulur. */
 export function yerelGelirDeposu(): GelirDeposu | null {
   try {
     const d = globalThis.localStorage;
@@ -64,6 +65,11 @@ export interface TarayiciGeliriSecenekleri {
   uzakReklam?: UzakAyar['reklam'] | null;
   odulVer: (kullanim: OdulluKullanim, islemKimligi: string) => void;
   teslimEt: (t: Teslimat) => void;
+  /**
+   * Durumun saklandığı yer. Önerilen: `kayitGelirDeposu(kayitYoneticisi)` (`kayit/index.ts`; yedekle taşınır).
+   * Verilmezse eski localStorage deposu (`yerelGelirDeposu`).
+   */
+  depo?: GelirDeposu | null;
   /** Satın alma etkin mi; varsayılan yalnızca geliştirme kipi (`import.meta.env.DEV`). */
   satinAlmaEtkin?: boolean;
 }
@@ -79,7 +85,7 @@ export function tarayiciGeliri(s: TarayiciGeliriSecenekleri): GelirYoneticisi {
     }),
     ayar: reklamAyariOlustur(s.uzakReklam ?? null),
     katalog,
-    depo: yerelGelirDeposu(),
+    depo: s.depo !== undefined ? s.depo : yerelGelirDeposu(),
     odulVer: s.odulVer,
     teslimEt: s.teslimEt,
   });

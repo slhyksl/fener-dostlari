@@ -1,6 +1,7 @@
 // Kayıt yöneticisi (Ajan 16): yükleme + kurtarma, birleştirilmiş yazım, döner yedek, dışa/içe aktarma.
 import type { KayitDeposu } from './depo.ts';
 import { enYeniyeTasi, v0Ayristir, type KayitV0 } from './gecis.ts';
+import { gelirBirlestir } from './gelir.ts';
 import { KAYIT_SURUM, nesneMi, yeniKayit, type Kayit } from './sema.ts';
 import { kayittanYedek, yedektenKayit } from './yedek.ts';
 
@@ -26,6 +27,8 @@ export interface YuklemeSonucu {
   oncekiSurum: number | null;
   /** Ana kayıt bozuksa saklandığı anahtar. */
   bozukAnahtar: string | null;
+  /** Eski `fd.gelir` deposundan kayda yeni bir şey birleştirildi mi. */
+  gelirBirlesti: boolean;
 }
 
 /** K1 geçici verisinin ham metinleri. */
@@ -37,6 +40,8 @@ export interface V0Metinleri {
 export interface YoneticiSecenekleri {
   /** K1 geçici localStorage verisini okur (yoksa alanlar null). */
   v0Oku?: () => V0Metinleri;
+  /** Kayıt V2 öncesi ayrı tutulan gelir durumunu (`localStorage fd.gelir`, çözülmüş JSON) okur; yoksa null. */
+  eskiGelirOku?: () => unknown;
   saat?: () => Date;
   yazimAraligiMs?: number;
 }
@@ -54,6 +59,7 @@ interface OlayHedefi {
 export class KayitYoneticisi {
   readonly depo: KayitDeposu;
   private readonly v0Oku: () => V0Metinleri;
+  private readonly eskiGelirOku: () => unknown;
   private readonly saat: () => Date;
   private readonly aralik: number;
   private _kayit: Kayit | null = null;
@@ -66,6 +72,7 @@ export class KayitYoneticisi {
   constructor(depo: KayitDeposu, secenekler: YoneticiSecenekleri = {}) {
     this.depo = depo;
     this.v0Oku = secenekler.v0Oku ?? (() => ({ ilerleme: null, ayarlar: null }));
+    this.eskiGelirOku = secenekler.eskiGelirOku ?? (() => null);
     this.saat = secenekler.saat ?? (() => new Date());
     this.aralik = secenekler.yazimAraligiMs ?? YAZIM_ARALIGI_MS;
   }
@@ -83,9 +90,30 @@ export class KayitYoneticisi {
 
   /**
    * Kaydı yükler. Sıra: ana kayıt → (bozuksa saklanır) en yeni geçerli döner yedek → geçici V0 → yeni kayıt.
+   * Ardından eski `fd.gelir` deposu kayda birleştirilir (eşgüçlü; anahtar silinmez).
    * Asla hata atmaz; hiçbir veriyi silmez.
    */
   async yukle(): Promise<YuklemeSonucu> {
+    const sonuc = await this.kaydiBul();
+    let gelirBirlesti = false;
+    try {
+      const eski = this.eskiGelirOku();
+      if (eski !== null && eski !== undefined) {
+        const k = this.kayit;
+        const birlesik = gelirBirlestir(k.gelir, eski);
+        if (JSON.stringify(birlesik) !== JSON.stringify(k.gelir)) {
+          k.gelir = birlesik;
+          gelirBirlesti = true;
+          await this.hemenYazZorla();
+        }
+      }
+    } catch {
+      /* eski gelir okunamadı: kayıttaki durum geçerli */
+    }
+    return { ...sonuc, gelirBirlesti };
+  }
+
+  private async kaydiBul(): Promise<Omit<YuklemeSonucu, 'gelirBirlesti'>> {
     const simdi = this.saat();
     let oncekiSurum: number | null = null;
     let bozukAnahtar: string | null = null;
@@ -173,7 +201,8 @@ export class KayitYoneticisi {
 
   /**
    * Yedek metnini doğrular, en yeni sürüme taşır ve şimdiki kaydın yerine koyar.
-   * Şimdiki kayıt `iceAktarimOncesi-<zaman>` anahtarında saklanır. Geçersizse `GecisHatasi` atar, kayda dokunmaz.
+   * Şimdiki kayıt `iceAktarimOncesi-<zaman>` anahtarında saklanır. Sahip olunan ürünler, verilen işlem
+   * kimlikleri ve kozmetikler şimdiki kayıttan korunur (birleşim). Geçersizse `GecisHatasi` atar, kayda dokunmaz.
    */
   async yedekIceAktar(metin: string): Promise<Kayit> {
     const simdi = this.saat();
@@ -182,6 +211,9 @@ export class KayitYoneticisi {
     await this.zincir;
     await this.depo.yaz([[await this.bosAnahtar(ICE_AKTARIM_ONCESI_ONEK, simdi), JSON.stringify(onceki)]]);
     yeni.yazimSayaci = Math.max(yeni.yazimSayaci, onceki.yazimSayaci);
+    // Satın almalar cihazın mağaza hesabına bağlıdır, ilerlemeye değil: içe aktarma bunları düşürmez.
+    yeni.gelir = gelirBirlestir(yeni.gelir, onceki.gelir);
+    yeni.kozmetik.sahip = [...new Set([...yeni.kozmetik.sahip, ...onceki.kozmetik.sahip])];
     this._kayit = yeni;
     await this.hemenYazZorla();
     return yeni;

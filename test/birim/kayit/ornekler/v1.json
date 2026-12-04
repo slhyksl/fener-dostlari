@@ -1,0 +1,85 @@
+{
+  "surum": 1,
+  "yazimSayaci": 41,
+  "olusturma": "2026-12-01T09:00:00.000Z",
+  "oyuncu": {
+    "kimlik": "3f2a9c1e-7b4d-4e8a-9c2f-1a2b3c4d5e6f",
+    "takmaAd": "Işıl Çağrı"
+  },
+  "ayarlar": {
+    "dil": null,
+    "ses": 0.8,
+    "muzik": 0.6,
+    "titresim": true,
+    "hareketAzalt": false,
+    "solEl": true,
+    "yaziOlcek": 1.2,
+    "ustaKipi": false
+  },
+  "ilerleme": {
+    "d1-001": {
+      "yildiz": 3,
+      "cozuldu": true,
+      "deneme": 1
+    },
+    "d1-002": {
+      "yildiz": 2,
+      "cozuldu": true,
+      "deneme": 3
+    },
+    "d1-003": {
+      "yildiz": 0,
+      "cozuldu": false,
+      "deneme": 2
+    }
+  },
+  "sonSeviye": "d1-003",
+  "surenOturum": null,
+  "ekonomi": {
+    "isik": 137,
+    "ipucu": 1,
+    "seriDondurucu": 1
+  },
+  "seriler": {
+    "kusursuz": {
+      "kademe": 0,
+      "sayac": 0
+    },
+    "giris": {
+      "gun": 2,
+      "sonGunUtc": "2026-12-03"
+    }
+  },
+  "album": {
+    "acilan": [
+      "d01"
+    ],
+    "secili": "d01"
+  },
+  "gunluk": {
+    "2026-12-03": {
+      "kolay": {
+        "sureMs": 64000,
+        "hata": 1
+      }
+    }
+  },
+  "basarimlar": {
+    "acilan": {
+      "ilkFener": "2026-12-01T09:05:00.000Z"
+    },
+    "sayaclar": {
+      "yerlesenFener": 58,
+      "meta.seriKayip": 12,
+      "meta.seriKurtarmaGun": 20261203,
+      "meta.seriKurtarmaSayisi": 2,
+      "meta.yardimEliGun": 20261202,
+      "meta.yardimEliSayisi": 1
+    }
+  },
+  "gorevler": {
+    "gun": null,
+    "liste": []
+  },
+  "sonSurumGoruldu": "0.3.0"
+}

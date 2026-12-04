@@ -1,22 +1,23 @@
 // Kusursuz Seri, kurtarma ve yardım eli (Ajan 15). Kurallar: tasarim/ekonomi/ekonomi.md §4–5.
 // Saf mantık; kayıt nesnesini yerinde değiştiren fonksiyonlar `KayitYoneticisi.degistir` içinde çağrılır.
 //
-// Şemada karşılığı olmayan küçük durumlar (kaybedilen seri, günlük sayaçlar) V1'in genel sayaç
-// tablosunda `meta.` önekiyle tutulur (basarimlar.sayaclar; bilinmeyen anahtarlar korunur).
-// Ajan 16'dan V2'de kendi alanları istendi (ofis/istekler/2026-12-04-15-16-meta-alanlari.md).
+// Kayıt V2 alanları (Ajan 16): kaybedilen seri `seriler.kusursuz.kayip`, günlük haklar `gunlukHaklar`.
+// (V1'de bunlar `basarimlar.sayaclar['meta.*']` içindeydi; geçiş kayit/gecis.ts V1_META_SAYACLARI.)
 
-import type { Kayit } from '../kayit/index.ts';
+import type { GunlukHak, Kayit } from '../kayit/index.ts';
 import { EKONOMI, type SeriKademesi } from './ekonomi.ts';
 
-export const SAYAC = {
-  seriKayip: 'meta.seriKayip',
-  kurtarmaGun: 'meta.seriKurtarmaGun',
-  kurtarmaSayisi: 'meta.seriKurtarmaSayisi',
-  yardimEliGun: 'meta.yardimEliGun',
-  yardimEliSayisi: 'meta.yardimEliSayisi',
-} as const;
+/** Bugün kullanılan hak sayısı (gün değiştiyse 0). */
+const bugunKullanilan = (h: GunlukHak, gun: number): number => (h.gun === gun ? h.sayi : 0);
 
-const sayac = (k: Pick<Kayit, 'basarimlar'>, ad: string): number => k.basarimlar.sayaclar[ad] ?? 0;
+/** Hakkı bugün için bir artırır (yerinde). */
+function hakKullan(h: GunlukHak, gun: number): void {
+  if (h.gun !== gun) {
+    h.gun = gun;
+    h.sayi = 0;
+  }
+  h.sayi += 1;
+}
 
 /** Seri sayacına göre kademe (0–5). */
 export function kademeHesapla(sayacDegeri: number): number {
@@ -57,7 +58,7 @@ export function seriIlerlet(k: Kayit, kalpAlindi: boolean): SeriDegisimi {
   if (!kalpAlindi) s.sayac = oncekiSayac + 1;
   s.kademe = kademeHesapla(s.sayac);
   // Yeni bir seviye bitti: bekleyen kurtarma teklifi düşer.
-  if (k.basarimlar.sayaclar[SAYAC.seriKayip]) k.basarimlar.sayaclar[SAYAC.seriKayip] = 0;
+  s.kayip = 0;
   return { oncekiSayac, sayac: s.sayac, oncekiKademe, kademe: s.kademe, buyudu: !kalpAlindi };
 }
 
@@ -68,7 +69,7 @@ export function seriIlerlet(k: Kayit, kalpAlindi: boolean): SeriDegisimi {
 export function seriKaybet(k: Kayit): { kayipSayac: number; kayipKademe: number } {
   const s = k.seriler.kusursuz;
   const kayipSayac = s.sayac;
-  if (kayipSayac > 0) k.basarimlar.sayaclar[SAYAC.seriKayip] = kayipSayac;
+  if (kayipSayac > 0) s.kayip = kayipSayac;
   s.sayac = 0;
   s.kademe = 0;
   return { kayipSayac, kayipKademe: kademeHesapla(kayipSayac) };
@@ -86,10 +87,10 @@ export interface KurtarmaTeklifi {
 
 /** Kaybedilen seri için kurtarma teklifi; kademe 0 iken ya da günlük hak bittiyse null (önerilmez). */
 export function kurtarmaTeklifi(k: Kayit, gun: number): KurtarmaTeklifi | null {
-  const kayip = sayac(k, SAYAC.seriKayip);
+  const kayip = k.seriler.kusursuz.kayip;
   const kademe = kademeHesapla(kayip);
   if (kademe <= 0 || k.seriler.kusursuz.sayac > 0) return null;
-  const kullanilan = sayac(k, SAYAC.kurtarmaGun) === gun ? sayac(k, SAYAC.kurtarmaSayisi) : 0;
+  const kullanilan = bugunKullanilan(k.gunlukHaklar.seriKurtarma, gun);
   const kalanHak = EKONOMI.kusursuzSeri.kurtarma.gundeEnFazla - kullanilan;
   if (kalanHak <= 0) return null;
   return { sayac: kayip, kademe, fiyat: EKONOMI.harcama.seriKurtarma.kademeBasina * kademe, kalanHak };
@@ -106,13 +107,8 @@ export function seriKurtar(k: Kayit, gun: number, odeme: 'isik' | 'reklam'): boo
     if (k.ekonomi.isik < teklif.fiyat) return false;
     k.ekonomi.isik -= teklif.fiyat;
   }
-  const sc = k.basarimlar.sayaclar;
-  if (sc[SAYAC.kurtarmaGun] !== gun) {
-    sc[SAYAC.kurtarmaGun] = gun;
-    sc[SAYAC.kurtarmaSayisi] = 0;
-  }
-  sc[SAYAC.kurtarmaSayisi] = (sc[SAYAC.kurtarmaSayisi] ?? 0) + 1;
-  sc[SAYAC.seriKayip] = 0;
+  hakKullan(k.gunlukHaklar.seriKurtarma, gun);
+  k.seriler.kusursuz.kayip = 0;
   k.seriler.kusursuz.sayac = teklif.sayac;
   k.seriler.kusursuz.kademe = teklif.kademe;
   return true;
@@ -121,7 +117,7 @@ export function seriKurtar(k: Kayit, gun: number, odeme: 'isik' | 'reklam'): boo
 /** Yardım eli (ekonomi.json harcama.yardimEli): ipucu stoğu 0 ve ışık < ipucu fiyatı ise günde 1 bedava ipucu. */
 export function yardimEliUygunMu(k: Kayit, gun: number): boolean {
   if (k.ekonomi.ipucu > 0 || k.ekonomi.isik >= EKONOMI.harcama.ipucu) return false;
-  const kullanilan = sayac(k, SAYAC.yardimEliGun) === gun ? sayac(k, SAYAC.yardimEliSayisi) : 0;
+  const kullanilan = bugunKullanilan(k.gunlukHaklar.yardimEli, gun);
   return kullanilan < EKONOMI.harcama.yardimEli.gundeEnFazla;
 }
 
@@ -143,12 +139,7 @@ export function ipucuOde(k: Kayit, gun: number, secenek: { bedavaHak: boolean; i
     return 'isik';
   }
   if (yardimEliUygunMu(k, gun)) {
-    const sc = k.basarimlar.sayaclar;
-    if (sc[SAYAC.yardimEliGun] !== gun) {
-      sc[SAYAC.yardimEliGun] = gun;
-      sc[SAYAC.yardimEliSayisi] = 0;
-    }
-    sc[SAYAC.yardimEliSayisi] = (sc[SAYAC.yardimEliSayisi] ?? 0) + 1;
+    hakKullan(k.gunlukHaklar.yardimEli, gun);
     return 'yardimEli';
   }
   return null;

@@ -39,6 +39,12 @@ export interface OturumSecenekleri {
   gorunurluk?: Gorunurluk;
   /** Süre ölçümü için saat (ms); testte sahte saat verilir. */
   saat?: () => number;
+  /**
+   * Kusursuz Seri kalkanı (ekonomi.json `kusursuzSeri.kalkan`; meta `avantajlar().kalkan`, kademe ≥ 2).
+   * Yalnızca yolculuk kipinde: seviyedeki ilk yanlış hamle kalp götürmez, kalp kaybı sayılmaz (3★ korunur).
+   * Seviye başına 1; baştan başlatmak geri vermez.
+   */
+  kalkan?: boolean;
 }
 
 export type OyunOlayi =
@@ -46,7 +52,8 @@ export type OyunOlayi =
   | { tur: 'kondu'; hucre: number; parca: Parca }
   | { tur: 'kaldirildi'; hucre: number; parca: Parca }
   | { tur: 'bekliyor'; hucre: number; parca: Parca | null }
-  | { tur: 'yanlis'; hucre: number; parca: Parca }
+  /** Yanlış hamle; parça geri seker. `kalkan: true` ise kalkan karşıladı: kalp gitmedi (dost şaşırır, azarlama yok). */
+  | { tur: 'yanlis'; hucre: number; parca: Parca; kalkan?: true }
   | { tur: 'kalpBitti' }
   | { tur: 'konamaz'; hucre: number }
   | { tur: 'yaprak'; hucre: number; var: boolean }
@@ -70,6 +77,8 @@ export interface AnlikGoruntu {
   kalp: number;
   kalpKaybi: number;
   yanlisSayisi: number;
+  /** Kalkan bu seviyede harcandı mı (yenilemede yeniden verilmez). Eski görüntülerde yok = harcanmadı. */
+  kalkanKullanildi?: boolean;
   ipucuSayisi: number;
   basarisizDenetim: number;
   cezaSaniye: number;
@@ -95,6 +104,7 @@ export class Oturum {
   private readonly cezaBirim: number;
   private readonly gorunurluk: Gorunurluk | undefined;
   private readonly saat: () => number;
+  private readonly kalkanVerildi: boolean;
   private readonly dinleyiciler = new Set<Dinleyici>();
 
   private parcalar: (Parca | null)[] = [];
@@ -105,6 +115,7 @@ export class Oturum {
   private _kalp = 0;
   private _kalpKaybi = 0;
   private _yanlisSayisi = 0;
+  private _kalkanKullanildi = false;
   private _ipucuSayisi = 0;
   private _basarisizDenetim = 0;
   private _cezaSaniye = 0;
@@ -119,6 +130,7 @@ export class Oturum {
     this.cezaBirim = s.cezaSaniye ?? VARSAYILAN_CEZA_SANIYE;
     this.gorunurluk = s.gorunurluk;
     this.saat = s.saat ?? (() => Date.now());
+    this.kalkanVerildi = s.kalkan === true && this.kip === 'yolculuk';
     this.sifirla();
   }
 
@@ -185,6 +197,13 @@ export class Oturum {
   }
   get yanlisSayisi(): number {
     return this._yanlisSayisi;
+  }
+  /** Kalkan hazır mı (verildi ve henüz harcanmadı). */
+  get kalkanHazir(): boolean {
+    return this.kalkanVerildi && !this._kalkanKullanildi;
+  }
+  get kalkanKullanildi(): boolean {
+    return this._kalkanKullanildi;
   }
   get ipucuSayisi(): number {
     return this._ipucuSayisi;
@@ -327,6 +346,12 @@ export class Oturum {
     // Parça geri seker: tahta değişmez, geçmişe girmez.
     this._yanlisSayisi++;
     if (this.kip === 'gunluk') this._cezaSaniye += this.cezaBirim;
+    if (this.kalkanHazir) {
+      this._kalkanKullanildi = true;
+      this.yay({ tur: 'yanlis', hucre, parca, kalkan: true });
+      this.yay({ tur: 'degisti' });
+      return;
+    }
     if (this.kip === 'yolculuk') {
       this._kalp--;
       this._kalpKaybi++;
@@ -498,6 +523,7 @@ export class Oturum {
       kalp: this._kalp,
       kalpKaybi: this._kalpKaybi,
       yanlisSayisi: this._yanlisSayisi,
+      kalkanKullanildi: this._kalkanKullanildi,
       ipucuSayisi: this._ipucuSayisi,
       basarisizDenetim: this._basarisizDenetim,
       cezaSaniye: this._cezaSaniye,
@@ -523,6 +549,7 @@ export class Oturum {
     this._kalp = a.kalp;
     this._kalpKaybi = a.kalpKaybi;
     this._yanlisSayisi = a.yanlisSayisi;
+    this._kalkanKullanildi = a.kalkanKullanildi === true;
     this._ipucuSayisi = a.ipucuSayisi;
     this._basarisizDenetim = a.basarisizDenetim;
     this._cezaSaniye = a.cezaSaniye;

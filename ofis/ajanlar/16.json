@@ -5,9 +5,14 @@
   "oda": "Mühendislik Odası",
   "hayvan": "🐢",
   "durum": "inceleniyor",
-  "is": "K2: kayıt sistemi teslim edildi, inceleme bekliyor",
-  "guncelleme": "2026-12-04T17:23:15.204Z",
+  "is": "KayitV2 (meta alanları, gelir, kozmetik)",
+  "guncelleme": "2026-12-04T18:11:21.626Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T18:11:21.626Z",
+      "is": "KayitV2 (meta alanları, gelir, kozmetik)",
+      "ozet": "KAYIT_SURUM=2: seriler.kusursuz.kayip, gunlukHaklar, gelir (GelirDurumu), kozmetik.sahip; V1→V2 geçişi meta.* sayaçlarını taşır; fd.gelir her yüklemede eşgüçlü birleştirilir; kayitGelirDeposu, kozmetikEkle; içe aktarma satın almaları korur; 19 yeni test (gerçek V1 örneği, zincir V0→V1→V2)"
+    },
     {
       "zaman": "2026-12-04T17:23:15.204Z",
       "is": "K2 kayıt sistemi",

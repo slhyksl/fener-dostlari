@@ -29,4 +29,4 @@ Bütün değişiklikler `degistir` üzerinden; seviye sonunda arayüz ayrıca `h
 - **Para avantaj sağlamaz:** ışık ve ipucu hiçbir açılma koşuluna girmez (testli).
 
 ## Kayıt
-V1 şeması değiştirilmedi. Şemada alanı olmayan küçük durumlar `basarimlar.sayaclar` içinde `meta.*` anahtarlarıyla (bkz. `seri.ts` `SAYAC`); V2 alanları Ajan 16'ya istendi.
+Kayıt V2 alanları (Ajan 16): kaybedilen seri `seriler.kusursuz.kayip`, günlük haklar `gunlukHaklar.seriKurtarma` / `gunlukHaklar.yardimEli` (`{gun: gunNo, sayi}`). V1'deki `basarimlar.sayaclar['meta.*']` değerleri geçişte buraya taşındı (`kayit/gecis.ts`).

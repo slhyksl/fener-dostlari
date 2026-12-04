@@ -3,6 +3,11 @@
 import { ODULLU_KULLANIMLAR, type OdulluKullanim, type UrunKimligi } from './tipler.ts';
 
 export const GELIR_DURUM_SURUM = 1;
+/**
+ * Gelir durumunun kayıttan önceki (K3 başı) ayrı localStorage anahtarı. Kayıt V2'den beri durum oyuncu
+ * kaydındadır (`kayit/gelir.ts kayitGelirDeposu`); bu anahtar yalnızca eski veriyi birleştirmek için okunur.
+ */
+export const GELIR_DEPO_ANAHTARI = 'fd.gelir';
 /** Çift ödül denetimi için saklanan en çok işlem kimliği (en yeniler kalır). */
 export const VERILEN_ISLEM_EN_COK = 500;
 

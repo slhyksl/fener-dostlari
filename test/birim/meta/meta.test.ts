@@ -7,7 +7,6 @@ import {
   DUNYA_SEVIYE,
   EKONOMI,
   Meta,
-  SAYAC,
   albumGuncelle,
   dunyaAcikMi,
   dunyaYildizi,
@@ -185,16 +184,16 @@ describe('Kusursuz Seri', () => {
   });
   it('kayıpta sıfırlanır; ışıkla kurtarma 15 × kademe, günde en fazla 3', () => {
     const k = kayit();
-    k.seriler.kusursuz = { sayac: 12, kademe: 3 };
+    k.seriler.kusursuz = { sayac: 12, kademe: 3, kayip: 0 };
     k.ekonomi.isik = 1000;
     expect(kurtarmaTeklifi(k, GUN)).toBeNull(); // kaybetmeden teklif yok
     expect(seriKaybet(k)).toEqual({ kayipSayac: 12, kayipKademe: 3 });
-    expect(k.seriler.kusursuz).toEqual({ sayac: 0, kademe: 0 });
+    expect(k.seriler.kusursuz).toEqual({ sayac: 0, kademe: 0, kayip: 12 });
     const t = kurtarmaTeklifi(k, GUN)!;
     expect(t.fiyat).toBe(EKONOMI.harcama.seriKurtarma.kademeBasina * 3);
     expect(seriKurtar(k, GUN, 'isik')).toBe(true);
     expect(k.ekonomi.isik).toBe(1000 - 45);
-    expect(k.seriler.kusursuz).toEqual({ sayac: 12, kademe: 3 });
+    expect(k.seriler.kusursuz).toEqual({ sayac: 12, kademe: 3, kayip: 0 });
     for (let i = 0; i < 2; i++) {
       seriKaybet(k);
       expect(seriKurtar(k, GUN, 'reklam')).toBe(true);
@@ -205,10 +204,10 @@ describe('Kusursuz Seri', () => {
   });
   it('kademe 0 iken kurtarma önerilmez; ışık yetmezse kurtarılmaz', () => {
     const k = kayit();
-    k.seriler.kusursuz = { sayac: 2, kademe: 0 };
+    k.seriler.kusursuz = { sayac: 2, kademe: 0, kayip: 0 };
     seriKaybet(k);
     expect(kurtarmaTeklifi(k, GUN)).toBeNull();
-    k.seriler.kusursuz = { sayac: 30, kademe: 5 };
+    k.seriler.kusursuz = { sayac: 30, kademe: 5, kayip: 0 };
     seriKaybet(k);
     k.ekonomi.isik = 10;
     expect(seriKurtar(k, GUN, 'isik')).toBe(false);
@@ -216,15 +215,15 @@ describe('Kusursuz Seri', () => {
   });
   it('kaybedilen seri, yeni bir seviye bitince artık kurtarılamaz', () => {
     const k = kayit();
-    k.seriler.kusursuz = { sayac: 7, kademe: 2 };
+    k.seriler.kusursuz = { sayac: 7, kademe: 2, kayip: 0 };
     seriKaybet(k);
     seriIlerlet(k, false);
     expect(kurtarmaTeklifi(k, GUN)).toBeNull();
-    expect(k.basarimlar.sayaclar[SAYAC.seriKayip]).toBe(0);
+    expect(k.seriler.kusursuz.kayip).toBe(0);
   });
   it('seri çarpanı seviye kazancına uygulanır (Meta)', () => {
     const k = kayit();
-    k.seriler.kusursuz = { sayac: 30, kademe: 5 };
+    k.seriler.kusursuz = { sayac: 30, kademe: 5, kayip: 0 };
     const m = new Meta(sahip(k), () => T0);
     expect(m.avantajlar()).toMatchObject({ kalkan: true, bedavaIpucu: true, isikCarpani: 1.3 });
     expect(m.seviyeBitti({ id: 'd1-001', yildiz: 3, kalpAlindi: false }).isikSeviye).toBe(Math.ceil(5 * 1.3));
