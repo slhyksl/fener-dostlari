@@ -4,9 +4,15 @@
   "kisa": "oynanis-botu",
   "oda": "Kalite Laboratuvarı",
   "hayvan": "🐭",
-  "durum": "bekliyor",
-  "is": "",
-  "guncelleme": "2026-12-04T16:20:10.466Z",
-  "teslimler": [],
+  "durum": "inceleniyor",
+  "is": "K1: oynanış botu teslim edildi (Ajan 30 incelemesi bekleniyor)",
+  "guncelleme": "2026-12-04T17:22:21.638Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:22:21.638Z",
+      "is": "K1 oynanış botu",
+      "ozet": "test/bot (3 oyuncu tipi, npm run bot, --hizli), test/birim/bot; D1 denge raporu: 2 sıçrama (18→19, 26→27), 2 arka arkaya zor seri (19–23, 27–30), 3–9 düzlük, 13 hedef dışı"
+    }
+  ],
   "dinleniyor": false
 }

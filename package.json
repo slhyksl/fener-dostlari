@@ -11,7 +11,8 @@
     "test": "vitest run",
     "seviye:uret": "node bulmaca/araclar/uret.ts",
     "seviye:dogrula": "node bulmaca/araclar/dogrula.ts",
-    "ofis": "node ofis/sunucu.mjs"
+    "ofis": "node ofis/sunucu.mjs",
+    "bot": "node test/bot/calistir.ts"
   },
   "engines": {
     "node": ">=22.18"
