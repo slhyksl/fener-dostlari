@@ -1,8 +1,16 @@
 {
-  "surum": "0.1.0",
+  "surum": "0.2.0",
   "tarih": "2026-12-04",
   "yenilikler": {
-    "tr": ["Fener Dostları'nın ilk feneri yandı."],
-    "en": ["The first lantern of Lantern Pals is lit."]
+    "tr": [
+      "Oyun artık oynanabilir: Ateş Böceği Ormanı'nın ilk 30 seviyesi.",
+      "Fener koy, ışığın akışını izle; her köşeyi aydınlat.",
+      "Nedenini anlatan ipuçları, sınırsız geri al ve yaprak notları."
+    ],
+    "en": [
+      "The game is now playable: the first 30 levels of Firefly Forest.",
+      "Place lanterns, watch the light flow, brighten every corner.",
+      "Hints that explain why, unlimited undo and leaf notes."
+    ]
   }
 }
