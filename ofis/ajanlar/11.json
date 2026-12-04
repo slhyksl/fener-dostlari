@@ -6,7 +6,12 @@
   "hayvan": "🕷️",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:20:10.419Z",
-  "teslimler": [],
+  "guncelleme": "2026-12-04T17:08:13.127Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:08:13.127Z",
+      "is": "K1 üreteç: tohumlu RNG, seviyeUret, kanonik imza, seviye:uret (Dünya 1, 30 seviye), seviye:dogrula; 8×8 ort. 20 ms"
+    }
+  ],
   "dinleniyor": false
 }
