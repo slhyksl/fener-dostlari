@@ -1,0 +1,79 @@
+// Arayüz ↔ kayıt köprüsü (Ajan 17). Arayüz ilerlemeyi, ayarları ve süren oturumu yalnızca
+// Ajan 16'nın KayitYoneticisi üzerinden okur/yazar (ofis/istekler/2026-12-04-16-kayit-baglama.md).
+
+import type { AnlikGoruntu } from '../oynanis/index.ts';
+import type { GecisHatasi, Kayit } from '../kayit/index.ts';
+import type { GorunumAyarlari } from './ayarlar.ts';
+import { kayittanIlerleme, type Ilerleme } from './ilerleme.ts';
+
+/** KayitYoneticisi'nin arayüzün kullandığı kısmı (testte sahte). */
+export interface KayitSahibi {
+  readonly kayit: Kayit;
+  degistir(f: (k: Kayit) => void): void;
+  hemenYaz(): Promise<void>;
+}
+
+/** Arayüzün kayıt işlemleri. */
+export class OyunKaydi {
+  private readonly y: KayitSahibi;
+
+  constructor(y: KayitSahibi) {
+    this.y = y;
+  }
+
+  ilerleme(): Ilerleme {
+    return kayittanIlerleme(this.y.kayit);
+  }
+
+  ayarlar(): GorunumAyarlari {
+    const a = this.y.kayit.ayarlar;
+    return { hareketAzalt: a.hareketAzalt, solEl: a.solEl, yaziOlcek: a.yaziOlcek };
+  }
+
+  ayarDegistir(a: Partial<GorunumAyarlari>): void {
+    this.y.degistir((k) => {
+      Object.assign(k.ayarlar, a);
+    });
+  }
+
+  /** Seviye açıldı: son seviye ve deneme sayısı. */
+  seviyeAcildi(id: string): void {
+    this.y.degistir((k) => {
+      k.sonSeviye = id;
+      const s = k.ilerleme[id] ?? { yildiz: 0, cozuldu: false, deneme: 0 };
+      s.deneme = (s.deneme ?? 0) + 1;
+      k.ilerleme[id] = s;
+    });
+  }
+
+  /** Seviye çözüldü: en iyi yıldız korunur (ilerleme asla azalmaz), süren oturum temizlenir, hemen yazılır. */
+  async seviyeCozuldu(id: string, yildiz: 1 | 2 | 3): Promise<void> {
+    this.y.degistir((k) => {
+      const s = k.ilerleme[id] ?? { yildiz: 0, cozuldu: false, deneme: 1 };
+      s.yildiz = Math.max(s.yildiz ?? 0, yildiz);
+      s.cozuldu = true;
+      k.ilerleme[id] = s;
+      if (k.surenOturum?.seviyeId === id) k.surenOturum = null;
+    });
+    await this.y.hemenYaz();
+  }
+
+  /** Yarıda kalan seviyenin anlık görüntüsü (yoksa null). */
+  surenOturum(): { seviyeId: string; anlik: AnlikGoruntu } | null {
+    return this.y.kayit.surenOturum ?? null;
+  }
+
+  /** Süren oturumu kaydeder (değişiklikler birleştirilip en fazla 1 sn'de bir yazılır). */
+  surenOturumKaydet(seviyeId: string, anlik: AnlikGoruntu | null): void {
+    this.y.degistir((k) => {
+      k.surenOturum = anlik ? { seviyeId, anlik } : null;
+    });
+  }
+}
+
+/** İçe aktarma hatası → dil anahtarı (bicim | surum | dogrulama; tanınmazsa genel). */
+export function iceAktarmaHataAnahtari(h: Pick<GecisHatasi, 'kod'> | unknown): string {
+  const kod = (h as { kod?: unknown } | null)?.kod;
+  if (kod === 'bicim' || kod === 'surum' || kod === 'dogrulama') return `kayit.hata.${kod}`;
+  return 'kayit.hata.genel';
+}

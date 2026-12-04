@@ -62,9 +62,18 @@ describe('ipucu motoru — Dünya 1 seviyeleri', () => {
     }
   });
 
+  // Dünya 1'in ilk 30 seviyesi (eğri v2) T4/T5 gerektirmez; dayanak davranışı burada elle kurulmuş
+  // T4 ve T5 gerektiren iki 5×5 tahtayla da sınanır (seviyeUret ile üretildi, T5 = iki turluk deneme).
+  const elle: Seviye[] = [
+    { id: 'elle-t4', tohum: 0, g: 5, y: 5, kademe: 2, teknikler: { T1: 3, T2: 2, T3: 4, T4: 1 },
+      tahta: ['....1', '..1..', '.....', '..0..', '2....'], cozum: '..F......F...F.F.....F...' },
+    { id: 'elle-t5', tohum: 0, g: 5, y: 5, kademe: 4, teknikler: { T1: 5, T2: 3, T3: 4, T4: 1, T5: 1 },
+      tahta: ['....0', '.0...', '.1.2.', '...#.', '0....'], cozum: 'F.......F.....F.F.....F..' },
+  ];
+
   it('dayanak: koy ipucunun görünmeyen (T4/T5) elemeleri yaprak, hücreleri çözümde yok', () => {
     let toplam = 0;
-    for (const { s, ipuclari } of oyunlar) {
+    for (const { s, ipuclari } of [...oyunlar, ...elle.map((s) => ({ s, ...ipuclariylaOyna(s) }))]) {
       const cozum = new Set(cozumuAyristir(s.cozum).map(anahtar));
       for (const ip of ipuclari) {
         if (ip.tur !== 'koy') {
@@ -81,8 +90,8 @@ describe('ipucu motoru — Dünya 1 seviyeleri', () => {
         }
       }
     }
-    // Dünya 1'de T4/T5 gerektiren seviyeler var; dayanak boş kalmamalı.
-    expect(toplam).toBeGreaterThan(0);
+    // En azından elle kurulmuş tahtalarda T4/T5 dayanağı var; dayanak boş kalmamalı.
+    expect(toplam).toBeGreaterThanOrEqual(3);
   });
 
   it('yanlış parça konmuşsa onu gösterir', () => {

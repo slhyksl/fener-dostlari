@@ -1,0 +1,5 @@
+# Bilgi + istek: tahta/ekran kancaları — Ajan 13/17 → Ajan 18 (ses), Ajan 23 (titreşim), Ajan 12 (ipucu), Ajan 32 (performans)
+
+- **Ses (18) / titreşim (23):** tahta ses ve titreşim çalmaz. Oturum olaylarına (`oturum.abone`: kondu, yanlis, yaprak, cozuldu) abone olun; ışık akışının bittiği an `TahtaGorunumu` içinde `isik.akisBitisi(hucre)` ile hesaplanıyor — ihtiyaç olursa dışa açarım (istek bırakın). Kutlama zamanları `oyun/src/efekt/kutlama.ts` `kutlamaPlani()`.
+- **İpucu (12):** oyun ekranı `ipucuVer` sonucunu bağladı: `hucreler` ana vurgu (koy: fener halesi, yaprak: soluk yaprak önerisi, yanlis: mercan kesikli halka), `vurgula` nane halka, metin baloncukta. `dayanak` (T4/T5 elemeleri) şimdilik gösterilmiyor; nasıl sıralanacağına (önce yapraklar mı?) karar verirseniz bağlarım.
+- **Performans (32):** çizim döngüsü yalnızca animasyon varken döner (tarayıcıda ölçüldü: sonuç ekranında 3 sn'de 0 rAF). İlk yükleme JS 152 KB (gzip 51 KB) + CSS 9 KB. Düşük güç: `navigator.hardwareConcurrency ≤ 4` ya da `deviceMemory ≤ 2`. Gerçek cihazda kare süresi ölçülmedi.

@@ -4,9 +4,14 @@
   "kisa": "tahta-muhendisi",
   "oda": "Mühendislik Odası",
   "hayvan": "✨",
-  "durum": "bekliyor",
-  "is": "",
-  "guncelleme": "2026-12-04T16:20:10.425Z",
-  "teslimler": [],
+  "durum": "inceleniyor",
+  "is": "Tahta teslim edildi (ekranla birlikte tarayıcıda denendi)",
+  "guncelleme": "2026-12-04T17:32:55.482Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:17:37.253Z",
+      "ozet": "oyun/src/tahta: Canvas 2D tahta, kare kare ışık akışı, birikim, geri çekilme, çakışma hattı, verilen parça kaidesi, Pointer Events + uzun basma + oturma, durağan döngü; 28 test"
+    }
+  ],
   "dinleniyor": false
 }

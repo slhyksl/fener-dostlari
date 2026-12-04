@@ -1,4 +1,23 @@
-// Fener Dostları — giriş noktası (K0: boş iskelet).
-const kap = document.getElementById('uygulama')!;
-document.body.style.cssText = 'margin:0;min-height:100vh;background:radial-gradient(circle at 50% 30%,#2a2550,#14122b 70%);color:#ffe9b0;font-family:system-ui,sans-serif;display:grid;place-items:center;';
-kap.innerHTML = '<div style="text-align:center"><div style="font-size:72px;filter:drop-shadow(0 0 24px #ffcf5a)">🏮</div><h1 style="font-weight:700;letter-spacing:.5px">Fener Dostları</h1></div>';
+// Fener Dostları — giriş noktası (Ajan 17). İlk açılışta kayıt/izin/reklam yok:
+// kayıt sessizce yüklenir ve oyun doğrudan Dünya 1 Seviye 1'i (ya da kalınan seviyeyi) açar.
+
+import './arayuz/stil.css';
+import dunya1 from '../../tasarim/seviyeler/dunya-1.json';
+import { aktifDil, dilSec } from './dil/dil.ts';
+import { kayitBaslat } from './kayit/index.ts';
+import { OyunKaydi } from './arayuz/kayitKoprusu.ts';
+import { Uygulama, type DunyaPaketi } from './arayuz/uygulama.ts';
+
+async function baslat(): Promise<void> {
+  const kap = document.getElementById('uygulama');
+  if (!kap) return;
+  const { yonetici, sonuc } = await kayitBaslat();
+  const dil = yonetici.kayit.ayarlar.dil;
+  if (dil) dilSec(dil);
+  document.documentElement.lang = aktifDil();
+  const paket = dunya1 as unknown as DunyaPaketi;
+  const uygulama = new Uygulama(kap, paket, new OyunKaydi(yonetici));
+  uygulama.baslat(sonuc.kaynak === 'yedek' || sonuc.bozukAnahtar !== null);
+}
+
+void baslat();
