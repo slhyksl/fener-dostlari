@@ -1,7 +1,7 @@
 // `npm run seviye:uret`: tasarim/egri/egri.json planından Dünya 1'in ilk 30 seviyesini üretir ve
 // tasarim/seviyeler/dunya-1.json dosyasına yazar. Aynı plan + aynı kod = aynı dosya (tekrarlanabilir).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { kanonikImza, seviyeUret, type UretecKurallari } from '../uretec/uretec.ts';
+import { kabulUyar, kanonikImza, seviyeUret, type KabulOlcutu, type UretecKurallari } from '../uretec/uretec.ts';
 import type { Seviye } from '../model.ts';
 
 const DUNYA = 1;
@@ -18,6 +18,23 @@ interface PlanSeviye {
   kademe: [number, number];
   kurallar: string[];
   evre?: string;
+  /** Kabul ölçütleri (genel.md §5): verilmeyen denetlenmez. */
+  enYuksekTeknik?: [number, number];
+  zorAdim?: [number, number];
+  sayiliKutuk?: [number, number];
+  sifirKutuk?: [number, number];
+  teknikAdim?: KabulOlcutu['teknikAdim'];
+}
+
+/** Plan satırından üretecin kabul ölçütü. */
+function planKabul(p: PlanSeviye): KabulOlcutu {
+  const k: KabulOlcutu = {};
+  if (p.enYuksekTeknik) k.enYuksekTeknik = p.enYuksekTeknik;
+  if (p.zorAdim) k.zorAdim = p.zorAdim;
+  if (p.sayiliKutuk) k.sayiliKutuk = p.sayiliKutuk;
+  if (p.sifirKutuk) k.sifirKutuk = p.sifirKutuk;
+  if (p.teknikAdim) k.teknikAdim = p.teknikAdim;
+  return k;
 }
 
 const kok = new URL('../../', import.meta.url);
@@ -58,7 +75,7 @@ for (const p of plan) {
   const kurallar: UretecKurallari = kutuk ? { kutuk: true } : { kutuk: false, ogretici: { kalanHamle } };
   for (let ek = 0; ek < 50 && !bulunan; ek++) {
     const tohum = DUNYA * 1_000_000 + p.no * 1000 + ek;
-    const s = seviyeUret({ tohum, g: p.g, y: p.y, hedefKademe: p.kademe, kurallar, enFazlaDeneme: 2000, id });
+    const s = seviyeUret({ tohum, g: p.g, y: p.y, hedefKademe: p.kademe, kabul: kutuk ? planKabul(p) : undefined, kurallar, enFazlaDeneme: 4000, id });
     if (!s) continue;
     const imza = kanonikImza(s.g, s.y, s.tahta);
     if (imzalar.has(imza)) continue;
@@ -67,6 +84,10 @@ for (const p of plan) {
   }
   if (!bulunan) {
     console.error(`HATA ${id}: ${p.g}×${p.y}, kademe ${p.kademe.join('–')} için seviye üretilemedi.`);
+    process.exit(1);
+  }
+  if (kutuk && !kabulUyar(bulunan, planKabul(p))) {
+    console.error(`HATA ${id}: kabul ölçütü tutmuyor.`);
     process.exit(1);
   }
   seviyeler.push(bulunan);

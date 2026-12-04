@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Seviye } from '../../../bulmaca/model.ts';
 import { seviyeDenetle } from '../../../bulmaca/uretec/denetim.ts';
 import { altTohum, rastgeleKur } from '../../../bulmaca/uretec/rastgele.ts';
-import { kanonikImza, seviyeUret } from '../../../bulmaca/uretec/uretec.ts';
+import { kabulUyar, kanonikImza, seviyeUret, type KabulOlcutu } from '../../../bulmaca/uretec/uretec.ts';
 
 describe('rastgele sayı üreteci', () => {
   it('platformdan bağımsız sabit dizi (mulberry32)', () => {
@@ -96,5 +96,59 @@ describe('seviye denetimi', () => {
     const sayisiz = s.tahta.map((r) => r.replace(/[0-4]/g, '#'));
     expect(seviyeDenetle({ ...s, tahta: sayisiz }).join()).toMatch(/çözüm/);
     expect(seviyeDenetle({ ...s, tahta: ['x'] }).length).toBeGreaterThan(0);
+  });
+});
+
+describe('kabul ölçütleri (eğri v2: enYuksekTeknik, zorAdim, sayiliKutuk, sifirKutuk, teknikAdim)', () => {
+  const s = { tahta: ['0.1', '#.2'], teknikler: { T1: 2, T3: 5, T4: 1 } };
+  it('kabulUyar her alanı ayrı denetler', () => {
+    expect(kabulUyar(s, undefined)).toBe(true);
+    expect(kabulUyar(s, { enYuksekTeknik: [4, 4] })).toBe(true);
+    expect(kabulUyar(s, { enYuksekTeknik: [0, 3] })).toBe(false);
+    expect(kabulUyar(s, { zorAdim: [1, 1] })).toBe(true);
+    expect(kabulUyar(s, { zorAdim: [2, 3] })).toBe(false);
+    expect(kabulUyar(s, { sayiliKutuk: [3, 3] })).toBe(true); // 0, 1, 2 (düz engel sayılmaz)
+    expect(kabulUyar(s, { sayiliKutuk: [4, 9] })).toBe(false);
+    expect(kabulUyar(s, { sifirKutuk: [1, 1] })).toBe(true);
+    expect(kabulUyar(s, { sifirKutuk: [0, 0] })).toBe(false);
+    expect(kabulUyar(s, { teknikAdim: { T3: [0, 5] } })).toBe(true);
+    expect(kabulUyar(s, { teknikAdim: { T3: [0, 4] } })).toBe(false);
+    expect(kabulUyar(s, { teknikAdim: { T2: [1, 3] } })).toBe(false);
+  });
+  it('üreteç ölçütü tutmayan seviyeyi kabul etmez', () => {
+    const kabul: KabulOlcutu = { enYuksekTeknik: [0, 3], sayiliKutuk: [3, 6], sifirKutuk: [1, 2], teknikAdim: { T3: [0, 6] } };
+    const v = seviyeUret({ tohum: 5, g: 6, y: 6, hedefKademe: [1, 10], kabul, enFazlaDeneme: 4000 })!;
+    expect(v).not.toBeNull();
+    expect(kabulUyar(v, kabul)).toBe(true);
+    expect(Math.max(...Object.keys(v.teknikler).map((t) => Number(t.slice(1))))).toBeLessThanOrEqual(3);
+  });
+});
+
+describe('eğri planı ve Dünya 1 paketi uyumu', () => {
+  const egri = JSON.parse(readFileSync(new URL('../../../tasarim/egri/egri.json', import.meta.url), 'utf8')) as {
+    dunyalar: { dunya: number; seviyeler: ({ no: number; g: number; y: number; kademe: [number, number] } & KabulOlcutu)[] }[];
+  };
+  const plan = egri.dunyalar.find((d) => d.dunya === 1)!.seviyeler;
+  const paket = JSON.parse(readFileSync(new URL('../../../tasarim/seviyeler/dunya-1.json', import.meta.url), 'utf8')) as { seviyeler: Seviye[] };
+  it('her üretilmiş seviye planın boyutuna, kademesine ve kabul ölçütüne uyar', () => {
+    for (const s of paket.seviyeler) {
+      const p = plan.find((x) => x.no === Number(s.id.slice(-3)))!;
+      expect([s.g, s.y], s.id).toEqual([p.g, p.y]);
+      expect(s.kademe, s.id).toBeGreaterThanOrEqual(p.kademe[0]);
+      expect(s.kademe, s.id).toBeLessThanOrEqual(p.kademe[1]);
+      if (!s.verilen) expect(kabulUyar(s, p), s.id).toBe(true);
+    }
+  });
+  it('dunya-1.md seviye tablosu egri.json ile aynı (no, boyut, kademe)', () => {
+    const md = readFileSync(new URL('../../../tasarim/egri/dunya-1.md', import.meta.url), 'utf8');
+    const satirlar = md.split(/\r?\n/).filter((l) => /^\| \d+( ★)? \| \d+×\d+ \|/.test(l));
+    expect(satirlar.length).toBe(plan.length);
+    satirlar.forEach((l, i) => {
+      const h = l.split('|').map((x) => x.trim());
+      const p = plan[i]!;
+      expect(h[1]!.replace(' ★', ''), l).toBe(String(p.no));
+      expect(h[2], l).toBe(`${p.g}×${p.y}`);
+      expect(h[3], l).toBe(p.kademe[0] === p.kademe[1] ? `${p.kademe[0]}` : `${p.kademe[0]}–${p.kademe[1]}`);
+    });
   });
 });

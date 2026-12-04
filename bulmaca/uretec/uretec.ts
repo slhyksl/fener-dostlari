@@ -25,12 +25,48 @@ export interface UretecKurallari {
   ogretici?: { kalanHamle: [number, number] };
 }
 
+/**
+ * Kademeye ek kabul ölçütleri (tasarim/egri/genel.md §5, seviye başına isteğe bağlı alanlar).
+ * Hepsi [alt, üst] dahil aralıktır; verilmeyen ölçüt denetlenmez.
+ */
+export interface KabulOlcutu {
+  /** İnsan çözücüsünün kullandığı en yüksek teknik (0–5; T3 = 3). */
+  enYuksekTeknik?: [number, number];
+  /** Zor adım sayısı: T4 + T5 adımlarının toplamı. */
+  zorAdim?: [number, number];
+  /** Tahtadaki sayılı kütük sayısı. */
+  sayiliKutuk?: [number, number];
+  /** Tahtadaki 0 yazılı kütük sayısı. */
+  sifirKutuk?: [number, number];
+  /** Teknik başına adım sayısı aralığı, ör. { T3: [0, 5] } (darboğaz sayısı; yeni oyuncunun takılma riski). */
+  teknikAdim?: Partial<Record<'T1' | 'T2' | 'T3' | 'T4' | 'T5', [number, number]>>;
+}
+
+/** Üretilen seviye kabul ölçütlerine uyuyor mu? (saf; testlerde ve `seviye:uret` denetiminde de kullanılır) */
+export function kabulUyar(
+  s: Pick<Seviye, 'tahta' | 'teknikler'> & { enYuksek?: number },
+  k: KabulOlcutu | undefined,
+): boolean {
+  if (!k) return true;
+  const ara = (x: number, a?: [number, number]): boolean => !a || (x >= a[0] && x <= a[1]);
+  const t = s.teknikler ?? {};
+  const enYuksek = s.enYuksek ?? Math.max(0, ...Object.keys(t).map((x) => Number(x.slice(1))));
+  const zor = (t['T4'] ?? 0) + (t['T5'] ?? 0);
+  const metin = s.tahta.join('');
+  const sayili = (metin.match(/[0-4]/g) ?? []).length;
+  const sifir = (metin.match(/0/g) ?? []).length;
+  const teknikTutar = Object.entries(k.teknikAdim ?? {}).every(([ad, a]) => ara(t[ad] ?? 0, a));
+  return ara(enYuksek, k.enYuksekTeknik) && ara(zor, k.zorAdim) && ara(sayili, k.sayiliKutuk) && ara(sifir, k.sifirKutuk) && teknikTutar;
+}
+
 export interface UretecAyari {
   tohum: number;
   g: number;
   y: number;
   /** Kabul edilen kademe aralığı [min, max]. */
   hedefKademe: [number, number];
+  /** Kademeye ek kabul ölçütleri (en yüksek teknik, zor adım, kütük sayıları). */
+  kabul?: KabulOlcutu;
   kurallar?: UretecKurallari;
   /** Denenecek en fazla alt tohum (varsayılan 400). */
   enFazlaDeneme?: number;
@@ -205,6 +241,7 @@ function birDeneme(tohum: number, ayar: UretecAyari): Omit<Seviye, 'id' | 'tohum
   const insan = insanCoz(km);
   if (!insan.cozuldu) return null;
   if (insan.kademe < ayar.hedefKademe[0] || insan.kademe > ayar.hedefKademe[1]) return null;
+  if (!kabulUyar({ tahta: satirlar(g, y, h), teknikler: insan.teknikler, enYuksek: insan.enYuksek }, ayar.kabul)) return null;
   const cozum = coz(km);
   if (!cozum) return null;
   return {

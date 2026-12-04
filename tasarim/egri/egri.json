@@ -17,7 +17,7 @@
     {
      "bas": 1,
      "son": 12,
-     "odak": "Temel kural (1–3), sayılı kütük (4–6)",
+     "odak": "Temel kural (1–3), sayılı kütük (4–6); ilk dikdörtgen tahta (6), ilk 6×6 (8), ilk 6×7 (11)",
      "kurallar": [
       "temel",
       "kutuk"
@@ -26,7 +26,7 @@
     {
      "bas": 13,
      "son": 24,
-     "odak": "Sıfırlı kütük ve dolu kütük (T1)",
+     "odak": "0 kütüğü: komşularına fener konmaz (T1); 6×6 olağanlaşır, ilk 7×7 (23)",
      "kurallar": [
       "temel",
       "kutuk"
@@ -35,7 +35,7 @@
     {
      "bas": 25,
      "son": 36,
-     "odak": "Sayısı dolan kütük, yasak komşular (T3)",
+     "odak": "Sayısı dolan kütük, yasak komşular (T3); 6×6 ana tahta, 6×7 karıştırlar, 7×7 zirve (35)",
      "kurallar": [
       "temel",
       "kutuk"
@@ -44,7 +44,7 @@
     {
      "bas": 37,
      "son": 48,
-     "odak": "Tek aydınlatıcısı kalan kare, uzun koridorlar (T2)",
+     "odak": "Tek aydınlatıcısı kalan kare, uzun koridorlar (T2); 7×7 olağanlaşır, ilk 7×8 (47)",
      "kurallar": [
       "temel",
       "kutuk"
@@ -53,7 +53,7 @@
     {
      "bas": 49,
      "son": 60,
-     "odak": "Köşe ve çift kısıt okuma (T4)",
+     "odak": "Köşe ve çift kısıt okuma (T4): iki kısıt ilk kez birlikte, önce küçük tahtada",
      "kurallar": [
       "temel",
       "kutuk"
@@ -116,13 +116,31 @@
      "y": 5,
      "kademe": [
       1,
-      2
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
      "evre": "tanit",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      3,
+      5
+     ],
+     "sifirKutuk": [
+      0,
+      0
+     ],
+     "teknikAdim": {
+      "T3": [
+       0,
+       4
+      ]
+     },
      "yeni": true
     },
     {
@@ -131,55 +149,103 @@
      "y": 5,
      "kademe": [
       1,
-      2
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "tanit"
+     "evre": "tanit",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      2,
+      4
+     ],
+     "sifirKutuk": [
+      0,
+      0
+     ]
     },
     {
      "no": 6,
      "g": 5,
-     "y": 5,
+     "y": 6,
      "kademe": [
       1,
-      2
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "tanit"
+     "evre": "tanit",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      3,
+      5
+     ],
+     "sifirKutuk": [
+      0,
+      0
+     ]
     },
     {
      "no": 7,
      "g": 5,
-     "y": 5,
+     "y": 6,
      "kademe": [
       1,
-      2
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "pekistir"
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      1,
+      3
+     ],
+     "sifirKutuk": [
+      0,
+      0
+     ]
     },
     {
      "no": 8,
-     "g": 5,
-     "y": 5,
+     "g": 6,
+     "y": 6,
      "kademe": [
       1,
-      2
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "pekistir"
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      2,
+      4
+     ],
+     "sifirKutuk": [
+      0,
+      0
+     ]
     },
     {
      "no": 9,
@@ -193,35 +259,73 @@
       "temel",
       "kutuk"
      ],
-     "evre": "nefes"
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      3,
+      5
+     ],
+     "sifirKutuk": [
+      0,
+      0
+     ],
+     "teknikAdim": {
+      "T3": [
+       0,
+       4
+      ]
+     }
     },
     {
      "no": 10,
-     "g": 5,
-     "y": 5,
+     "g": 6,
+     "y": 6,
      "kademe": [
-      2,
-      3
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "karistir"
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      1,
+      3
+     ],
+     "sifirKutuk": [
+      0,
+      0
+     ]
     },
     {
      "no": 11,
      "g": 6,
-     "y": 6,
+     "y": 7,
      "kademe": [
-      3,
-      4
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "zirve"
+     "evre": "zirve",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sifirKutuk": [
+      0,
+      0
+     ]
     },
     {
      "no": 12,
@@ -235,7 +339,25 @@
       "temel",
       "kutuk"
      ],
-     "evre": "nefes"
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      3,
+      5
+     ],
+     "sifirKutuk": [
+      0,
+      0
+     ],
+     "teknikAdim": {
+      "T3": [
+       0,
+       4
+      ]
+     }
     },
     {
      "no": 13,
@@ -250,6 +372,14 @@
       "kutuk"
      ],
      "evre": "tanit",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sifirKutuk": [
+      1,
+      2
+     ],
      "yeni": true
     },
     {
@@ -264,49 +394,81 @@
       "temel",
       "kutuk"
      ],
-     "evre": "tanit"
+     "evre": "tanit",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sifirKutuk": [
+      1,
+      2
+     ]
     },
     {
      "no": 15,
      "g": 5,
-     "y": 5,
+     "y": 6,
      "kademe": [
-      2,
-      3
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "pekistir"
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sifirKutuk": [
+      1,
+      3
+     ]
     },
     {
      "no": 16,
-     "g": 5,
-     "y": 5,
+     "g": 6,
+     "y": 6,
      "kademe": [
-      2,
-      3
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "pekistir"
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sifirKutuk": [
+      1,
+      3
+     ]
     },
     {
      "no": 17,
      "g": 5,
-     "y": 5,
+     "y": 6,
      "kademe": [
-      2,
-      3
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "pekistir"
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sifirKutuk": [
+      1,
+      3
+     ]
     },
     {
      "no": 18,
@@ -314,83 +476,149 @@
      "y": 5,
      "kademe": [
       1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      3,
+      5
+     ],
+     "teknikAdim": {
+      "T3": [
+       0,
+       4
+      ]
+     }
+    },
+    {
+     "no": 19,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sifirKutuk": [
+      1,
+      3
+     ],
+     "teknikAdim": {
+      "T3": [
+       0,
+       6
+      ]
+     }
+    },
+    {
+     "no": 20,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      1,
+      3
+     ],
+     "sifirKutuk": [
+      1,
+      3
+     ]
+    },
+    {
+     "no": 21,
+     "g": 5,
+     "y": 6,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
+    },
+    {
+     "no": 22,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      2,
+      4
+     ],
+     "sifirKutuk": [
+      1,
+      3
+     ]
+    },
+    {
+     "no": 23,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      2,
       2
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "nefes"
-    },
-    {
-     "no": 19,
-     "g": 5,
-     "y": 5,
-     "kademe": [
-      3,
-      4
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "karistir"
-    },
-    {
-     "no": 20,
-     "g": 5,
-     "y": 5,
-     "kademe": [
-      3,
-      4
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "karistir"
-    },
-    {
-     "no": 21,
-     "g": 5,
-     "y": 5,
-     "kademe": [
-      2,
+     "evre": "zirve",
+     "enYuksekTeknik": [
+      0,
       3
      ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "pekistir"
-    },
-    {
-     "no": 22,
-     "g": 5,
-     "y": 5,
-     "kademe": [
-      3,
-      4
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "karistir"
-    },
-    {
-     "no": 23,
-     "g": 6,
-     "y": 6,
-     "kademe": [
-      4,
-      5
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "zirve"
+     "teknikAdim": {
+      "T3": [
+       0,
+       7
+      ]
+     }
     },
     {
      "no": 24,
@@ -398,13 +626,27 @@
      "y": 5,
      "kademe": [
       1,
-      2
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "nefes"
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      3,
+      5
+     ],
+     "teknikAdim": {
+      "T3": [
+       0,
+       4
+      ]
+     }
     },
     {
      "no": 25,
@@ -419,6 +661,14 @@
       "kutuk"
      ],
      "evre": "tanit",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      3,
+      5
+     ],
      "yeni": true
     },
     {
@@ -433,133 +683,193 @@
       "temel",
       "kutuk"
      ],
-     "evre": "tanit"
+     "evre": "tanit",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      3,
+      5
+     ]
     },
     {
      "no": 27,
      "g": 6,
      "y": 6,
      "kademe": [
-      2,
-      3
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "pekistir"
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "teknikAdim": {
+      "T3": [
+       0,
+       6
+      ]
+     }
     },
     {
      "no": 28,
      "g": 6,
      "y": 6,
      "kademe": [
-      2,
-      3
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "pekistir"
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 29,
-     "g": 6,
-     "y": 6,
-     "kademe": [
-      2,
-      3
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "pekistir"
-    },
-    {
-     "no": 30,
-     "g": 6,
+     "g": 5,
      "y": 6,
      "kademe": [
       1,
-      2
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "nefes"
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
+    },
+    {
+     "no": 30,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
+     "sayiliKutuk": [
+      3,
+      5
+     ],
+     "teknikAdim": {
+      "T3": [
+       0,
+       4
+      ]
+     }
     },
     {
      "no": 31,
      "g": 6,
-     "y": 6,
+     "y": 7,
      "kademe": [
-      3,
-      4
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "karistir"
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 32,
      "g": 6,
      "y": 6,
      "kademe": [
-      3,
-      4
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "karistir"
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 33,
      "g": 6,
      "y": 6,
      "kademe": [
-      2,
-      3
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "pekistir"
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 34,
      "g": 6,
-     "y": 6,
+     "y": 7,
      "kademe": [
-      3,
-      4
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "karistir"
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 35,
      "g": 7,
-     "y": 8,
+     "y": 7,
      "kademe": [
-      4,
-      5
+      2,
+      2
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "zirve"
+     "evre": "zirve",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 36,
@@ -567,189 +877,241 @@
      "y": 6,
      "kademe": [
       1,
-      2
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "nefes"
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 37,
      "g": 5,
-     "y": 5,
+     "y": 6,
      "kademe": [
       1,
-      2
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
      "evre": "tanit",
+     "enYuksekTeknik": [
+      0,
+      3
+     ],
      "yeni": true
     },
     {
      "no": 38,
-     "g": 5,
-     "y": 5,
+     "g": 6,
+     "y": 6,
      "kademe": [
       1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
+    },
+    {
+     "no": 39,
+     "g": 6,
+     "y": 7,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
+    },
+    {
+     "no": 40,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      2,
       2
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "tanit"
-    },
-    {
-     "no": 39,
-     "g": 6,
-     "y": 6,
-     "kademe": [
-      3,
-      4
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "pekistir"
-    },
-    {
-     "no": 40,
-     "g": 6,
-     "y": 6,
-     "kademe": [
-      3,
-      4
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "pekistir"
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 41,
      "g": 6,
-     "y": 6,
+     "y": 7,
      "kademe": [
-      3,
-      4
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "pekistir"
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 42,
      "g": 6,
      "y": 6,
      "kademe": [
-      2,
-      3
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "nefes"
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 43,
      "g": 7,
-     "y": 8,
+     "y": 7,
      "kademe": [
-      4,
-      5
+      2,
+      2
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "karistir"
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 44,
-     "g": 7,
-     "y": 8,
+     "g": 6,
+     "y": 7,
      "kademe": [
-      4,
-      5
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "karistir"
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 45,
      "g": 6,
-     "y": 6,
+     "y": 7,
      "kademe": [
-      3,
-      4
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "pekistir"
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 46,
      "g": 7,
-     "y": 8,
+     "y": 7,
      "kademe": [
-      4,
-      5
+      2,
+      2
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "karistir"
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 47,
      "g": 7,
      "y": 8,
      "kademe": [
-      4,
-      5
+      2,
+      2
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "zirve"
+     "evre": "zirve",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 48,
      "g": 6,
      "y": 6,
      "kademe": [
-      2,
-      3
+      1,
+      1
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "nefes"
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
     },
     {
      "no": 49,
-     "g": 6,
-     "y": 6,
+     "g": 5,
+     "y": 5,
      "kademe": [
-      1,
+      2,
       2
      ],
      "kurallar": [
@@ -757,10 +1119,363 @@
       "kutuk"
      ],
      "evre": "tanit",
+     "enYuksekTeknik": [
+      4,
+      4
+     ],
+     "zorAdim": [
+      1,
+      1
+     ],
      "yeni": true
     },
     {
      "no": 50,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      2,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "enYuksekTeknik": [
+      4,
+      4
+     ],
+     "zorAdim": [
+      1,
+      1
+     ]
+    },
+    {
+     "no": 51,
+     "g": 5,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      4,
+      4
+     ],
+     "zorAdim": [
+      1,
+      2
+     ]
+    },
+    {
+     "no": 52,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      4,
+      4
+     ],
+     "zorAdim": [
+      1,
+      2
+     ]
+    },
+    {
+     "no": 53,
+     "g": 5,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      4,
+      4
+     ],
+     "zorAdim": [
+      1,
+      2
+     ]
+    },
+    {
+     "no": 54,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
+    },
+    {
+     "no": 55,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      4,
+      4
+     ],
+     "zorAdim": [
+      2,
+      3
+     ]
+    },
+    {
+     "no": 56,
+     "g": 6,
+     "y": 7,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      4,
+      4
+     ],
+     "zorAdim": [
+      1,
+      2
+     ]
+    },
+    {
+     "no": 57,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      4,
+      4
+     ],
+     "zorAdim": [
+      1,
+      1
+     ]
+    },
+    {
+     "no": 58,
+     "g": 6,
+     "y": 7,
+     "kademe": [
+      3,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      4,
+      4
+     ],
+     "zorAdim": [
+      2,
+      3
+     ]
+    },
+    {
+     "no": 59,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "zirve",
+     "enYuksekTeknik": [
+      4,
+      4
+     ],
+     "zorAdim": [
+      2,
+      4
+     ]
+    },
+    {
+     "no": 60,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
+      3
+     ]
+    },
+    {
+     "no": 61,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "enYuksekTeknik": [
+      5,
+      5
+     ],
+     "zorAdim": [
+      1,
+      2
+     ],
+     "yeni": true
+    },
+    {
+     "no": 62,
+     "g": 5,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "enYuksekTeknik": [
+      5,
+      5
+     ],
+     "zorAdim": [
+      1,
+      2
+     ]
+    },
+    {
+     "no": 63,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      4,
+      5
+     ],
+     "zorAdim": [
+      1,
+      3
+     ]
+    },
+    {
+     "no": 64,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir",
+     "enYuksekTeknik": [
+      4,
+      5
+     ],
+     "zorAdim": [
+      1,
+      3
+     ]
+    },
+    {
+     "no": 65,
+     "g": 6,
+     "y": 7,
+     "kademe": [
+      3,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      4,
+      5
+     ],
+     "zorAdim": [
+      2,
+      4
+     ]
+    },
+    {
+     "no": 66,
      "g": 6,
      "y": 6,
      "kademe": [
@@ -771,358 +1486,213 @@
       "temel",
       "kutuk"
      ],
-     "evre": "tanit"
-    },
-    {
-     "no": 51,
-     "g": 7,
-     "y": 7,
-     "kademe": [
-      3,
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
       4
      ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "pekistir"
-    },
-    {
-     "no": 52,
-     "g": 7,
-     "y": 7,
-     "kademe": [
-      3,
-      4
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "pekistir"
-    },
-    {
-     "no": 53,
-     "g": 7,
-     "y": 7,
-     "kademe": [
-      3,
-      4
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "pekistir"
-    },
-    {
-     "no": 54,
-     "g": 7,
-     "y": 7,
-     "kademe": [
-      2,
-      3
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "nefes"
-    },
-    {
-     "no": 55,
-     "g": 7,
-     "y": 8,
-     "kademe": [
-      4,
-      5
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "karistir"
-    },
-    {
-     "no": 56,
-     "g": 7,
-     "y": 8,
-     "kademe": [
-      4,
-      5
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "karistir"
-    },
-    {
-     "no": 57,
-     "g": 7,
-     "y": 7,
-     "kademe": [
-      3,
-      4
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "pekistir"
-    },
-    {
-     "no": 58,
-     "g": 7,
-     "y": 8,
-     "kademe": [
-      4,
-      5
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "karistir"
-    },
-    {
-     "no": 59,
-     "g": 7,
-     "y": 8,
-     "kademe": [
-      4,
-      5
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "zirve"
-    },
-    {
-     "no": 60,
-     "g": 7,
-     "y": 7,
-     "kademe": [
-      2,
-      3
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "nefes"
-    },
-    {
-     "no": 61,
-     "g": 6,
-     "y": 6,
-     "kademe": [
-      2,
-      3
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "tanit",
-     "yeni": true
-    },
-    {
-     "no": 62,
-     "g": 6,
-     "y": 6,
-     "kademe": [
-      2,
-      3
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "tanit"
-    },
-    {
-     "no": 63,
-     "g": 7,
-     "y": 7,
-     "kademe": [
-      4,
-      5
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "pekistir"
-    },
-    {
-     "no": 64,
-     "g": 7,
-     "y": 7,
-     "kademe": [
-      4,
-      5
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "pekistir"
-    },
-    {
-     "no": 65,
-     "g": 7,
-     "y": 8,
-     "kademe": [
-      5,
-      5
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "karistir"
-    },
-    {
-     "no": 66,
-     "g": 7,
-     "y": 7,
-     "kademe": [
-      3,
-      4
-     ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "nefes"
+     "zorAdim": [
+      0,
+      1
+     ]
     },
     {
      "no": 67,
-     "g": 7,
-     "y": 7,
+     "g": 6,
+     "y": 6,
      "kademe": [
+      2,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir",
+     "enYuksekTeknik": [
       4,
       5
      ],
-     "kurallar": [
-      "temel",
-      "kutuk"
-     ],
-     "evre": "pekistir"
+     "zorAdim": [
+      1,
+      3
+     ]
     },
     {
      "no": 68,
-     "g": 7,
-     "y": 8,
+     "g": 6,
+     "y": 7,
      "kademe": [
-      5,
+      3,
       5
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "karistir"
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      4,
+      5
+     ],
+     "zorAdim": [
+      2,
+      4
+     ]
     },
     {
      "no": 69,
      "g": 7,
-     "y": 8,
+     "y": 7,
      "kademe": [
-      5,
+      4,
       5
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "karistir"
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      4,
+      5
+     ],
+     "zorAdim": [
+      2,
+      4
+     ]
     },
     {
      "no": 70,
-     "g": 7,
-     "y": 7,
+     "g": 6,
+     "y": 6,
      "kademe": [
-      3,
-      4
+      1,
+      2
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "nefes"
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
+      4
+     ],
+     "zorAdim": [
+      0,
+      1
+     ]
     },
     {
      "no": 71,
      "g": 7,
-     "y": 8,
+     "y": 7,
      "kademe": [
-      5,
+      4,
       5
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "karistir"
+     "evre": "karistir",
+     "enYuksekTeknik": [
+      4,
+      5
+     ],
+     "zorAdim": [
+      2,
+      4
+     ]
     },
     {
      "no": 72,
      "g": 7,
      "y": 8,
      "kademe": [
-      4,
+      5,
       5
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "zirve"
+     "evre": "zirve",
+     "enYuksekTeknik": [
+      5,
+      5
+     ],
+     "zorAdim": [
+      2,
+      5
+     ]
     },
     {
      "no": 73,
-     "g": 7,
-     "y": 7,
+     "g": 6,
+     "y": 6,
      "kademe": [
-      3,
-      4
+      1,
+      2
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "nefes"
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
+      4
+     ],
+     "zorAdim": [
+      0,
+      1
+     ]
     },
     {
      "no": 74,
      "g": 7,
      "y": 8,
      "kademe": [
-      4,
+      5,
       5
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "zirve"
+     "evre": "zirve",
+     "enYuksekTeknik": [
+      5,
+      5
+     ],
+     "zorAdim": [
+      3,
+      6
+     ]
     },
     {
      "no": 75,
-     "g": 7,
+     "g": 6,
      "y": 7,
      "kademe": [
-      3,
-      4
+      1,
+      2
      ],
      "kurallar": [
       "temel",
       "kutuk"
      ],
-     "evre": "nefes"
+     "evre": "nefes",
+     "enYuksekTeknik": [
+      0,
+      4
+     ],
+     "zorAdim": [
+      0,
+      1
+     ]
     }
    ]
   },

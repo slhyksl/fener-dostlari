@@ -1,6 +1,6 @@
 # Zorluk Eğrisi — Genel (Ajan 06)
 
-Sürüm 1 · 2026-12-04 · Üst belge: [../GDD.md](../GDD.md) · Kural tanımları: [../kurallar.md](../kurallar.md)
+Sürüm 2 · 2026-12-04 · Üst belge: [../GDD.md](../GDD.md) · Kural tanımları: [../kurallar.md](../kurallar.md)
 
 Dünya dosyaları: [dunya-1](dunya-1.md) · [dunya-2](dunya-2.md) · [dunya-3](dunya-3.md) · [dunya-4](dunya-4.md) · [dunya-5](dunya-5.md) · [dunya-6](dunya-6.md) · [dunya-7](dunya-7.md) · [dunya-8](dunya-8.md)
 Makine kopyası (üreteç bunu okur): [egri.json](egri.json)
@@ -67,6 +67,13 @@ Telefonda en büyük tahta 10×10'dur. Dikey ekran için `g ≤ y` (genişlik y�
 - `kademe`: üretecin kabul edeceği `[alt, üst]` aralığı (dahil). Üretilen seviye bu aralıkta değilse atılır.
 - `kurallar`: o seviyede **en az bir kez** bulunması gereken kurallar. `temel` her zaman vardır. `kutuk` dışındaki bir kural listede yoksa o hücre türü o seviyede kullanılmaz.
 - `yeni`: yalnızca bloğun ilk seviyesinde (ve D1-4'te) `true`; öğretici akışı (Ajan 12) bunu tetikler.
+- **Kabul ölçütleri (isteğe bağlı, v2).** Kademe tek başına zorluğu anlatmaz (ör. 6×6'da yalnızca T1–T3 de, tek T4 de kademe 1–2 çıkar; oysa ölçülen süre ve yeni oyuncunun takılması çok farklıdır). Bu yüzden seviye satırına şu `[alt, üst]` (dahil) aralıkları yazılabilir; üreteç (`bulmaca/uretec/uretec.ts` `kabulUyar`) tutmayan adayı atar, `seviye:uret` sonuçta yeniden denetler:
+  - `enYuksekTeknik`: insan çözücüsünün kullandığı en yüksek teknik (0–5; `[0,3]` = T4/T5 gerekmez).
+  - `zorAdim`: T4 + T5 adımlarının toplamı.
+  - `sayiliKutuk`: tahtadaki sayılı kütük sayısı (0 dahil).
+  - `sifirKutuk`: tahtadaki 0 kütüğü sayısı (`[0,0]` = bu seviyede 0 kütüğü yok).
+  - `teknikAdim`: teknik başına adım sayısı, ör. `{ "T3": [0, 4] }`. T3 adım sayısı yeni oyuncunun takılma riskiyle ilişkili (ölçüm: 200 seviye, r = 0,40); nefes seviyelerinde üst sınır konur.
+  Kademe aralığı bu ölçütlerden kademe formülüyle hesaplanır (D1: `dunya-1-plan.mjs`).
 - `ayar.cicek: false` (D8 blok 1): renkli seviye ama çiçek konmaz.
 - Mumlu seviye: `kurallar` içinde `mum` varsa SEMA'daki `mumlar: true`; renk varsa `renkli: true`.
 
@@ -80,6 +87,13 @@ Telefonda en büyük tahta 10×10'dur. Dikey ekran için `g ≤ y` (genişlik y�
 
 Ajan 29 her seviyeyi yeni/orta/usta tipleriyle oynar. Ölçüt: aynı evredeki komşu seviyeler arasında orta oyuncu süresi 2 katından fazla sıçrarsa ya da 5 ardışık seviyede süre ±%10'dan az değişirse (düzlük) Ajan 06 ilgili satırları düzeltir ve `egri.json` yeniden üretilir. Hedef süre: tanıt 20–45 sn, pekiştir 40–75 sn, karıştır 60–100 sn, zirve 90–150 sn, nefes 25–50 sn (orta oyuncu).
 
+Ek ölçütler (v2): komşu seviyeler arasında orta süre ×2'den fazla artmaz; ölçülen zorlukta (orta süre ≥ dünya ortancası ×1,5 ya da yeni oyuncuda kalp bitme ≥ %25) arka arkaya üç seviye olmaz; yeni oyuncunun kalp bitme oranı hiçbir seviyede %25'i geçmez. Zorluk öncelikle **tahta boyutu** ve **ipucu (kütük) sayısıyla** dalgalandırılır; T4 yeni oyuncuda kalp bitirdiği için (tek T4 adımlı 6×6'da %10–50) bir dünyada ancak kendi bloğunda, önce küçük tahtada gelir.
+
+Tahta biçimi: dikdörtgen tahtalar (5×6, 6×7, 7×8; `g ≤ y`) yalnızca karıştır/zirvede değil, çeşit için her evrede kullanılabilir. 5 ardışık seviye aynı boyutta olmaz (düzlük).
+
+D1 makine kopyası betikle yazılır: `node tasarim/egri/dunya-1-plan.mjs` (egri.json `dunya: 1` + dunya-1.md tablosu birlikte; genel kuralları da denetler). Diğer dünyalar v1 tablosundadır.
+
 ## 8. Değişiklik kaydı
 - v1 (2026-12-04): 8 dünya × 75 seviye planı, egri.json.
+- v2 (2026-12-04): denge raporu (Ajan 29) üzerine D1 1–75 yeniden planlandı: 1–48'de T4/T5 yok, zorluk boyut (5×5 → 5×6 → 6×6 → 6×7 → 7×7 → 7×8) ve kütük sayısıyla dalgalanır; yenilikler 4 (kütük), 13 (0 kütüğü), 25 (dolu kütük/T3), 37 (tek aydınlatıcı, büyük tahta), 49 (T4, 5×5'te), 61 (T5). Seviye başına kabul ölçütleri eklendi (§5). Bot (tohum 29, n=20): sıçrama 0, üç zor 0, düzlük 0, yeni oyuncu kalp bitme en çok %20 (n=100'de en çok %14).
 - v1.1 (2026-12-04): dünya dosyalarının başlığındaki kademe/tahta aralıkları gerçek tablo değerleriyle eşitlendi; `kademeAraligi` ve `boyutAraligi` anlamı açıklandı. Denetim: 600 seviye, 0 kural ihlali, md tabloları JSON ile birebir.

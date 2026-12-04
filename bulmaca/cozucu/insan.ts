@@ -60,9 +60,8 @@ export interface InsanSonuc {
 
 // ---------------------------------------------------------------- yardımcılar
 
-let AC = 0;
-let BIL = 0;
-function say(km: KisitModeli, d: Int8Array, k: number): void {
+/** Kısıt k'nin seçeneklerinden kaçı açık, kaçı bilinmiyor. Durumsuz (B3): sonuç dönüş değeridir. */
+function say(km: KisitModeli, d: Int8Array, k: number): { ac: number; bil: number } {
   const l = km.kisitlar[k]!.secenekler;
   let ac = 0;
   let bil = 0;
@@ -71,8 +70,7 @@ function say(km: KisitModeli, d: Int8Array, k: number): void {
     if (v === ACIK) ac++;
     else if (v === BILINMIYOR) bil++;
   }
-  AC = ac;
-  BIL = bil;
+  return { ac, bil };
 }
 
 function ref(km: KisitModeli, s: number): SecenekRef {
@@ -88,8 +86,8 @@ function bilinmeyenler(km: KisitModeli, d: Int8Array, l: Int32Array): number[] {
 /** Kısıt k bu durumda ihlal ediliyor mu? İhlalse çelişki nedeni. */
 function kisitIhlal(km: KisitModeli, d: Int8Array, k: number): Celiski | null {
   const ks = km.kisitlar[k]!;
-  say(km, d, k);
-  if (AC > ks.max || AC + BIL < ks.min) {
+  const { ac, bil } = say(km, d, k);
+  if (ac > ks.max || ac + bil < ks.min) {
     return ks.tur === 'kapsama' ? { tur: 'karanlik', hucre: ks.hucre } : { tur: 'kutuk', kutuk: ks.hucre, sayi: ks.min };
   }
   return null;
@@ -143,13 +141,13 @@ function t1(km: KisitModeli, d: Int8Array, hepsi: boolean): Adim[] {
   for (let k = 0; k < km.kisitlar.length; k++) {
     const ks = km.kisitlar[k]!;
     if (ks.tur !== 'sayi') continue;
-    say(km, d, k);
-    if (BIL === 0) continue;
+    const n = say(km, d, k);
+    if (n.bil === 0) continue;
     const bil = bilinmeyenler(km, d, ks.secenekler);
     if (ks.max === 0) {
       r.push({ teknik: 'T1', acilan: [], kapanan: bil.map((s) => ref(km, s)), gerekce: { tur: 'sifir-kutuk', kutuk: ks.hucre, sayi: 0 } });
-    } else if (AC + BIL === ks.min) {
-      r.push({ teknik: 'T1', acilan: bil.map((s) => ref(km, s)), kapanan: [], gerekce: { tur: 'kutuk-tam', kutuk: ks.hucre, sayi: ks.min, bos: BIL } });
+    } else if (n.ac + n.bil === ks.min) {
+      r.push({ teknik: 'T1', acilan: bil.map((s) => ref(km, s)), kapanan: [], gerekce: { tur: 'kutuk-tam', kutuk: ks.hucre, sayi: ks.min, bos: n.bil } });
     } else continue;
     if (!hepsi) return r;
   }
@@ -162,8 +160,8 @@ function t2(km: KisitModeli, d: Int8Array, hepsi: boolean): Adim[] {
   for (let k = 0; k < km.kisitlar.length; k++) {
     const ks = km.kisitlar[k]!;
     if (ks.tur !== 'kapsama') continue;
-    say(km, d, k);
-    if (AC !== 0 || BIL !== 1) continue;
+    const n = say(km, d, k);
+    if (n.ac !== 0 || n.bil !== 1) continue;
     const s = bilinmeyenler(km, d, ks.secenekler)[0]!;
     r.push({ teknik: 'T2', acilan: [ref(km, s)], kapanan: [], gerekce: { tur: 'tek-isik', hucre: ks.hucre } });
     if (!hepsi) return r;
@@ -177,8 +175,8 @@ function t3(km: KisitModeli, d: Int8Array, hepsi: boolean): Adim[] {
   for (let k = 0; k < km.kisitlar.length; k++) {
     const ks = km.kisitlar[k]!;
     if (ks.tur !== 'sayi' || ks.max === 0) continue;
-    say(km, d, k);
-    if (BIL === 0 || AC !== ks.max) continue;
+    const n = say(km, d, k);
+    if (n.bil === 0 || n.ac !== ks.max) continue;
     const bil = bilinmeyenler(km, d, ks.secenekler);
     r.push({ teknik: 'T3', acilan: [], kapanan: bil.map((s) => ref(km, s)), gerekce: { tur: 'kutuk-doldu', kutuk: ks.hucre, sayi: ks.max } });
     if (!hepsi) return r;
@@ -197,9 +195,14 @@ function t3(km: KisitModeli, d: Int8Array, hepsi: boolean): Adim[] {
  * Geçici atama: `ac` açılır, `kapa` kapanır, açılanların çakışmaları kapanır; dokunulan
  * kısıtlardan biri ihlal ediliyorsa ilk ihlali döndürür. Durum her durumda geri yüklenir.
  */
-const damgaK: { d: Int32Array; n: number } = { d: new Int32Array(0), n: 0 };
+// Kısıt damgaları modele bağlı tutulur (B3): paylaşılan değişebilir dizi yok, modeller birbirini etkilemez.
+const damgalar = new WeakMap<KisitModeli, { d: Int32Array; n: number }>();
 function varsayimDenetle(km: KisitModeli, d: Int8Array, ac: readonly number[], kapa: readonly number[]): Celiski | null {
-  if (damgaK.d.length < km.kisitlar.length) damgaK.d = new Int32Array(km.kisitlar.length);
+  let damgaK = damgalar.get(km);
+  if (!damgaK) {
+    damgaK = { d: new Int32Array(km.kisitlar.length), n: 0 };
+    damgalar.set(km, damgaK);
+  }
   const damga = ++damgaK.n;
   const degisen: number[] = [];
   let sonuc: Celiski | null = null;
@@ -263,9 +266,9 @@ function t4(km: KisitModeli, d: Int8Array, hepsi: boolean): Adim[] | 'celiski' {
   for (let k = 0; k < km.kisitlar.length; k++) {
     const ks = km.kisitlar[k]!;
     if (ks.tur !== 'sayi') continue;
-    say(km, d, k);
-    if (BIL === 0) continue;
-    const gerek = ks.min - AC;
+    const n = say(km, d, k);
+    if (n.bil === 0) continue;
+    const gerek = ks.min - n.ac;
     const bil = bilinmeyenler(km, d, ks.secenekler);
     if (gerek < 0 || gerek > bil.length) return 'celiski';
     const hepsindeSay = new Int32Array(bil.length);
@@ -301,25 +304,26 @@ function t4(km: KisitModeli, d: Int8Array, hepsi: boolean): Adim[] | 'celiski' {
   return r;
 }
 
-/** T1–T4 ile sabit noktaya kadar toplu yayılım; çelişki çıkarsa nedenini döndürür. */
+/**
+ * T5 içindeki sınırlı yayılım (KARARLAR.md, Ajan 05, 2026-12-04; şartname 3.2 "iki adımlık deneme"):
+ * yalnızca T1–T3, en fazla T5_TUR tur. Her turda o anda görülen bütün T1–T3 adımları birlikte uygulanır.
+ * Bu sınırda çelişki çıkmıyorsa deneme başarısızdır; daha derini tahmin sayılır.
+ */
+export const T5_TUR = 2;
 function yayilim(km: KisitModeli, d: Int8Array): Celiski | null {
-  for (;;) {
+  for (let tur = 0; tur < T5_TUR; tur++) {
     const c = celiskiBul(km, d);
     if (c) return c;
-    let adimlar = [...t1(km, d, true), ...t2(km, d, true), ...t3(km, d, true)];
-    if (adimlar.length === 0) {
-      const a4 = t4(km, d, true);
-      if (a4 === 'celiski') return celiskiBul(km, d) ?? { tur: 'karanlik', hucre: -1 };
-      adimlar = a4;
-    }
+    const adimlar = [...t1(km, d, true), ...t2(km, d, true), ...t3(km, d, true)];
     if (adimlar.length === 0) return null;
     for (const a of adimlar) {
       if (!uygula(d, a)) return { tur: 'ikilem', hucre: (a.acilan[0] ?? a.kapanan[0])!.hucre };
     }
   }
+  return celiskiBul(km, d);
 }
 
-/** T5: X'i varsay, T1–T4 ile sabit noktaya kadar yay; çelişki çıkarsa tersini uygula. */
+/** T5: X'i varsay, T1–T3 ile en fazla iki tur yay; çelişki çıkarsa tersini uygula. */
 function t5(km: KisitModeli, d: Int8Array): Adim[] {
   for (const v of [ACIK, KAPALI]) {
     for (let s = 0; s < km.m; s++) {
@@ -468,7 +472,14 @@ export function sonrakiAdim(
   const km = kisitModeliKur(seviyeAyristir(seviye));
   let cozum: Set<number>;
   if ('cozum' in seviye && typeof seviye.cozum === 'string') {
-    cozum = new Set(cozumuAyristir(seviye.cozum).map((p) => secenekBul(km, p.hucre, p.tur)));
+    cozum = new Set(
+      cozumuAyristir(seviye.cozum).map((p) => {
+        const s = secenekBul(km, p.hucre, p.tur);
+        // B9: çözümde tahtaya konamayan parça varsa seviye bozuktur; sessizce yanlış ipucu vermek yerine dur.
+        if (s < 0) throw new Error(`sonrakiAdim: çözümdeki ${p.tur} (hücre ${p.hucre}) bu tahtada konamaz`);
+        return s;
+      }),
+    );
   } else {
     cozum = new Set(coz(km) ?? []);
   }

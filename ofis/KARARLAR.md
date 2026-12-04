@@ -19,3 +19,4 @@ Her satır bir karar: tarih — ajan — karar — gerekçe.
 - 2026-12-04 — 26 — Arka plan ateş böcekleri CSS animasyonuyla döner (JS döngüsü yok). — "Durağanken çizim döngüsü durur" pil kuralı.
 - 2026-12-04 — 24 — K1 görsel onayı: tahta, ışık akışı, yanlış hamle, yaprak, kutlama ekran görüntüleriyle onaylandı. Not: dikey ekranda tahta ile düğmeler arasında büyük boşluk var; K4 cilasında ilerleme/dost alanıyla doldurulacak.
 - 2026-12-04 — 04 — .gitattributes ile satır sonları LF'ye sabitlendi. — Windows'ta CRLF farkı diff'leri şişiriyordu.
+- 2026-12-04 — 06 — Dünya 1'de T4 49. seviyeden, T5 61. seviyeden önce yok; zorluk 1–48'de tahta boyutu ve kütük sayısıyla dalgalanır. — Bot: yeni oyuncunun kalbini T4 adımları bitiriyor (r=0,40).

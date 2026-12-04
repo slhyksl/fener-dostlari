@@ -6,8 +6,12 @@
   "hayvan": "🕷️",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T17:14:20.484Z",
+  "guncelleme": "2026-12-04T17:36:33.844Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T17:36:33.844Z",
+      "is": "uret.ts kabul ölçütlerini okuyor (kabulUyar), D1 30 seviye yeniden üretildi (1–3 aynı), seviye:dogrula 30/30; ayrıca Ajan 10 rolünde T5 = T1–T3 iki tur, B3/B9/B10"
+    },
     {
       "zaman": "2026-12-04T17:14:20.484Z",
       "is": "öğretici kipi (verilen ile sayısız tek çözüm); d1-001…003 yalnızca temel kuralla yeniden üretildi; denetim verileni kanıtlıyor"
