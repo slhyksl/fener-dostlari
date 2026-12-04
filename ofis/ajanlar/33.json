@@ -6,7 +6,16 @@
   "hayvan": "🦜",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:20:10.480Z",
-  "teslimler": [],
+  "guncelleme": "2026-12-04T17:00:16.818Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:00:16.818Z",
+      "ozet": "ad-denetimi.md tamamlandı: mağaza marka/anahtar kelime kuralları resmi kaynakla doğrulandı (Apple 2.3.7, 4.1(c); Google IP, Metadata)"
+    },
+    {
+      "zaman": "2026-12-04T16:55:19.000Z",
+      "ozet": "magaza/ad-denetimi.md: iki adda doğrudan çakışma yok; Fener=Fenerbahçe çağrışımı riski; 5 alternatif (Glowpaw, Lumkin, Glowmoor, Nightlit, Lanternly)"
+    }
+  ],
   "dinleniyor": false
 }

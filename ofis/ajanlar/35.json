@@ -6,7 +6,16 @@
   "hayvan": "🐘",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:20:10.486Z",
-  "teslimler": [],
+  "guncelleme": "2026-12-04T17:00:16.818Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:00:16.818Z",
+      "ozet": "rapor.md tamamlandı: g) ad ve meta veri bölümü; Families SDK programı açık, Apple ücret muafiyeti bireye uygulanmaz; reklam alıntıları yeniden doğrulandı"
+    },
+    {
+      "zaman": "2026-12-04T16:55:19.000Z",
+      "ozet": "magaza/uyumluluk/rapor.md + denetim-listesi.md: kitle 13+, yaş, uzak güncelleme sınırları, reklam/IAP, gizlilik beyanı, ücretler"
+    }
+  ],
   "dinleniyor": false
 }
