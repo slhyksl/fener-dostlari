@@ -4,9 +4,19 @@
   "kisa": "gelir-muhendisi",
   "oda": "Mühendislik Odası",
   "hayvan": "🐦",
-  "durum": "bekliyor",
-  "is": "",
-  "guncelleme": "2026-12-04T16:20:10.445Z",
-  "teslimler": [],
+  "durum": "inceleniyor",
+  "is": "Gelir katmanı teslim edildi; arayüz bağlama Ajan 17, metinler Ajan 34, kayıt Ajan 16 isteğinde",
+  "guncelleme": "2026-12-04T17:50:04.000Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:50:04.000Z",
+      "is": "Gelir katmanı: sağlayıcı arayüzleri, sahte reklam/satın alma, reklam politikası, ödül akışı, geri yükleme, bildirme kancası",
+      "dosyalar": [
+        "oyun/src/gelir/",
+        "test/birim/gelir/"
+      ],
+      "dogrulama": "tsc temiz; npm test 444/444; npm run derle; seviye:dogrula 30"
+    }
+  ],
   "dinleniyor": false
 }

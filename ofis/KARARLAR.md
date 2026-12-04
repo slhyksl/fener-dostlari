@@ -23,3 +23,4 @@ Her satır bir karar: tarih — ajan — karar — gerekçe.
 - 2026-12-04 — 19 — Uzaktan reklam ayarı yalnızca seyrekleştirebilir (şemada taban/tavan zorunlu). — Kesin sınır 2.9 uzaktan gevşetilemesin.
 - 2026-12-04 — 19 — Servis çalışanı kendiliğinden etkinleşmez; oyuncu seviye ortasında değilken, kayıt yazıldıktan sonra iletiyle etkinleşir. — Hiçbir güncelleme ilerlemeyi silmez / seviyeyi bölmez.
 - 2026-12-04 — 21 — Web sürümünde gerçek ödeme yok; satın alma düğmeleri üretim web derlemesinde gizli, yalnızca mobil pakette (K5) etkin. — Ücretsiz/ödeme altyapısız web.
+- 2026-12-04 — 21 — Ödüllü reklamdan sonra 60 sn geçmeden geçiş reklamı yok; "etkinlik sırasında" = etkinlik kipindeki seviye; günlük sınırlar UTC gününe göre; geri yüklemede yalnızca kalıcı haklar (Reklamsız, kozmetik) döner. — Google peş peşe reklam yasağı; açık ve kandırmayan kurallar.
