@@ -4,10 +4,14 @@
   "kisa": "ortam-sanatcisi",
   "oda": "Sanat Atölyesi",
   "hayvan": "⭐",
-  "durum": "inceleniyor",
-  "is": "Efekt teslim edildi; EFEKT.md süre eşitlemesi bekleniyor",
-  "guncelleme": "2026-12-04T17:32:55.138Z",
+  "durum": "bekliyor",
+  "is": "",
+  "guncelleme": "2026-12-04T17:39:24.867Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T17:39:24.867Z",
+      "is": "EFEKT.md: süreler kaldırıldı, §7'ye bağlandı, koda eşitlendi"
+    },
     {
       "zaman": "2026-12-04T17:19:34.288Z",
       "ozet": "oyun/src/efekt: sabit havuzlu kutlama ateş böcekleri, CSS'li arka plan ateş böcekleri, 2,4 sn kutlama çizelgesi (dalga, zıplama, atlama); düşük güçte yarı, hareket azaltmada ≤6; 8 test"

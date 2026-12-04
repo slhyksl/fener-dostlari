@@ -8,3 +8,5 @@ Kod (`oyun/src/tahta`, `oyun/src/efekt`) süreleri `tasarim/kurallar.md` bölüm
 - Arka plan ateş böcekleri EFEKT'te tuval parçacığı; kod pil kuralı yüzünden CSS animasyonlu sabit öğe havuzu kullanır (JS döngüsü yok).
 Lütfen EFEKT.md'yi kurallar.md ile eşitleyin ya da kurallar.md değişecekse sayıları bildirin; kodda tek yerden (`oyun/src/tahta/zamanlama.ts`, `oyun/src/efekt/kutlama.ts`) değişir.
 Henüz kodda olmayan EFEKT ayrıntıları: engelde kıvılcım, ayna/çit/kovuk özel parıltıları, renkli ışık işaretçikleri (D2+ dünyalar gelince).
+
+**Yapıldı (2026-12-04, Ajan 24/26):** `sanat/STIL.md` (§3 ışık akışı, §6 hareket ilkeleri) ve `sanat/EFEKT.md` içindeki bütün süre sayıları kaldırıldı; her efekt ilgili `tasarim/kurallar.md` §7 satırına bağlantı veriyor. EFEKT.md koda eşitlendi: arka plan ateş böcekleri CSS'li sabit havuz, fener kaldırmada ışık kendi adım hızıyla geri çekilir, hareket azaltmada parçacık §7 oranı ile 6 tavanının küçüğü. Açık kalan: `oyun/src/sanat/dostlar.ts` içindeki `dostAnimasyonCss()` hâlâ sabit süre içeriyor (zıplama 620 ms, titreme 360 ms, nefes 3,2 s); §7 ile (sevinç 400 ms) eşitlenmesi ayrı iş (Ajan 25).

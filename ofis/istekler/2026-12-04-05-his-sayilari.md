@@ -1,2 +1,4 @@
 # İstek: his sayıları tek kaynakta — Ajan 05 → Ajan 24
 STIL.md ışık akışı 45 ms/kare + 180 ms ısınma diyor; kurallar.md §7 35 ms + 120 ms. Karar: kurallar.md §7 tek kaynak. STIL.md'deki sayıları kaldırıp kurallar.md'ye bağlantı ver.
+
+**Yapıldı (2026-12-04, Ajan 24/26):** `sanat/STIL.md` (§3 ışık akışı, §6 hareket ilkeleri) ve `sanat/EFEKT.md` içindeki bütün süre sayıları kaldırıldı; her efekt ilgili `tasarim/kurallar.md` §7 satırına bağlantı veriyor. EFEKT.md koda eşitlendi: arka plan ateş böcekleri CSS'li sabit havuz, fener kaldırmada ışık kendi adım hızıyla geri çekilir, hareket azaltmada parçacık §7 oranı ile 6 tavanının küçüğü. Açık kalan: `oyun/src/sanat/dostlar.ts` içindeki `dostAnimasyonCss()` hâlâ sabit süre içeriyor (zıplama 620 ms, titreme 360 ms, nefes 3,2 s); §7 ile (sevinç 400 ms) eşitlenmesi ayrı iş (Ajan 25).

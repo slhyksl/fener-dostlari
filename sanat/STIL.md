@@ -65,7 +65,7 @@ Aydınlık kare bütün dünyalarda **aynı sıcak kehribar ailesindedir** (ış
 - **Karanlık kare:** düz, serin, hafif çimen dokulu (2–3 küçük leke). Kenar 1 birim açık ton: kareler birbirinden ayrılır ama göz yormaz.
 - **Aydınlık kare:** merkezden kenara **radyal sıcak geçiş** (`aydinlikAcik` → `aydinlikKare`), kenar `aydinlikKenar`. Doku lekeleri sıcak tona döner. Aydınlık kare biraz "kabarık" görünür (üstte 1 birimlik açık iç kenar).
 - **Fener:** cam kehribar, çekirdeği krem; çevresinde yumuşak hale (tahtada kare boyunun ~1,4 katı çapında, %35 saydam `#ffb648`).
-- **Işık akışı:** fener konunca ışık hattın iki yönüne **kare kare** ilerler (kare başına 45 ms, ayrıntı `sanat/EFEKT.md`). Akışın ön kenarında kısa, parlak bir "ışık başı" vardır; geçtiği kare karanlıktan aydınlığa 180 ms içinde ısınır. Işık engelde durur; engelin yüzünde küçük bir parıltı kalır.
+- **Işık akışı:** fener konunca ışık hattın iki yönüne **kare kare** ilerler (görünüş `sanat/EFEKT.md`, hız ve ısınma süresi [`tasarim/kurallar.md` §7](../tasarim/kurallar.md#7-dokunuş-hissi-hedefleri-ajan-13-14-18-25-26-bunları-ölçer)). Akışın ön kenarında kısa, parlak bir "ışık başı" vardır; geçtiği kare karanlıktan aydınlığa yumuşakça ısınır. Işık engelde durur; engelin yüzünde küçük bir parıltı kalır.
 - **Gözü kamaşma:** iki fener birbirini görürse aralarındaki hat **mercan** renge döner VE kesikli çizgiyle çizilir, dostların gözleri şaşkın ifadeye geçer (şekil + renk).
 - **Renkli ışık (Dünya 8):** A ışığı mavi tonlu, B ışığı turuncu tonlu kare; ayrıca A ışığının geçtiği karede küçük daire, B'ninkinde küçük elmas işaretçik.
 - **Uyuyan baykuş:** karanlık kalmalı; aydınlanırsa gözlerini açar, mercan kesikli halka çıkar.
@@ -94,8 +94,9 @@ ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui
   - Su, baykuş, ayna, çit ve kovuk karoları her dünyada kendi asıl dünyasının rengini korur (ör. su hep göl mavisi): kurallar dünyalar arası karışınca da tanınır.
 
 ## 6. Hareket ilkeleri
-- Yumuşak ama kısa: arayüz geçişi 160–240 ms, `cubic-bezier(.2,.8,.2,1)`.
-- Sevinç zıplaması yay gibi (kısa sıkışma → zıplama → yumuşak iniş). Şaşırma: 3 hızlı küçük titreme, azarlamaz. Uyku: 3,2 s nefes.
+Süreler bu belgede yazılmaz; bütün his sayılarının tek kaynağı [`tasarim/kurallar.md` §7](../tasarim/kurallar.md#7-dokunuş-hissi-hedefleri-ajan-13-14-18-25-26-bunları-ölçer). Bu bölüm yalnız hareketin karakterini verir.
+- Yumuşak ama kısa; çoğu geçişte `cubic-bezier(.2,.8,.2,1)` eğrisi.
+- Sevinç zıplaması yay gibi (kısa sıkışma → zıplama → yumuşak iniş). Şaşırma: 3 hızlı küçük titreme, azarlamaz. Uyku: yavaş, sakin nefes.
 - `prefers-reduced-motion` açıkken zıplama/titreme kapanır; yalnızca renk ve saydamlık geçişi kalır.
 
 ## 7. Onay ölçütleri (Ajan 24 her görsel işi bunlarla onaylar)
