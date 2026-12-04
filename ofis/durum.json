@@ -1,7 +1,7 @@
 {
-  "dongu": 1,
-  "surum": "0.2.0",
-  "kilometreTasi": "K2",
+  "dongu": 2,
+  "surum": "0.3.0",
+  "kilometreTasi": "K3",
   "kilometreYuzde": 55,
   "kilometreTaslari": [
     {
@@ -17,12 +17,12 @@
     {
       "kod": "K2",
       "ad": "Üretim hattı",
-      "durum": "suruyor"
+      "durum": "bitti"
     },
     {
       "kod": "K3",
       "ad": "Meta",
-      "durum": "bekliyor"
+      "durum": "suruyor"
     },
     {
       "kod": "K4",
@@ -40,13 +40,13 @@
       "durum": "bekliyor"
     }
   ],
-  "dogrulanmisSeviye": 30,
+  "dogrulanmisSeviye": 1881,
   "test": {
-    "gecen": 302,
+    "gecen": 630,
     "kalan": 0
   },
   "derleme": "basarili",
   "canliAdres": "https://slhyksl.github.io/fener-dostlari/",
-  "ozet": "K1 bitti, 0.2.0 yayında. K2: 600 seviye üretim hattı ve PWA sürüyor.",
-  "sonGuncelleme": "2026-12-04T17:40:32.577Z"
+  "ozet": "K2 bitti, 0.3.0 yayında: 8 dünya, 600 seviye, günlük paketler, harita, albüm, PWA.",
+  "sonGuncelleme": "2026-12-04T19:26:06.976Z"
 }
