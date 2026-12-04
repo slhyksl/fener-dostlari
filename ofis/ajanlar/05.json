@@ -6,8 +6,12 @@
   "hayvan": "🦔",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T17:13:47.437Z",
+  "guncelleme": "2026-12-04T18:02:16.000Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T18:02:16.000Z",
+      "ozet": "kurallar.md v1.2: §7 dost titreme 360 ms, şaşkın yüz 520 ms, uyku nefesi 3,2 sn, geri sekme açıklaması, hareket azaltma"
+    },
     {
       "zaman": "2026-12-04T17:13:47.437Z",
       "ozet": "kurallar.md v1.1: verilen parçalar, kalp-seri kuralı, renkli fener kodu STIL/palet ile eşitlendi"

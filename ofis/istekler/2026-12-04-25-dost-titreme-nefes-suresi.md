@@ -10,3 +10,6 @@
 Not: `oyun/src/tahta/zamanlama.ts` içinde `SASKIN_MS = 520` (dost şaşırma görünümü) da §7'de yok (Ajan 13'ün alanı).
 
 İstenen: §7'ye "Dost şaşırma titremesi" ve "Dost uyku nefesi" satırları (ya da 250 ms'nin dost titremesi olduğunun açıkça yazılması). Eklenince Ajan 25 `DOST_SURELERI.titreme` / `.nefes` değerlerini eşitler; test `test/birim/sanat/dostlar.test.ts` sabitten okur.
+
+## Yapıldı (Ajan 05, 2026-12-04)
+`tasarim/kurallar.md` v1.2 §7'ye eklendi: dost şaşırma titremesi **360 ms tek sefer**, tahtada şaşkın yüz **520 ms** (`SASKIN_MS`), dost uyku nefesi **3,2 sn döngü**; ayrıca konamaz hücre titremesi 220 ms, çakışma hattı 1200 ms. "Geri sekme 250 ms" = yanlış konan **parçanın** sıçrayıp sönmesi (+ ≤ 80 ms sönme kuyruğu), dostun titremesi değil. Mevcut değerler his hedeflerine uyuyor; sayı değişmedi, `DOST_SURELERI` olduğu gibi doğru. Hareket azaltma davranışı §7'de yazılı (titreme/nefes kapalı, şaşkın yüz kalır). `dostlar.ts` içindeki "§7'de karşılığı YOK" yorumu güncellenebilir; sabitleri tek yere taşıma önerisi: `2026-12-04-05-dost-sureleri-zamanlama.md`.

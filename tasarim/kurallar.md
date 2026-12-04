@@ -1,6 +1,6 @@
 # Kurallar ve Mekanik (Ajan 05)
 
-Sürüm 1 · 2026-12-04 · Sahibi: Ajan 05 · Üst belge: [GDD.md](GDD.md) · Hücre karakterleri: [seviyeler/SEMA.md](seviyeler/SEMA.md)
+Sürüm 1.2 · 2026-12-04 · Sahibi: Ajan 05 · Üst belge: [GDD.md](GDD.md) · Hücre karakterleri: [seviyeler/SEMA.md](seviyeler/SEMA.md)
 
 Bu belge **tek doğru kaynaktır**: kural motoru (Ajan 14), çözücü (Ajan 10), üreteç (Ajan 11), ipucu (Ajan 12) ve tahta (Ajan 13) burada yazanı uygular. Bir davranış burada yoksa önce buraya yazılır, sonra koda girer. Her kural SEMA.md'deki hücre karakterleriyle birebir eşleşir.
 
@@ -180,14 +180,21 @@ Kalp yok. Her yanlış hamle (aynı tanım) parçayı geri sektirir ve süreye *
 | Ayna / kovuk geçişinde | ayna parıltısı 80 ms; kovukta 60 ms "yut-çıkar" duraksaması (toplam ışın süresine dahil) |
 | Dost sevinci (doğru parça) | ışın bitince 0–150 ms içinde başlar, 400 ms sürer |
 | Dost şaşırması (yanlış) | dokunuştan ≤ 80 ms; geri sekme 250 ms; kalp kırılma 300 ms; tahta sallanmaz, kırmızı yanıp sönme yok (azarlama yok) |
+| — geri sekme (açıklama) | **Dostun değil, yanlış konan parçanın** hareketidir: parça hücreye hızla konar, yukarı sıçrar ve söner. Hareket 250 ms, ardından en fazla 80 ms sönme kuyruğu (toplam ≤ 330 ms). Sekerken parçanın dostu şaşkın yüzlüdür. |
+| — dost şaşırma titremesi | Bilgi alanındaki dost: 3 küçük sağa-sola titreme (en çok %4 kayma, 3°), **360 ms, tek sefer**, yumuşak giriş-çıkış. Dokunuştan ≤ 80 ms içinde başlar. Kalp kırılmasıyla (300 ms) aynı anda biter gibi durur; daha hızlı ya da büyük olmaz (azarlama hissi vermesin). |
+| — dost şaşkın yüzü (tahtada) | Şaşkın ifade **520 ms** görünür kalır, sonra normale döner. Titremeden (360 ms) ve sekmeden (≤ 330 ms) uzundur: hareket bittikten sonra yüz bir an daha okunur. Hücre çakışma hattındaysa çakışma sürdükçe şaşkın kalır. |
+| Dost uyku nefesi (boşta) | Sürekli, yavaş: **3,2 sn döngü** (dakikada ~19 nefes, dinlenen nefes aralığında), ölçek en çok %2,5 eni / %3,5 boyu; yumuşak giriş-çıkış. Dikkat çekmez, yalnızca "canlı" gösterir. |
+| Konamaz hücre titremesi | Yalnız o kare, 3 küçük yatay sarsıntı, **220 ms**; tahta sallanmaz. |
+| Çakışma hattı | **1200 ms** titrer, sonra kesikli mercan hat durağan kalır. |
 | Döngülü dünyada oturma gecikmesi | 450 ms |
 | Uzun basma eşiği | 380 ms |
 | Son parça → kutlama | 0–600 ms orman dalgası (son parçadan dışa doğru), 400–1800 ms ateş böcekleri havalanır, 600–1600 ms dostlar zıplar, müzik yükselir; **toplam 2.4 sn** sonra sonuç ekranı. 0.8 sn'den sonra dokunarak atlanabilir. |
 | Titreşim (destekleniyorsa, ayarlardan kapatılır) | parça koy 10 ms · yaprak 5 ms · yanlış 2 × 30 ms (40 ms ara) · kutlama 3 × 20 ms (80 ms ara) |
 | Ses | parça sesi perdesi aydınlanan yeni hücre sayısıyla yükselir; yanlışta yumuşak "hı?" tonu, alçak perdeli değil |
-| Hareket azaltma açık | ışık akışı anında (0 ms), parçacıklar %30, zıplama yerine hafif parlama |
+| Hareket azaltma açık | ışık akışı anında (0 ms), parçacıklar %30, zıplama yerine hafif parlama (aynı süre, 400 ms). Dost titremesi ve uyku nefesi **kapalı** (dost durağan), şaşkın yüz yine 520 ms görünür. Geri sekmede sıçrama ve ölçek yok, parça yerinde söner (aynı süre). Konamaz hücre ve çakışma hattı titremez; çakışma hattı doğrudan durağan kesikli çizilir. |
 | Kare hızı | Kutlama dahil 60 FPS hedef; asla 45'in altı |
 
 ## 8. Değişiklik kaydı
 - v1 (2026-12-04): ilk tam tanım; SEMA.md v1 ve MIMARI.md ile uyumlu. Yeni kararlar: döngülü dokunuş + 450 ms oturma; parçalar ışığı durdurmaz; renk + mum yasak birleşim; mum adım sayımı; yapraklı hücreye dokunuş parça koymaz.
 - v1.1 (2026-12-04, Ajan 03 onayı): verilen parçalar kuralı eklendi (§2.9, SEMA `verilen`). Kalp alıp sürdürülen seviye Kusursuz Seriyi büyütmez. Renkli fener kodu STIL.md ve palet.ts ile eşitlendi (A = mavi daire, B = turuncu elmas). Işık akışı ve ısınma süreleri için bu belge geçerlidir (35 ms/kare, 120 ms); STIL.md'deki 45/180 ms için Ajan 24'e istek bırakıldı.
+- v1.2 (2026-12-04, Ajan 25 isteği): §7'ye dost şaşırma titremesi (360 ms), tahtada şaşkın yüz (520 ms), dost uyku nefesi (3,2 sn döngü), konamaz hücre titremesi (220 ms) ve çakışma hattı titremesi (1200 ms) eklendi; kodda kullanılan değerler his hedefleriyle karşılaştırıldı, değişiklik gerekmedi. "Geri sekme 250 ms"nin yanlış konan parçanın hareketi olduğu (dostun titremesi değil, + ≤ 80 ms sönme) açıklandı. Hareket azaltmadaki davranış yazıldı.
