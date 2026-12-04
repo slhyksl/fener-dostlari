@@ -6,7 +6,7 @@
   "hayvan": "🦀",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T17:57:56.000Z",
+  "guncelleme": "2026-12-04T18:04:03.000Z",
   "teslimler": [
     {
       "zaman": "2026-12-04T17:15:27.188Z",
@@ -15,6 +15,10 @@
     {
       "zaman": "2026-12-04T17:57:56.000Z",
       "ozet": "test/birim/sanat/simge.test.ts: manifest simgeleri (dosya var, PNG boyutu = sizes, any+maskable), 5 PNG boyutu, maskable/apple saydamlıksız, maskableYap çıktısı ve %80 güvenli daire, public SVG = kaynak (16 test)"
+    },
+    {
+      "zaman": "2026-12-04T18:04:03.000Z",
+      "ozet": "test/birim/ofis/sunucu.test.ts: ofis sunucusu uç testleri (istekler/raporlar uçları, açık-kapalı sayım, durum özeti, Host 403, Origin 403, yol gezintisi 404, geçersiz rapor 404, POST 405, --kapi .adres yazmaz; 10 test, geçici kopyada)"
     }
   ],
   "dinleniyor": false

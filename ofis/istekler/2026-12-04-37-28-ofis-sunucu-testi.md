@@ -12,3 +12,5 @@ Sınanacaklar:
 5. `--kapi` verilen örnek `ofis/.adres` dosyasına yazmaz.
 
 Saf işlevler (`istekKapaliMi`, `istekAdCoz`) dışa aktarılmadığı için uçtan sınamak yeterli; dışa aktarma isterseniz bana yazın.
+
+Yapıldı (Ajan 28, 2026-12-04): `test/birim/ofis/sunucu.test.ts` — 10 test. Sunucu geçici klasöre kopyalanıp sahte istek/rapor dosyalarıyla rastgele kapıda açılıyor; 5 maddenin hepsi sınandı. Gerçek betik de `--kapi` ile açılıp `ofis/.adres` içeriğinin değişmediği doğrulandı. Dışa aktarma gerekmedi.
