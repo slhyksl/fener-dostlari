@@ -4,9 +4,20 @@
   "kisa": "deneyim-tasarimcisi",
   "oda": "Sanat Atölyesi",
   "hayvan": "🐱",
-  "durum": "bekliyor",
-  "is": "",
-  "guncelleme": "2026-12-04T16:20:10.461Z",
-  "teslimler": [],
+  "durum": "inceleniyor",
+  "is": "Uygulama simgesi teslim edildi (A: Işık hattı); index.html bağlantısı Ajan 17, testler Ajan 28 bekliyor",
+  "guncelleme": "2026-12-04T17:55:54.558Z",
+  "teslimler": [
+    "sanat/arayuz/simge.svg",
+    "sanat/arayuz/simge-a.svg",
+    "sanat/arayuz/simge-b.svg",
+    "sanat/arayuz/simge-c.svg",
+    "sanat/arayuz/SIMGE.md",
+    "sanat/araclar/simge-png.mjs",
+    "oyun/public/simge.svg",
+    "oyun/public/simge-maskable.svg",
+    "oyun/public/simgeler/",
+    "oyun/public/manifest.webmanifest (icons)"
+  ],
   "dinleniyor": false
 }

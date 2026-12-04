@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Alternatif B: "Köşe feneri" — büyük fener sol üst köşede, ışık iki kenar boyunca akar. -->
+  <defs>
+    <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11163a"/>
+      <stop offset="1" stop-color="#2b2f62"/>
+    </linearGradient>
+    <radialGradient id="hale" cx="102" cy="104" r="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd76a" stop-opacity=".6"/>
+      <stop offset=".4" stop-color="#ffb648" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ffb648" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="kirp"><rect width="512" height="512" rx="112"/></clipPath>
+  </defs>
+  <g id="zemin">
+    <rect width="512" height="512" rx="112" fill="url(#gok)"/>
+  </g>
+  <g id="icerik" clip-path="url(#kirp)">
+    <circle cx="102" cy="104" r="260" fill="url(#hale)"/>
+    <g id="tahta">
+      <rect x="164" y="64" width="84" height="84" rx="16" fill="#ffe7a8" stroke="#df9f4d" stroke-width="5"/>
+      <rect x="264" y="64" width="84" height="84" rx="16" fill="#ffe7a8" stroke="#df9f4d" stroke-width="5"/>
+      <rect x="364" y="64" width="84" height="84" rx="16" fill="#f6c56b" stroke="#df9f4d" stroke-width="5"/>
+      <rect x="64" y="164" width="84" height="84" rx="16" fill="#ffe7a8" stroke="#df9f4d" stroke-width="5"/>
+      <rect x="164" y="164" width="84" height="84" rx="16" fill="#283056" stroke="#363f6d" stroke-width="5"/>
+      <rect x="264" y="164" width="84" height="84" rx="16" fill="#283056" stroke="#363f6d" stroke-width="5"/>
+      <rect x="364" y="164" width="84" height="84" rx="16" fill="#283056" stroke="#363f6d" stroke-width="5"/>
+      <rect x="64" y="264" width="84" height="84" rx="16" fill="#ffe7a8" stroke="#df9f4d" stroke-width="5"/>
+      <rect x="164" y="264" width="84" height="84" rx="16" fill="#283056" stroke="#363f6d" stroke-width="5"/>
+      <rect x="264" y="264" width="84" height="84" rx="16" fill="#283056" stroke="#363f6d" stroke-width="5"/>
+      <rect x="364" y="264" width="84" height="84" rx="16" fill="#283056" stroke="#363f6d" stroke-width="5"/>
+      <rect x="64" y="364" width="84" height="84" rx="16" fill="#f6c56b" stroke="#df9f4d" stroke-width="5"/>
+      <rect x="164" y="364" width="84" height="84" rx="16" fill="#283056" stroke="#363f6d" stroke-width="5"/>
+      <rect x="264" y="364" width="84" height="84" rx="16" fill="#283056" stroke="#363f6d" stroke-width="5"/>
+      <rect x="364" y="364" width="84" height="84" rx="16" fill="#283056" stroke="#363f6d" stroke-width="5"/>
+    </g>
+    <g id="isik-hatti" fill="none" stroke="#fff6d2" stroke-linecap="round" stroke-width="14">
+      <path d="M102 104 H426" stroke-opacity="0.8"/>
+      <path d="M102 104 V426" stroke-opacity="0.8"/>
+    </g>
+    <g id="fener" transform="translate(108 114) scale(5.4) translate(-100 -97)">
+      <circle cx="100" cy="97" r="17" fill="#ffb648" opacity=".4"/>
+      <path d="M94.5,87 Q94.5,78 100,78 Q105.5,78 105.5,87" fill="none" stroke="#7a5236" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M93,86 H107 L105,89.5 H95 Z" fill="#9a6a46" stroke="#5f4245" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="92.5" y="89" width="15" height="16" rx="5" fill="#ffd76a" stroke="#a5733f" stroke-width="1.6"/>
+      <ellipse cx="100" cy="97" rx="3.8" ry="4.8" fill="#fff6d2"/>
+      <path d="M94,105 H106 L107.5,109 H92.5 Z" fill="#9a6a46" stroke="#5f4245" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
