@@ -18,6 +18,8 @@ import { dugme, pencereAc, type Pencere } from './pencere.ts';
 import { bildirim } from './bildirim.ts';
 import { odulluSonucAnahtari, type OdulluBaglanti } from './gelirKoprusu.ts';
 import { kalpSvg, SIMGE, yildizSvg } from './simgeler.ts';
+import { kuralKarti } from '../ogretici/kart.ts';
+import type { KuralTanimi } from '../ogretici/kurallar.ts';
 
 export interface OyunEkraniSecenekleri {
   veri: TahtaSeviyesi;
@@ -26,6 +28,11 @@ export interface OyunEkraniSecenekleri {
   no: number;
   /** Öğretici işaret gösterilsin mi (ilk seviye, henüz çözülmemiş). */
   ogretici: boolean;
+  /**
+   * Dünyanın yeni kuralı ilk kez görülüyorsa tahtanın üstünde kural kartı (oyun/src/ogretici).
+   * `kapandi`: oyuncu kartı kapattı ya da seviyeyi çözdü (bir daha gösterilmez).
+   */
+  kuralKarti?: { kural: KuralTanimi; kapandi: () => void } | null;
   hareketAzalt: () => boolean;
   /** Ödüllü reklam (yalnızca oyuncu düğmeye basınca; kalan hak 0 ise düğme yok). */
   odullu: OdulluBaglanti;
@@ -83,6 +90,7 @@ export class OyunEkrani {
   private readonly dYaprak: HTMLButtonElement;
   private readonly dIpucu: HTMLButtonElement;
   private readonly isaret: HTMLElement | null = null;
+  private kart: HTMLElement | null = null;
   private readonly abonelik: () => void;
   private readonly gozlemci: ResizeObserver | null = null;
   private pencere: Pencere | null = null;
@@ -199,6 +207,17 @@ export class OyunEkrani {
         this.gozlemci.observe(tahtaKap);
       }
       this.isaretYerlestir();
+    }
+
+    if (s.kuralKarti) {
+      const kk = s.kuralKarti;
+      this.kart = kuralKarti(kk.kural, () => {
+        this.kart = null;
+        kok.classList.remove('kartli');
+        kk.kapandi();
+      }, s.dost);
+      kok.classList.add('kartli');
+      bul('.tahta-alani').before(this.kart);
     }
 
     this.abonelik = this.oturum.abone((o) => this.olay(o));
@@ -392,7 +411,7 @@ export class OyunEkrani {
     oynat('ipucu');
     // bitti/yok türleri ipucuIste içinde ayıklandı.
     this.tahta.ipucuGoster(ip.hucreler, ip.vurgula, ip.tur as IpucuVurgusu);
-    if (ip.anahtar) this.baloncukGoster(t(ip.anahtar, ip.degiskenler));
+    if (ip.anahtar) this.baloncukGoster(ipucuMetni(ip));
     o.ipucuKullanildi();
   }
 
@@ -489,6 +508,7 @@ export class OyunEkrani {
     muzikYukselis();
     this.ipucuKapat();
     this.isaretGizle();
+    this.kartKapat();
     this.duyur(t('oyun.cozuldu'));
     const pl = dunyaPaleti(this.s.dunya);
     const kutu = this.tahta.tuval;
@@ -511,6 +531,11 @@ export class OyunEkrani {
     });
     document.addEventListener('pointerdown', this.atlamaDinle, true);
     this.kutlama.baslat();
+  }
+
+  /** Kural kartı açıksa kapatır (seviye çözüldü: kural öğrenildi, bir daha gösterilmez). */
+  private kartKapat(): void {
+    this.kart?.querySelector<HTMLButtonElement>('.d-kural-kapat')?.click();
   }
 
   private sonucAc(yildiz: 1 | 2 | 3, odul: SeviyeSonucu | null): void {
@@ -660,4 +685,10 @@ export class OyunEkrani {
     this.tahta.yokEt();
     this.kok.remove();
   }
+}
+
+/** İpucu baloncuğunun metni: ana cümle ve varsa kurala özgü ek cümle. */
+export function ipucuMetni(ip: Pick<Ipucu, 'anahtar' | 'degiskenler' | 'ek'>): string {
+  const ana = t(ip.anahtar, ip.degiskenler);
+  return ip.ek ? `${ana} ${t(ip.ek.anahtar, ip.ek.degiskenler)}` : ana;
 }

@@ -351,3 +351,31 @@ button { font: inherit; color: inherit; }
 .d-hediye[hidden] { display: none; }
 .d-hediye { color: #df9f4d; }
 .pencere-hediye .dugme, .pencere-sonuc .d-iki-kat { width: 100%; }
+/* ---- kural kartı ve kural listesi (Ajan 12, oyun/src/ogretici) */
+.ekran-oyun.kartli { grid-template-rows: auto auto minmax(0, max-content) minmax(84px, 1fr) auto auto; }
+.kural-karti {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 4px; padding: 8px 4px 8px 10px;
+  background: var(--kart); border: 1px solid var(--dunya-vurgu, var(--kart-kenar)); border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(8, 10, 30, .45);
+  animation: baloncuk-gel 200ms cubic-bezier(.2, .8, .2, 1);
+}
+.kural-karolar { display: flex; gap: 4px; flex: none; }
+.kural-karo { position: relative; display: block; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; }
+.kural-karo > svg { display: block; width: 100%; height: 100%; }
+.kural-parca { position: absolute; inset: -6% 0 6%; display: grid; place-items: center; }
+.kural-parca > svg { width: 100%; height: 100%; }
+.kural-parca.mum > svg { width: 80%; height: 80%; }
+.kural-rozet { position: absolute; left: 4%; bottom: 4%; width: 34%; height: 34%; }
+.kural-rozet > svg { display: block; width: 100%; height: 100%; }
+.kural-govde { flex: 1; min-width: 0; }
+.kural-baslik { display: block; font-size: .75rem; letter-spacing: .04em; color: var(--dunya-vurgu, var(--vurgu)); text-transform: uppercase; }
+.kural-cumle { margin: 2px 0 0; font-size: .95rem; line-height: 1.3; }
+.kural-dokun { margin: 4px 0 0; font-size: .85rem; line-height: 1.3; color: var(--metin-soluk); }
+.kural-listesi { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; text-align: left; max-height: 60vh; overflow-y: auto; }
+.kural-satir { display: flex; align-items: center; gap: 10px; }
+.kural-satir .kural-cumle { margin: 0; }
+.kural-listesi .kural-karolar { width: 84px; flex-wrap: wrap; justify-content: center; }
+.kural-listesi .kural-karo { width: 40px; height: 40px; }
+@media (prefers-reduced-motion: reduce) { .kural-karti { animation: none; } }
+.hareket-azalt .kural-karti { animation: none; }

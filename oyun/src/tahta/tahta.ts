@@ -6,7 +6,7 @@ import { isikYollari } from '../../../bulmaca/isik.ts';
 import { seviyeAyristir as modelAyristir, type Seviye, type Tahta as TahtaModeli } from '../../../bulmaca/model.ts';
 import { OTURMA_MS, type Gorunurluk, type Oturum, type OyunOlayi, type Parca } from '../oynanis/index.ts';
 import { DOST_LISTESI, dostSvg, type Ifade } from '../sanat/dostlar.ts';
-import { karoSvg, sayiliKutukSvg, type KaroEk, type KaroTuru, type SayiDurumu } from '../sanat/ortam.ts';
+import { karoSvg, parcaRozetiSvg, sayiliKutukSvg, type KaroEk, type KaroTuru, type SayiDurumu } from '../sanat/ortam.ts';
 import { ORTAK, dunyaPaleti, type DunyaPaleti } from '../sanat/palet.ts';
 import { t as metin } from '../dil/dil.ts';
 import { cakismaCiftleri, gorunurlukOlustur } from './cakisma.ts';
@@ -853,11 +853,24 @@ export class TahtaGorunumu {
   }
 
   /** Dost (128'lik çizim): karenin ~1,1 katı, ayakları karenin altına yakın. */
+  /**
+   * Mum ve renkli fenerde tür rozeti (sol alt köşe): dost aynı göründüğü için tür şekille de okunur.
+   * `kare`: parçanın çizim ölçüsü (mumda %80); rozet hücre köşesine göre yerleşir.
+   */
+  private rozetCiz(p: Parca, cx: number, cy: number, kare: number): void {
+    if (p !== 'mum' && p !== 'fenerA' && p !== 'fenerB') return;
+    const hucre = p === 'mum' ? kare / 0.8 : kare;
+    const b = hucre * 0.34;
+    const r = this.gorseller.raster(`rozet|${p}`, b * this.dpr, () => parcaRozetiSvg(p));
+    if (r) this.ctx.drawImage(r, cx - hucre * 0.5 + hucre * 0.04, cy + hucre * 0.5 - b - hucre * 0.04, b, b);
+  }
+
   private dostCiz(h: number, p: Parca, ifade: Ifade, cx: number, cy: number, kare: number): void {
     const boyut = kare * 1.1;
     const r = this.dost(h, p, ifade, boyut * this.dpr);
     if (r) {
       this.ctx.drawImage(r, cx - boyut / 2, cy + kare * 0.46 - boyut * 0.95, boyut, boyut);
+      this.rozetCiz(p, cx, cy, kare);
       return;
     }
     // Yedek: kehribar fener dairesi

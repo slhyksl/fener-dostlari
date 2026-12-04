@@ -393,6 +393,25 @@ export function karoSvg(tur: KaroTuru, dunya: number, ek?: string | number | Kar
   }
 }
 
+/**
+ * Parça türü rozeti (24×24): tahtada ve kural kartında dostun köşesine çizilir; dost yalnızca görünüş olduğu için
+ * tür şekille de okunur. mum: beyaz mum + alev; fenerA: mavi daire; fenerB: turuncu elmas (STIL.md §3, renk + şekil).
+ */
+export function parcaRozetiSvg(tur: 'mum' | 'fenerA' | 'fenerB'): string {
+  const zemin = `<circle cx="12" cy="12" r="11" fill="${ORTAK.murekkep}" stroke="#f7f0e3" stroke-width="1.6"/>`;
+  let ic: string;
+  if (tur === 'mum') {
+    ic =
+      `<path d="M8.6,10.5 H15.4 V19 H8.6 Z" fill="#f7f0e3" stroke="${koyulastir('#f7f0e3')}" stroke-width="1" stroke-linejoin="round"/>` +
+      `<path d="M12,3.6 C14.2,6 14.2,8.4 12,9.4 C9.8,8.4 9.8,6 12,3.6 Z" fill="${ORTAK.fenerIsik}"/>`;
+  } else if (tur === 'fenerA') {
+    ic = `<circle cx="12" cy="12" r="6.2" fill="${ORTAK.renkA}" stroke="#f7f0e3" stroke-width="1.2"/>`;
+  } else {
+    ic = `<path d="M12,4.8 L19.2,12 L12,19.2 L4.8,12 Z" fill="${ORTAK.renkB}" stroke="#f7f0e3" stroke-width="1.2" stroke-linejoin="round"/>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" data-rozet="${tur}">${zemin}${ic}</svg>`;
+}
+
 /** Bütün karo türleri (önizleme ve testler için). */
 export const KARO_TURLERI: readonly KaroTuru[] = ['karanlik', 'aydinlik', 'engel', 'kutuk', 'sayili', 'su', 'baykus', 'ayna', 'cit', 'kovuk', 'cicek', 'not'];
 

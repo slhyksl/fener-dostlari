@@ -20,6 +20,8 @@ import { cozulenSeviyeSayisi, GelirKoprusu, gunlukHediyeSecenekleri, odulluSonuc
 import { dugme, pencereAc } from './pencere.ts';
 import { paketEkle, paketliDunyalar, paketYukle, yukluPaket, type DunyaPaketi } from './seviyePaketleri.ts';
 import { isikSvg } from './ustSerit.ts';
+import { kuralListesi } from '../ogretici/kart.ts';
+import { gosterilecekKart, kuralSayacAdi } from '../ogretici/kurallar.ts';
 
 export type { DunyaPaketi } from './seviyePaketleri.ts';
 
@@ -124,11 +126,14 @@ export class Uygulama {
     const ilk = dunya === 1 && no === 1 && !this.meta.kayit.ilerleme[veri.id]?.cozuldu;
     // ×2 reklamının tek seferlik bağlamı: bu deneme (gelir katmanı aynı bağlamı ikinci kez ödüllendirmez).
     const ikiKatBaglam = `${veri.id}#${this.meta.kayit.ilerleme[veri.id]?.deneme ?? 1}`;
+    // Dünyanın yeni kuralı ilk kez görülüyorsa tahtanın üstünde kural kartı (kapatınca bir daha çıkmaz).
+    const kural = gosterilecekKart(veri, dunya, (ad) => this.kayit.kuralGorulduMu(kuralSayacAdi(ad)));
     this.oyun = new OyunEkrani(this.kap, {
       veri,
       dunya,
       no,
       ogretici: ilk,
+      kuralKarti: kural ? { kural, kapandi: () => this.kayit.kuralGoruldu(kuralSayacAdi(kural.ad)) } : null,
       dost: this.meta.seciliDost(),
       ilerleme: t('oyun.ilerleme', { dunya, no, toplam: paket.seviyeler.length }),
       hareketAzalt: this.hareketAzalt,
@@ -473,6 +478,11 @@ export class Uygulama {
       p.kapat();
       void this.seviyeAc(this.simdiki.dunya, this.simdiki.no, true);
     });
+    const kurallar = dugme(t('ogretici.kurallar'), () => {
+      p.kapat();
+      this.kurallarAc();
+    });
+    kurallar.classList.add('d-kurallar');
     const etiket = document.createElement('label');
     etiket.className = 'ayar-satiri';
     const kutu = document.createElement('input');
@@ -501,7 +511,24 @@ export class Uygulama {
       return l;
     };
     const kapat = dugme(t('ayarlar.kapat'), () => p.kapat(), 'birincil');
-    p.govde.append(harita, album, bastan, sesSatiri('ses', 'ayarlar.ses'), sesSatiri('muzik', 'ayarlar.muzik'), etiket, ...this.gelirAyarlari(), kapat);
+    p.govde.append(harita, album, kurallar, bastan, sesSatiri('ses', 'ayarlar.ses'), sesSatiri('muzik', 'ayarlar.muzik'), etiket, ...this.gelirAyarlari(), kapat);
+  }
+
+  /** Kurallar penceresi: bu dünyaya kadar açılmış kurallar (karo + tek cümle). */
+  private kurallarAc(): void {
+    const oyun = this.oyun;
+    oyun?.duraklat();
+    this.acikPencere++;
+    const p = pencereAc({
+      baslik: t('ogretici.kurallar'),
+      kapatilabilir: true,
+      sinif: 'pencere-kurallar',
+      kapaninca: () => {
+        this.acikPencere--;
+        oyun?.surdur();
+      },
+    });
+    p.govde.append(kuralListesi(this.simdiki.dunya, this.meta.seciliDost()), dugme(t('genel.tamam'), () => p.kapat(), 'birincil'));
   }
 
   /** Ayarlarda gelir satırları: "Satın almaları geri yükle" (Apple 3.1.1) ve "Uygunsuz reklamı bildir" (Apple 2.5.18). */

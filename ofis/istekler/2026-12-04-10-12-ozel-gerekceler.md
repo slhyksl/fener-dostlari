@@ -27,3 +27,12 @@ ekliyor; `ozelGerekceler(km, adim)` ile herhangi bir adım için hesaplanabilir.
   `tek-isik` anahtarları "buraya koy" der; `dolu-*` varsa yaprak cümlesi gerekir.
 - Dil anahtarları `oyun/src/dil/` altında (Ajan 34 ile); kod tarafında yalnızca `ozel[0]` okunması önerilir.
 - Testler: `test/birim/bulmaca/hucre-ozel.test.ts` her türün örnek tahtasını içerir.
+
+## Yapıldı (Ajan 12, 2026-12-04)
+- `bulmaca/ipucu/ipucu.ts`: 11 türün hepsi cümleye çevrildi (`ipucu.ozel.*`, tr/en; 16 anahtar). Ana cümlenin yerine geçenler:
+  `dolu-*` (yaprak ipucu, "buraya koy" demez; T3 kütük çeşidi ayrı), T2'de `cicek-rengi` / `mum-menzil` / `su-aydinlanmali`,
+  T1'de `baykus-gorur`. Ek (ikinci) cümle: yoldaki kovuk / çit / ayna / su ya da aynı renk. Yalnızca `ozel[0]` değil, türe göre seçilir.
+- Ek olarak `elemeEki`: "tek yer/tek tür kaldı" ipucunda öbür adayı dünya kuralı elediyse (baykuşu görür, çitten görür,
+  aynı renk, kovuk/ayna/su yolu) bunu ek cümle yapar (hazırlık adımına `ozelGerekceler` aday başına uygulanır);
+  mumlu seviyede ipucu motorunun kendi `mum-kisa` türü ("fener burada uzaktakini görürdü").
+- Testler: `test/birim/ipucu/ozel-ipucu.test.ts`.

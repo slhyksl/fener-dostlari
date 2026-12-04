@@ -82,6 +82,22 @@ export class OyunKaydi {
     await this.y.hemenYaz();
   }
 
+  /**
+   * Kural kartı (oyun/src/ogretici) kapatıldı mı. Kayıtta kendi alanı yok; genel sayaç tablosu
+   * `basarimlar.sayaclar['ogretici.kural.<ad>']` kullanılır (1 = görüldü). Ajan 16'ya alan isteği bırakıldı.
+   */
+  kuralGorulduMu(sayac: string): boolean {
+    return (this.y.kayit.basarimlar.sayaclar[sayac] ?? 0) > 0;
+  }
+
+  /** Kural kartını görüldü olarak işaretler (eşgüçlü). */
+  kuralGoruldu(sayac: string): void {
+    if (this.kuralGorulduMu(sayac)) return;
+    this.y.degistir((k) => {
+      k.basarimlar.sayaclar[sayac] = 1;
+    });
+  }
+
   /** Yarıda kalan seviyenin anlık görüntüsü (yoksa null). */
   surenOturum(): { seviyeId: string; anlik: AnlikGoruntu } | null {
     return this.y.kayit.surenOturum ?? null;
