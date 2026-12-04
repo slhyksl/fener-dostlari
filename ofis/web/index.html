@@ -29,6 +29,7 @@
       <li><span class="etiket">Son test</span><b><span class="iyi" id="g-gecen">–</span> / <span class="kotu" id="g-kalan">–</span></b></li>
       <li><span class="etiket">Derleme</span><b id="g-derleme">–</b></li>
       <li><span class="etiket">Canlı oyun</span><b><a id="g-canli" target="_blank" rel="noopener noreferrer">–</a></b></li>
+      <li><span class="etiket">Açık istek</span><b><a id="g-istek" href="#istekler" title="İstekler sekmesini aç">–</a></b></li>
       <li><span class="etiket">Stüdyo</span><b id="g-studyo" class="studyo">–</b></li>
     </ul>
     <button class="kontrol-ac" id="kontrol-ac" type="button" aria-controls="kontrol" aria-expanded="false">🎛️ Kontrol</button>
@@ -41,6 +42,9 @@
     <button role="tab" data-sekme="isler" aria-selected="false">📋 İşler</button>
     <button role="tab" data-sekme="hatalar" aria-selected="false">🐞 Hatalar <span class="rozet" id="rozet-hata" hidden></span></button>
     <button role="tab" data-sekme="denge" aria-selected="false">⚖️ Denge raporları</button>
+    <button role="tab" data-sekme="dongu" aria-selected="false">🔁 Döngü raporları</button>
+    <button role="tab" data-sekme="inceleme" aria-selected="false">🔍 İnceleme raporları</button>
+    <button role="tab" data-sekme="istekler" aria-selected="false">📨 İstekler <span class="rozet acik-istek" id="rozet-istek" hidden></span></button>
     <button role="tab" data-sekme="kararlar" aria-selected="false">📜 Kararlar</button>
     <button role="tab" data-sekme="sorular" aria-selected="false">❓ Sorular</button>
   </nav>
@@ -72,6 +76,17 @@
 
     <section class="sayfa metin-sayfa" data-sayfa="hatalar" hidden><div id="hatalar-icerik"></div></section>
     <section class="sayfa metin-sayfa" data-sayfa="denge" hidden><div id="denge-icerik"></div></section>
+    <section class="sayfa metin-sayfa" data-sayfa="dongu" hidden><div id="dongu-icerik"></div></section>
+    <section class="sayfa metin-sayfa" data-sayfa="inceleme" hidden><div id="inceleme-icerik"></div></section>
+    <section class="sayfa metin-sayfa" data-sayfa="istekler" hidden>
+      <div class="istek-suzgec" role="group" aria-label="İstek süzgeci">
+        <label><input type="radio" name="istek-suzgec" value="acik" checked> Açık</label>
+        <label><input type="radio" name="istek-suzgec" value="kapali"> Kapalı</label>
+        <label><input type="radio" name="istek-suzgec" value="hepsi"> Hepsi</label>
+        <span class="soluk" id="istek-sayac"></span>
+      </div>
+      <div id="istekler-icerik"></div>
+    </section>
     <section class="sayfa metin-sayfa" data-sayfa="kararlar" hidden><div class="md" id="kararlar-icerik"></div></section>
     <section class="sayfa metin-sayfa" data-sayfa="sorular" hidden><div class="md" id="sorular-icerik"></div></section>
   </main>

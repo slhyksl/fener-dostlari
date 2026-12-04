@@ -351,6 +351,7 @@
     for (const b of $$('.sekmeler [role="tab"]')) b.setAttribute('aria-selected', String(b.dataset.sekme === ad));
     for (const s of $$('.sayfa')) s.hidden = s.dataset.sayfa !== ad;
     try { localStorage.setItem('ofis-sekme', ad); } catch { /* önemli değil */ }
+    sekmeIcerikYenile(ad);
   }
 
   const sekmeImza = {};
@@ -404,14 +405,24 @@
     kap.append(kartlar);
   }
 
-  function dengeCiz(denge) {
-    if (!degistiMi('denge', denge)) return;
-    const kap = $('#denge-icerik');
+  const RAPOR_BOS = {
+    denge: 'Henüz denge raporu yok.',
+    dongu: 'Henüz döngü raporu yok.',
+    inceleme: 'Henüz inceleme raporu yok.',
+  };
+  function dengeCiz(denge) { raporCiz('denge', denge); }
+  // Yeniden çizimde kullanıcının açtığı raporlar kapanmasın.
+  function acikDetaylar(kap) { return new Set($$('details[open]', kap).map((x) => x.dataset.ad)); }
+  function raporCiz(tur, liste) {
+    if (!degistiMi('rapor-' + tur, liste)) return;
+    const kap = $(`#${tur}-icerik`);
+    const ilkCizim = !kap.querySelector('details');
+    const acikAdlar = acikDetaylar(kap);
     kap.replaceChildren();
-    if (!Array.isArray(denge) || !denge.length) { kap.append(el('p', { class: 'bos', text: 'Henüz denge raporu yok.' })); return; }
-    denge.forEach((r, i) => {
-      const d = el('details', { class: 'rapor' });
-      if (i === 0) d.open = true;
+    if (!Array.isArray(liste) || !liste.length) { kap.append(el('p', { class: 'bos', text: RAPOR_BOS[tur] })); return; }
+    liste.forEach((r, i) => {
+      const d = el('details', { class: 'rapor', 'data-ad': r.ad });
+      if (ilkCizim ? i === 0 : acikAdlar.has(String(r.ad))) d.open = true;
       d.append(el('summary', null, String(r.ad ?? ''), r.zaman ? el('time', { datetime: r.zaman, text: tarihSaat(r.zaman) }) : null));
       const md = el('div', { class: 'md' });
       md.append(markdown(r.icerik || ''));
@@ -419,6 +430,63 @@
       kap.append(d);
     });
   }
+  // ---------- istekler ----------
+  function istekOzetCiz(ozet) {
+    const acik = ozet && Number.isFinite(Number(ozet.acik)) ? Number(ozet.acik) : null;
+    metinYaz($('#g-istek'), acik == null ? '–' : acik);
+    attrYaz($('#g-istek'), 'title', ozet ? `${acik} açık / ${ozet.toplam} toplam — İstekler sekmesini aç` : null);
+    const rozet = $('#rozet-istek');
+    rozet.hidden = !acik;
+    metinYaz(rozet, acik || '');
+  }
+  let istekSon = null;
+  function istekSuzgeci() { const s = $('input[name="istek-suzgec"]:checked'); return s ? s.value : 'acik'; }
+  function istekleriCiz(veri) {
+    if (veri) istekSon = veri;
+    veri = istekSon;
+    const suzgec = istekSuzgeci();
+    if (!degistiMi('istekler', [veri, suzgec])) return;
+    const kap = $('#istekler-icerik');
+    const acikAdlar = acikDetaylar(kap);
+    kap.replaceChildren();
+    const liste = veri && Array.isArray(veri.istekler) ? veri.istekler : null;
+    if (!liste) { kap.append(el('p', { class: 'bos', text: 'İstekler yükleniyor…' })); return; }
+    istekOzetCiz({ acik: veri.acik, toplam: veri.toplam });
+    metinYaz($('#istek-sayac'), `${veri.acik} açık · ${veri.toplam - veri.acik} kapalı`);
+    const secili = liste.filter((i) => suzgec === 'hepsi' || (suzgec === 'acik' ? i.acik : !i.acik));
+    if (!secili.length) {
+      kap.append(el('p', { class: 'bos', text: suzgec === 'acik' ? '🎉 Açık istek yok.' : 'Bu süzgeçte istek yok.' }));
+      return;
+    }
+    for (const i of secili) {
+      const d = el('details', { class: 'rapor istek', 'data-acik': String(!!i.acik), 'data-ad': i.ad });
+      if (acikAdlar.has(String(i.ad))) d.open = true;
+      const yon = [i.kimden ? `Ajan ${i.kimden}` : null, i.kime ? `Ajan ${i.kime}` : null].filter(Boolean).join(' → ');
+      d.append(el('summary', null,
+        el('span', { class: 'istek-durum', text: i.acik ? 'Açık' : 'Yapıldı' }),
+        String(i.ad ?? ''),
+        yon ? el('small', { class: 'soluk', text: ' · ' + yon }) : null,
+        i.zaman ? el('time', { datetime: i.zaman, text: tarihSaat(i.zaman) }) : null));
+      const md = el('div', { class: 'md' });
+      md.append(markdown(i.icerik || ''));
+      d.append(md);
+      kap.append(d);
+    }
+  }
+
+  // Ağır içerik yalnızca sekmesi açıkken istenir; /api/durum hafif kalır.
+  const SEKME_UCLARI = { dongu: '/api/raporlar/dongu', inceleme: '/api/raporlar/inceleme', istekler: '/api/istekler' };
+  async function sekmeIcerikYenile(ad = acikSekme) {
+    const uc = SEKME_UCLARI[ad];
+    if (!uc) return;
+    try {
+      const y = await fetch(uc, { cache: 'no-store' });
+      if (!y.ok) return;
+      const v = await y.json();
+      if (ad === 'istekler') istekleriCiz(v); else raporCiz(ad, v.raporlar);
+    } catch { /* bir sonraki yenilemede yeniden denenir */ }
+  }
+
   function metinSekmeCiz(ad, kapSecici, metin, bos) {
     if (!degistiMi(ad, metin)) return;
     mdYaz($(kapSecici), metin, bos);
@@ -575,6 +643,8 @@
       islerCiz(v.isler, son.ajanlar);
       hatalarCiz(v.hatalar);
       dengeCiz(v.denge);
+      istekOzetCiz(v.istekler);
+      await sekmeIcerikYenile();
       metinSekmeCiz('kararlar', '#kararlar-icerik', v.kararlar, 'Henüz karar yazılmadı.');
       metinSekmeCiz('sorular', '#sorular-icerik', v.sorular, 'Bekleyen soru yok.');
       kontrolCiz(v.kontrol);
@@ -589,6 +659,8 @@
   // ---------- olaylar ----------
   function baglaOlaylar() {
     for (const b of $$('.sekmeler [role="tab"]')) b.addEventListener('click', () => sekmeAc(b.dataset.sekme));
+    $('#g-istek').addEventListener('click', (e) => { e.preventDefault(); sekmeAc('istekler'); });
+    for (const r of $$('input[name="istek-suzgec"]')) r.addEventListener('change', () => istekleriCiz());
     $('#kontrol-ac').addEventListener('click', () => ($('#kontrol').hidden ? kontrolAc() : kontrolKapat()));
     $('#perde').addEventListener('click', () => { panelKapat(); kontrolKapat(); });
     for (const k of $$('[data-kapat]')) k.addEventListener('click', () => { panelKapat(); kontrolKapat(); });
@@ -634,6 +706,8 @@
   baglaOlaylar();
   let kayitliSekme = 'ofis';
   try { kayitliSekme = localStorage.getItem('ofis-sekme') || 'ofis'; } catch { /* önemli değil */ }
+  // Adres çubuğundaki #sekme (ör. #istekler) kayıtlı sekmeden önce gelir.
+  if (location.hash.length > 1) kayitliSekme = decodeURIComponent(location.hash.slice(1));
   sekmeAc($$('.sekmeler [role="tab"]').some((b) => b.dataset.sekme === kayitliSekme) ? kayitliSekme : 'ofis');
   yenile();
 })();

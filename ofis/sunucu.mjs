@@ -13,10 +13,21 @@ const AJANLAR = path.join(OFIS, 'ajanlar');
 const AJAN_TANIM = path.join(KOK, '.claude', 'agents');
 const KONTROL = path.join(OFIS, 'kontrol.json');
 const GUNLUK = path.join(OFIS, 'gunluk.jsonl');
-const DENGE = path.join(OFIS, 'raporlar', 'denge');
+const RAPORLAR = path.join(OFIS, 'raporlar');
+const ISTEKLER = path.join(OFIS, 'istekler');
+// Rapor sekmeleri: yalnızca bu adlar kabul edilir (yol gezintisine kapı açmaz).
+const RAPOR_TURLERI = ['denge', 'dongu', 'inceleme'];
+const RAPOR_SINIR = 20;
+const ISTEK_SINIR = 300;
+const DOSYA_METIN_SINIR = 64 * 1024;
+const MD_AD = /^[\p{L}\p{N}._-]+\.md$/u;
 
 const HOST = '127.0.0.1';
-const ILK_KAPI = 4778;
+const kapiArg = process.argv.find((a) => a.startsWith('--kapi='));
+const istenenKapi = Number(kapiArg ? kapiArg.slice(7) : process.env.OFIS_KAPI);
+const ILK_KAPI = Number.isInteger(istenenKapi) && istenenKapi >= 1024 && istenenKapi <= 65535 ? istenenKapi : 4778;
+// Varsayılandan farklı kapıda açılan deneme örneği .adres dosyasını ezmez.
+const ADRES_YAZ = ILK_KAPI === 4778;
 const DENEME = 20;
 const GOVDE_SINIR = 16 * 1024;
 const METIN_SINIR = 2000;
@@ -88,25 +99,63 @@ async function gunlukOku(sinir = 200) {
   }
   return cikti;
 }
-async function dengeOku() {
+// Klasördeki .md dosyalarını (yalnızca düz dosya, bağlantı değil) yeniden eskiye sıralı döner.
+// İçerikler değişiklik zamanına göre önbelleğe alınır; ofis 2 sn'de bir sorduğu için diske az gidilir.
+const mdOnbellek = new Map();
+async function mdKlasorOku(klasor, sinir) {
   let adlar;
-  try { adlar = await fs.readdir(DENGE); } catch { return null; }
+  try { adlar = await fs.readdir(klasor, { withFileTypes: true }); } catch { return null; }
   const dosyalar = [];
-  for (const ad of adlar.filter((a) => a.toLowerCase().endsWith('.md'))) {
+  for (const g of adlar) {
+    if (!g.isFile() || !MD_AD.test(g.name)) continue;
+    const tam = path.join(klasor, g.name);
     try {
-      const st = await fs.stat(path.join(DENGE, ad));
-      dosyalar.push({ ad, zaman: st.mtimeMs });
+      const st = await fs.lstat(tam);
+      if (st.isFile()) dosyalar.push({ ad: g.name, tam, zaman: st.mtimeMs, boyut: st.size });
     } catch { /* yok say */ }
   }
   dosyalar.sort((a, b) => b.zaman - a.zaman || b.ad.localeCompare(a.ad));
   const cikti = [];
-  for (const d of dosyalar.slice(0, 10)) {
-    cikti.push({ ad: d.ad, zaman: new Date(d.zaman).toISOString(), icerik: (await metinOku(path.join(DENGE, d.ad))) ?? '' });
+  for (const d of dosyalar.slice(0, sinir)) {
+    const anahtar = `${d.zaman}:${d.boyut}`;
+    let k = mdOnbellek.get(d.tam);
+    if (!k || k.anahtar !== anahtar) {
+      let icerik = (await metinOku(d.tam)) ?? '';
+      if (icerik.length > DOSYA_METIN_SINIR) icerik = icerik.slice(0, DOSYA_METIN_SINIR) + '\n\n…(kesildi)';
+      k = { anahtar, icerik };
+      mdOnbellek.set(d.tam, k);
+    }
+    cikti.push({ ad: d.ad, zaman: new Date(d.zaman).toISOString(), icerik: k.icerik });
   }
   return cikti;
 }
+const raporOku = (tur) => mdKlasorOku(path.join(RAPORLAR, tur), RAPOR_SINIR);
+const dengeOku = async () => { const r = await raporOku('denge'); return r ? r.slice(0, 10) : r; };
+
+// İstek kapalı mı: son paragrafında "Yapıldı" geçiyorsa kapalı sayılır.
+function istekKapaliMi(icerik) {
+  const paragraflar = String(icerik).replace(/^﻿/, '').split(/\r?\n\s*\r?\n/).map((p) => p.trim()).filter(Boolean);
+  const son = paragraflar.length ? paragraflar[paragraflar.length - 1] : '';
+  return son.toLocaleLowerCase('tr').includes('yapıldı');
+}
+// Ad biçimi: <yyyy-aa-gg>-<kimden>[-<kime>]-<kısa-ad>.md
+function istekAdCoz(ad) {
+  const m = ad.match(/^(\d{4}-\d{2}-\d{2})-(\d{2})(?:-(\d{2}))?-(.+)\.md$/);
+  if (!m) return { tarih: null, kimden: null, kime: null, kisaAd: ad.replace(/\.md$/, '') };
+  return { tarih: m[1], kimden: m[2], kime: m[3] ?? null, kisaAd: m[4] };
+}
+async function istekleriOku() {
+  const liste = await mdKlasorOku(ISTEKLER, ISTEK_SINIR);
+  if (!liste) return null;
+  return liste.map((d) => ({ ...d, ...istekAdCoz(d.ad), acik: !istekKapaliMi(d.icerik) }));
+}
+async function istekOzeti() {
+  const l = await istekleriOku();
+  if (!l) return null;
+  return { toplam: l.length, acik: l.filter((i) => i.acik).length };
+}
 async function durumTopla() {
-  const [durum, kontrol, ajanlar, isler, hatalar, gunluk, kararlar, sorular, denge] = await Promise.all([
+  const [durum, kontrol, ajanlar, isler, hatalar, gunluk, kararlar, sorular, denge, istekler] = await Promise.all([
     jsonOku(path.join(OFIS, 'durum.json')),
     jsonOku(KONTROL),
     ajanlariOku(),
@@ -116,8 +165,9 @@ async function durumTopla() {
     metinOku(path.join(OFIS, 'KARARLAR.md')),
     metinOku(path.join(OFIS, 'SORULAR.md')),
     dengeOku(),
+    istekOzeti(),
   ]);
-  return { durum, kontrol, ajanlar, isler, hatalar, gunluk, kararlar, sorular, denge, sunucuZamani: new Date().toISOString() };
+  return { durum, kontrol, ajanlar, isler, hatalar, gunluk, kararlar, sorular, denge, istekler, sunucuZamani: new Date().toISOString() };
 }
 async function ajanAyrinti(no) {
   const ajan = await jsonOku(path.join(AJANLAR, `${no}.json`));
@@ -285,6 +335,20 @@ async function isle(req, res) {
     return gonder(res, 200, a);
   }
 
+  if (yol === '/api/istekler') {
+    if (req.method !== 'GET') return hata(res, 405, 'yalnızca GET');
+    const l = await istekleriOku();
+    if (!l) return gonder(res, 200, { istekler: [], toplam: 0, acik: 0 });
+    return gonder(res, 200, { istekler: l, toplam: l.length, acik: l.filter((i) => i.acik).length });
+  }
+
+  const raporEs = yol.match(/^\/api\/raporlar\/([a-z]+)$/);
+  if (raporEs) {
+    if (req.method !== 'GET') return hata(res, 405, 'yalnızca GET');
+    if (!RAPOR_TURLERI.includes(raporEs[1])) return hata(res, 404, 'bilinmeyen rapor türü');
+    return gonder(res, 200, { tur: raporEs[1], raporlar: (await raporOku(raporEs[1])) ?? [] });
+  }
+
   if (yol === '/api/kontrol') {
     if (req.method !== 'POST') return hata(res, 405, 'yalnızca POST');
     if (!originGecerli(req)) return hata(res, 403, 'origin reddedildi');
@@ -318,7 +382,7 @@ function dinle(deneme = 0) {
     sunucu.on('error', (e) => console.error('[ofis] hata:', e.message));
     const adres = `http://${HOST}:${kapi}/`;
     console.log(`Sanal ofis açıldı: ${adres}`);
-    await fs.writeFile(path.join(OFIS, '.adres'), adres + '\n', 'utf8').catch((e) => console.error('[ofis] .adres yazılamadı:', e.message));
+    if (ADRES_YAZ) await fs.writeFile(path.join(OFIS, '.adres'), adres + '\n', 'utf8').catch((e) => console.error('[ofis] .adres yazılamadı:', e.message));
   };
   // Başarısız denemenin dinleyicileri bir sonraki denemeye taşınmasın.
   const basarisiz = (e) => {

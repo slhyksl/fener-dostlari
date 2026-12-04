@@ -6,8 +6,12 @@
   "hayvan": "🐝",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:46:25.046Z",
+  "guncelleme": "2026-12-04T17:57:44.554Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T17:57:44.554Z",
+      "ozet": "bekci.ps1 + BEKCI.md (doğrulanmış CLI seçenekleri); ofis: döngü/inceleme rapor sekmeleri, İstekler sekmesi, üst şeritte açık istek sayısı, /api/istekler ve /api/raporlar/<tur>, --kapi deneme örneği"
+    },
     {
       "zaman": "2026-12-04T16:46:25.046Z",
       "ozet": "K0-03: Sanal ofis ilk sürüm — sunucu.mjs (API, kontrol, Host/Origin denetimi) + ağaç ev arayüzü (ofis/web)"

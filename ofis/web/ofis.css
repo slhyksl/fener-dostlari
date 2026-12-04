@@ -464,6 +464,17 @@ details.rapor { background: var(--kart); border: 1px solid var(--kart-kenar); bo
 details.rapor summary { cursor: pointer; font-weight: 600; }
 details.rapor summary time { color: var(--soluk); font-weight: 400; font-size: 0.8rem; margin-left: 0.4rem; }
 
+/* İstekler */
+.istek-suzgec { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-bottom: 0.7rem; font-size: 0.9rem; }
+.istek-suzgec label { cursor: pointer; display: inline-flex; gap: 0.3rem; align-items: center; }
+.istek-durum {
+  display: inline-block; font-size: 0.7rem; font-weight: 700; border-radius: 999px; padding: 0.05rem 0.5rem;
+  margin-right: 0.45rem; background: var(--fener); color: #2a1d10; vertical-align: middle;
+}
+details.istek[data-acik="false"] { opacity: 0.75; }
+details.istek[data-acik="false"] .istek-durum { background: rgba(255, 255, 255, 0.18); color: var(--metin); }
+.rozet.acik-istek { background: var(--fener); color: #2a1d10; }
+
 /* Basit markdown */
 .md { line-height: 1.5; font-size: 0.92rem; overflow-wrap: anywhere; }
 .md h1, .md h2, .md h3, .md h4 { color: var(--fener); margin: 0.9rem 0 0.4rem; }
