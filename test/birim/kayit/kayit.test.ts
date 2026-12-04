@@ -252,12 +252,14 @@ describe('yükleme ve kurtarma', () => {
     expect(JSON.parse((await depo.oku(ANA_ANAHTAR))!).ekonomi.isik).toBe(20);
   });
 
-  it('doğrulama başarısızsa da kurtarır; yedek yoksa yeni kayıt ama bozuk veri silinmez', async () => {
+  it('doğrulama başarısızsa alan düzeyinde onarır; özgün bozuk veri silinmez', async () => {
     const depo = new BellekDeposu();
     await depo.yaz([[ANA_ANAHTAR, '{"surum":1,"ekonomi":{"isik":"çok"}}']]);
     const y = new KayitYoneticisi(depo, { saat: SAAT });
     const s = await y.yukle();
-    expect(s.kaynak).toBe('yeni');
+    expect(s.kaynak).toBe('ana');
+    expect(s.onarilan).toEqual(['ekonomi.isik']);
+    expect(y.kayit.ekonomi.isik).toBe(BASLANGIC.isik);
     expect(await depo.oku(s.bozukAnahtar!)).toBe('{"surum":1,"ekonomi":{"isik":"çok"}}');
     // aynı zamanda ikinci bozukluk üzerine yazmaz
     await depo.yaz([[ANA_ANAHTAR, 'x']]);
@@ -266,11 +268,32 @@ describe('yükleme ve kurtarma', () => {
     expect(await depo.oku(s.bozukAnahtar!)).toBe('{"surum":1,"ekonomi":{"isik":"çok"}}');
   });
 
-  it('daha yeni sürümden kayıt üzerine yazılmaz, saklanır', async () => {
+  it('daha yeni sürümden kayıt üzerine yazılmaz: diske hiçbir yazım yok, salt okunur kip', async () => {
     const depo = new BellekDeposu();
-    await depo.yaz([[ANA_ANAHTAR, '{"surum":7}']]);
-    const s = await new KayitYoneticisi(depo, { saat: SAAT }).yukle();
-    expect(await depo.oku(s.bozukAnahtar!)).toBe('{"surum":7}');
+    const ileri = '{"surum":7,"yazimSayaci":9,"ilerleme":{"d1-001":{"yildiz":3,"cozuldu":true,"deneme":1}},"yeniAlan":1}';
+    await depo.yaz([
+      [ANA_ANAHTAR, ileri],
+      [yedekAnahtari(0), ileri],
+    ]);
+    const once = new Map(depo.veri);
+    const yaz = vi.spyOn(depo, 'yaz');
+    const y = new KayitYoneticisi(depo, { saat: SAAT, eskiGelirOku: () => ({ sahipOlunan: ['reklamsiz'] }) });
+    const s = await y.yukle();
+    expect(s).toMatchObject({ saltOkunur: true, kayitSurumu: 7, bozukAnahtar: null });
+    expect(y.saltOkunur).toBe(true);
+    // ilerleme bellekte görünür
+    expect(y.kayit.ilerleme['d1-001']!.yildiz).toBe(3);
+    for (let i = 0; i < 4; i++) {
+      y.degistir((k) => (k.ekonomi.isik += 1));
+      await y.hemenYaz();
+    }
+    await expect(y.yedekIceAktar(y.yedekDisaAktar())).rejects.toMatchObject({ kod: 'surum' });
+    expect(yaz).not.toHaveBeenCalled();
+    expect(depo.veri).toEqual(once);
+    // dışa aktarma diskteki özgün (yeni sürümlü) kaydı taşır
+    expect(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(y.yedekDisaAktar()), (c) => c.charCodeAt(0)))).kayit).toEqual(
+      JSON.parse(ileri),
+    );
   });
 
   it('yazım hatası oyunu durdurmaz, sonra yeniden dener', async () => {

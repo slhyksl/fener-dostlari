@@ -4,6 +4,7 @@ import {
   YAZI_OLCEK_EN_AZ,
   YAZI_OLCEK_EN_COK,
   kayitDenetle,
+  kayitOnar,
   kayitTamamla,
   nesneMi,
   yeniKayit,
@@ -167,11 +168,8 @@ export class GecisHatasi extends Error {
   }
 }
 
-/**
- * Herhangi bir sürümdeki ham kaydı en yeni sürüme taşır, eksikleri tamamlar ve doğrular.
- * Girdiye dokunmaz. Geçersizse `GecisHatasi` atar.
- */
-export function enYeniyeTasi(ham: unknown, simdi: Date = new Date()): Kayit {
+/** Ham kaydı geçiş zincirinden geçirip eksiklerini tamamlar (doğrulamaz). Girdiye dokunmaz. */
+function zincirdenGecir(ham: unknown, simdi: Date): Record<string, unknown> {
   if (!nesneMi(ham)) throw new GecisHatasi('bicim', 'Kayıt nesne değil');
   const surum = ham.surum;
   if (typeof surum !== 'number' || !Number.isInteger(surum) || surum < 0) throw new GecisHatasi('surum', 'Sürüm alanı yok');
@@ -184,7 +182,51 @@ export function enYeniyeTasi(ham: unknown, simdi: Date = new Date()): Kayit {
     k.surum = n + 1;
   }
   kayitTamamla(k, simdi);
+  return k;
+}
+
+/**
+ * Herhangi bir sürümdeki ham kaydı en yeni sürüme taşır, eksikleri tamamlar ve doğrular.
+ * Girdiye dokunmaz. Geçersizse `GecisHatasi` atar. Katıdır: içe aktarma bunu kullanır.
+ */
+export function enYeniyeTasi(ham: unknown, simdi: Date = new Date()): Kayit {
+  const k = zincirdenGecir(ham, simdi);
   const hatalar = kayitDenetle(k);
   if (hatalar.length > 0) throw new GecisHatasi('dogrulama', `Geçersiz alanlar: ${hatalar.slice(0, 5).join(', ')}`);
   return k as unknown as Kayit;
+}
+
+/** Onararak taşımanın sonucu. `onarilan` boşsa kayıt olduğu gibi geçerliydi. */
+export interface OnarimSonucu {
+  kayit: Kayit;
+  /** Onarılan alan yolları (ör. `ekonomi.isik`, `ilerleme.d1-001`). */
+  onarilan: string[];
+}
+
+/**
+ * `enYeniyeTasi` gibi, ama doğrulama hatasında kaydı atmaz: alan düzeyinde onarır (`kayitOnar`),
+ * geri kalan ilerleme korunur. Yalnızca kök bozuksa (nesne değil, sürüm yok ya da daha yeni) `GecisHatasi` atar.
+ * Girdiye dokunmaz.
+ */
+export function enYeniyeTasiOnararak(ham: unknown, simdi: Date = new Date()): OnarimSonucu {
+  const k = zincirdenGecir(ham, simdi);
+  if (kayitDenetle(k).length === 0) return { kayit: k as unknown as Kayit, onarilan: [] };
+  const onarilan = kayitOnar(k, simdi);
+  const kalan = kayitDenetle(k);
+  if (kalan.length > 0) throw new GecisHatasi('dogrulama', `Onarılamayan alanlar: ${kalan.slice(0, 5).join(', ')}`);
+  return { kayit: k as unknown as Kayit, onarilan };
+}
+
+/**
+ * Bilinen en yüksek sürümden daha yeni bir kaydı yalnızca bellekte okumak için şimdiki şemaya yorumlar:
+ * bilinen alanlar onarılarak alınır, bilinmeyen alanlar taşınır. Sonuç asla diske yazılmamalıdır
+ * (salt okunur kip; yonetici.ts). Kök nesne değilse `GecisHatasi` atar. Girdiye dokunmaz.
+ */
+export function ileriSurumuOku(ham: unknown, simdi: Date = new Date()): OnarimSonucu {
+  if (!nesneMi(ham)) throw new GecisHatasi('bicim', 'Kayıt nesne değil');
+  const k = structuredClone(ham) as Record<string, unknown>;
+  k.surum = KAYIT_SURUM;
+  kayitTamamla(k, simdi);
+  const onarilan = kayitOnar(k, simdi).filter((y) => y !== 'surum');
+  return { kayit: k as unknown as Kayit, onarilan };
 }

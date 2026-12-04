@@ -377,3 +377,187 @@ export function kayitDenetle(x: unknown): string[] {
   bak(nesneMi(kz) && Array.isArray(kz.sahip) && kz.sahip.every(metinMi), 'kozmetik');
   return h;
 }
+
+// ---------- alan düzeyinde onarım ----------
+
+/** Sonlu sayı ya da sayısal metinse sayı, değilse null. */
+function sayiyaCevir(x: unknown): number | null {
+  if (typeof x === 'number') return Number.isFinite(x) ? x : null;
+  if (typeof x === 'string' && x.trim() !== '') {
+    const n = Number(x);
+    return Number.isFinite(n) ? n : null;
+  }
+  return null;
+}
+
+const gecerliGunlukSonuc = (s: unknown) => nesneMi(s) && sayiMi(s.sureMs) && sayiMi(s.hata);
+const gecerliGorev = (v: unknown) =>
+  nesneMi(v) && metinMi(v.id) && sayiMi(v.ilerleme) && mantikMi(v.tamam) && mantikMi(v.odulAlindi);
+
+/**
+ * Tamamlanmış (`kayitTamamla`) bir kaydı alan düzeyinde onarır (yerinde) ve onarılan alan yollarını döner.
+ * Kural: `kayitDenetle`'nin geçerli saydığı hiçbir değer değişmez. Geçersiz sayı sınırına kıstırılır
+ * (sayıya çevrilemiyorsa varsayılana döner), geçersiz tür varsayılana döner, tanınmayan tek bir
+ * ilerleme/günlük/görev girdisi tek başına düşer; geri kalan ilerleme korunur. Bilinmeyen alanlara dokunmaz.
+ */
+export function kayitOnar(x: Nesne, simdi: Date = new Date()): string[] {
+  const onarilan: string[] = [];
+  const v = yeniKayit(simdi);
+  const not = (yol: string) => onarilan.push(yol);
+
+  const altNesne = (ust: Nesne, ad: string, yol: string, varsayilan: () => Nesne): Nesne => {
+    if (!nesneMi(ust[ad])) {
+      ust[ad] = varsayilan();
+      not(yol);
+    }
+    return ust[ad] as Nesne;
+  };
+  /** Sayı alanı: [enAz, enCok] dışındaysa kıstırılır (tam istenirse kesilir); sayı değilse varsayılan. */
+  const sayi = (o: Nesne, ad: string, yol: string, vars: number, enAz = 0, enCok = Infinity, tam = false) => {
+    const eski = o[ad];
+    if (sayiMi(eski) && eski >= enAz && eski <= enCok && (!tam || Number.isInteger(eski))) return;
+    const n = sayiyaCevir(eski);
+    o[ad] = n === null ? vars : Math.min(enCok, Math.max(enAz, tam ? Math.trunc(n) : n));
+    not(yol);
+  };
+  const metin = (o: Nesne, ad: string, yol: string, vars: string | null, nullOlur: boolean) => {
+    const eski = o[ad];
+    if (metinMi(eski) || (nullOlur && eski === null)) return;
+    o[ad] = vars;
+    not(yol);
+  };
+  const mantik = (o: Nesne, ad: string, yol: string, vars: boolean) => {
+    if (mantikMi(o[ad])) return;
+    o[ad] = vars;
+    not(yol);
+  };
+  /** Dizi alanı: dizi değilse boş dizi; geçersiz ögeler tek tek düşer. */
+  const dizi = (o: Nesne, ad: string, yol: string, gecerli: (e: unknown) => boolean) => {
+    const eski = o[ad];
+    if (!Array.isArray(eski)) {
+      o[ad] = [];
+      not(yol);
+      return;
+    }
+    const yeni = eski.filter(gecerli);
+    if (yeni.length !== eski.length) {
+      o[ad] = yeni;
+      not(yol);
+    }
+  };
+  /** Sözlük alanı: geçersiz değerli girdiler tek tek düşer. */
+  const sozluk = (o: Nesne, yol: string, gecerli: (e: unknown) => boolean) => {
+    for (const [a, d] of Object.entries(o)) {
+      if (!gecerli(d)) {
+        delete o[a];
+        not(`${yol}.${a}`);
+      }
+    }
+  };
+
+  if (x.surum !== KAYIT_SURUM) {
+    x.surum = KAYIT_SURUM;
+    not('surum');
+  }
+  sayi(x, 'yazimSayaci', 'yazimSayaci', 0);
+  metin(x, 'olusturma', 'olusturma', v.olusturma, false);
+
+  const o = altNesne(x, 'oyuncu', 'oyuncu', () => ({ ...v.oyuncu }));
+  if (!(metinMi(o.kimlik) && o.kimlik.length > 0)) {
+    o.kimlik = v.oyuncu.kimlik;
+    not('oyuncu.kimlik');
+  }
+  metin(o, 'takmaAd', 'oyuncu.takmaAd', '', false);
+
+  const va = v.ayarlar;
+  const a = altNesne(x, 'ayarlar', 'ayarlar', () => ({ ...va }));
+  metin(a, 'dil', 'ayarlar.dil', va.dil, true);
+  sayi(a, 'ses', 'ayarlar.ses', va.ses, 0, 1);
+  sayi(a, 'muzik', 'ayarlar.muzik', va.muzik, 0, 1);
+  for (const k of ['titresim', 'hareketAzalt', 'solEl', 'ustaKipi'] as const) mantik(a, k, `ayarlar.${k}`, va[k]);
+  sayi(a, 'yaziOlcek', 'ayarlar.yaziOlcek', va.yaziOlcek, YAZI_OLCEK_EN_AZ, YAZI_OLCEK_EN_COK);
+
+  const il = altNesne(x, 'ilerleme', 'ilerleme', () => ({}));
+  for (const [id, s] of Object.entries(il)) {
+    const yol = `ilerleme.${id}`;
+    if (!nesneMi(s)) {
+      // Düz sayı yıldız sayılır (K1 biçimi); başka her şey tek başına düşer.
+      const y = sayiyaCevir(s);
+      if (y === null) delete il[id];
+      else {
+        const yildiz = Math.min(3, Math.max(0, Math.trunc(y)));
+        il[id] = { yildiz, cozuldu: yildiz > 0, deneme: yildiz > 0 ? 1 : 0 };
+      }
+      not(yol);
+      continue;
+    }
+    sayi(s, 'yildiz', yol, 0, 0, 3, true);
+    mantik(s, 'cozuldu', yol, (s.yildiz as number) > 0);
+    sayi(s, 'deneme', yol, s.cozuldu ? 1 : 0);
+  }
+
+  metin(x, 'sonSeviye', 'sonSeviye', null, true);
+
+  const so = x.surenOturum;
+  if (
+    so !== null &&
+    !(nesneMi(so) && metinMi(so.seviyeId) && nesneMi(so.anlik) && sayiMi(so.anlik.surum) && metinMi(so.anlik.seviyeId))
+  ) {
+    x.surenOturum = null;
+    not('surenOturum');
+  }
+
+  const e = altNesne(x, 'ekonomi', 'ekonomi', () => ({ ...v.ekonomi }));
+  for (const k of ['isik', 'ipucu', 'seriDondurucu'] as const) sayi(e, k, `ekonomi.${k}`, v.ekonomi[k]);
+
+  const sr = altNesne(x, 'seriler', 'seriler', () => structuredClone(v.seriler) as unknown as Nesne);
+  const ku = altNesne(sr, 'kusursuz', 'seriler.kusursuz', () => ({ ...v.seriler.kusursuz }));
+  sayi(ku, 'kademe', 'seriler.kusursuz.kademe', 0, -Infinity);
+  sayi(ku, 'sayac', 'seriler.kusursuz.sayac', 0, -Infinity);
+  sayi(ku, 'kayip', 'seriler.kusursuz.kayip', 0);
+  const gi = altNesne(sr, 'giris', 'seriler.giris', () => ({ ...v.seriler.giris }));
+  sayi(gi, 'gun', 'seriler.giris.gun', 0, -Infinity);
+  metin(gi, 'sonGunUtc', 'seriler.giris.sonGunUtc', null, true);
+
+  const al = altNesne(x, 'album', 'album', () => ({ acilan: [], secili: null }));
+  dizi(al, 'acilan', 'album.acilan', metinMi);
+  metin(al, 'secili', 'album.secili', null, true);
+
+  const gu = altNesne(x, 'gunluk', 'gunluk', () => ({}));
+  for (const [gun, z] of Object.entries(gu)) {
+    if (!nesneMi(z)) {
+      delete gu[gun];
+      not(`gunluk.${gun}`);
+    } else sozluk(z, `gunluk.${gun}`, gecerliGunlukSonuc);
+  }
+
+  const b = altNesne(x, 'basarimlar', 'basarimlar', () => ({ acilan: {}, sayaclar: {} }));
+  sozluk(altNesne(b, 'acilan', 'basarimlar.acilan', () => ({})), 'basarimlar.acilan', metinMi);
+  sozluk(altNesne(b, 'sayaclar', 'basarimlar.sayaclar', () => ({})), 'basarimlar.sayaclar', sayiMi);
+
+  const g = altNesne(x, 'gorevler', 'gorevler', () => ({ gun: null, liste: [] }));
+  metin(g, 'gun', 'gorevler.gun', null, true);
+  dizi(g, 'liste', 'gorevler.liste', gecerliGorev);
+
+  metin(x, 'sonSurumGoruldu', 'sonSurumGoruldu', null, true);
+
+  const gh = altNesne(x, 'gunlukHaklar', 'gunlukHaklar', () => structuredClone(v.gunlukHaklar) as unknown as Nesne);
+  for (const ad of GUNLUK_HAK_ADLARI) {
+    if (!gecerliHak(gh[ad])) {
+      gh[ad] = { gun: null, sayi: 0 };
+      not(`gunlukHaklar.${ad}`);
+    }
+  }
+
+  const ge = x.gelir;
+  if (!(nesneMi(ge) && Array.isArray(ge.sahipOlunan) && Array.isArray(ge.verilenIslemler) && nesneMi(ge.gunluk))) {
+    x.gelir = { ...(nesneMi(ge) ? ge : {}), ...gelirDurumuOku(ge) };
+    not('gelir');
+  }
+
+  const kz = altNesne(x, 'kozmetik', 'kozmetik', () => ({ sahip: [] }));
+  dizi(kz, 'sahip', 'kozmetik.sahip', metinMi);
+
+  // Aynı yol birden çok kez onarılmış olabilir (ör. bir ilerleme girdisinin iki alanı): tek kez listelenir.
+  return [...new Set(onarilan)];
+}

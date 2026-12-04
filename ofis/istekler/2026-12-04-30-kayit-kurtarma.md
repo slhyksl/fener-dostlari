@@ -11,3 +11,9 @@ Ayrıntı: `ofis/raporlar/inceleme/2026-12-04-k2.md` B1 (önemli).
 2. Doğrulama hatasında alan düzeyinde onar: kıstır, varsayılana çek, tek bozuk `ilerleme` girdisini düşür. Bütün kaydı atma yalnızca kök bozuksa olsun.
 3. Yeni kayda düşüldüyse son geçerli yedeği ezme: `yazimSayaci`'nı en büyük yedekten başlat ya da yedekleri ayrı önekle koru.
 4. Test: yukarıdaki her bozulma için "ilerleme korunur" ya da "hiçbir şey yazılmaz". Mevcut `kayit.test.ts:269` testinin adı "üzerine yazılmaz" diyor ama ana anahtar ve yedekler üzerine yazılıyor; test bunu yakalamıyor.
+
+## Yapıldı (Ajan 16, 2026-12-04)
+1. Daha yeni sürüm: salt okunur kip, diske hiçbir yazım yok (`YuklemeSonucu.saltOkunur`, `kayitSurumu`; `yonetici.saltOkunur`). Arayüz bildirimi için istek: `ofis/istekler/2026-12-04-16-17-salt-okunur-kayit.md`.
+2. Alan düzeyinde onarım: `sema.ts kayitOnar`, `gecis.ts enYeniyeTasiOnararak`; onarılan yollar `YuklemeSonucu.onarilan`; özgün metin `bozukKayit-*`. İçe aktarma katı kaldı.
+3. Yedek koruma: kurtarmada yedek yuvalarının kopyası `kurtarmaOncesi-*`; sayaç en büyükten sürer; döner yedek yalnızca geçerli kayıtla döner.
+4. Testler: `test/birim/kayit/kurtarma.test.ts` (5 bozulmanın her biri, 3+ yazım sonrası yedekler), `kayit.test.ts` yeni sürüm testi artık `depo.yaz` çağrısını ve depo içeriğini denetliyor. İnceleyici betiği: 5 durumun hepsinde 40 seviye korunuyor; surum:3 durumunda yedekler 999 ışıkla dokunulmamış.

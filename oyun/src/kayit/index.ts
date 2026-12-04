@@ -11,15 +11,19 @@ export {
   V0_ILERLEME_ANAHTARI,
   V1_META_SAYACLARI,
   enYeniyeTasi,
+  enYeniyeTasiOnararak,
   gecisler,
+  ileriSurumuOku,
   v0Ayristir,
   type KayitV0,
+  type OnarimSonucu,
 } from './gecis.ts';
 export { gelirBirlestir, kayitGelirDeposu, kozmetikEkle, type GelirKaydi } from './gelir.ts';
 export {
   BASLANGIC,
   KAYIT_SURUM,
   kayitDenetle,
+  kayitOnar,
   yeniKayit,
   type AyarlarV1,
   type GorevKaydi,
@@ -33,7 +37,7 @@ export {
   YAZI_OLCEK_EN_COK,
 } from './sema.ts';
 export { YEDEK_TURU, kayittanYedek, yedektenKayit } from './yedek.ts';
-export { KayitYoneticisi, type V0Metinleri, type YuklemeKaynagi, type YuklemeSonucu } from './yonetici.ts';
+export { KURTARMA_ONCESI_ONEK, KayitYoneticisi, type V0Metinleri, type YuklemeKaynagi, type YuklemeSonucu } from './yonetici.ts';
 
 /** Tarayıcıda K1 geçici verisini okur. Silmez (geçişten sonra da yerinde kalır). */
 function tarayicidaV0Oku(): V0Metinleri {

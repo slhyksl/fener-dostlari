@@ -5,9 +5,14 @@
   "oda": "Mühendislik Odası",
   "hayvan": "🐢",
   "durum": "inceleniyor",
-  "is": "V2 günlük hediye hakları",
-  "guncelleme": "2026-12-04T18:39:26.418Z",
+  "is": "B1 kayıt kurtarma",
+  "guncelleme": "2026-12-04T19:09:05.209Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T19:09:05.209Z",
+      "is": "B1 kayıt kurtarma",
+      "ozet": "Yeni sürümlü kayıt salt okunur (diske yazım yok, saltOkunur/kayitSurumu); geçersiz alan kayitOnar ile alan düzeyinde onarılır (onarilan listesi, özgün bozukKayit-*); kurtarmada yedek yuvaları kurtarmaOncesi-* kopyasına alınır, sayaç en büyükten sürer, döner yedek yalnızca geçerli kayıtla; kayit.test.ts yeni sürüm testi depo.yaz çağrısını denetliyor; kurtarma.test.ts 13 test"
+    },
     {
       "zaman": "2026-12-04T18:39:26.418Z",
       "is": "V2 günlük hediye hakları",

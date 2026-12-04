@@ -15,12 +15,30 @@ await yonetici.yedekIceAktar(metin);              // GecisHatasi atabilir: kod =
 `sonuc.kaynak`: `ana` | `yedek` (ana bozuktu, kurtarıldı) | `v0` (K1 geçici verisi taşındı) | `yeni`.
 `sonuc.gelirBirlesti`: eski `fd.gelir` deposundan kayda yeni bir şey alındı.
 `sonuc.bozukAnahtar` doluysa arayüz "kaydın kurtarıldı" bildirimi gösterebilir (metin `dil/` dosyasından).
+`sonuc.onarilan`: alan düzeyinde onarılan alan yolları (boş = onarım yok).
+`sonuc.saltOkunur` / `sonuc.kayitSurumu`: kayıt bu oyunun bildiğinden yeni bir şemadan; arayüz "oyunu güncelle" demeli (aşağıda).
+İçe aktarmadan sonra sayfa yeniden yüklenmeli: gelir yöneticisi durumu bellekte tutar, yeniden okumazsa içe aktarılan birleşimi ezer (K2 B6).
+
+## Kurtarma (K2 B1)
+Kural: hiçbir yükleme ilerlemeyi silmez, son geçerli yedek hiçbir durumda kaybolmaz.
+1. **Daha yeni sürüm** (`surum > KAYIT_SURUM`, yayın geri alındı): diske **hiçbir şey yazılmaz** (salt okunur kip; `yonetici.saltOkunur`).
+   Kayıt bellekte şimdiki şemaya yorumlanır (`ileriSurumuOku`), oyun oynanır ama değişiklikler kalıcı değildir.
+   `yedekDisaAktar` diskteki özgün kaydı verir; `yedekIceAktar` `GecisHatasi('surum')` atar.
+2. **Geçersiz alan**: kayıt atılmaz, `enYeniyeTasiOnararak` → `kayitOnar` alan düzeyinde onarır: sayı sınırına kıstırılır
+   (sayı değilse varsayılan), yanlış tür varsayılana döner, tanınmayan tek bir ilerleme/günlük/görev girdisi tek başına düşer.
+   Geçerli değerlere ve bilinmeyen alanlara dokunulmaz. Özgün ham kayıt `bozukKayit-*`'a saklanır.
+   Kurtarmaya yalnızca kök bozuksa (JSON değil, nesne değil, sürüm yok) geçilir. İçe aktarma katı kalır (`enYeniyeTasi`).
+3. **Yedek koruma**: ana kayıt temiz açılmadıysa, ilk yazımdan önce yedek yuvalarının ham metinleri
+   `kurtarmaOncesi-<zaman>` anahtarına tek JSON nesnesi olarak saklanır (ana kayıtla aynı olanlar hariç). Yeni kayıt ya da
+   kurtarılan kayıt `yazimSayaci`'nı görülen en büyük sayaçtan sürdürür. Döner yedek yalnızca `kayitDenetle`'den geçen kayıtla
+   döner: bellekteki kayıt geçersizse yalnızca ana kayıt yazılır.
 
 ## Depo
 IndexedDB (`fener-dostlari` veritabanı, `kayit` deposu) → açılamazsa `localStorage` (`fd.kayit:` önekli) → o da yoksa bellek. Seçim sessizdir.
 
 Anahtarlar: `kayit` (ana), `kayit.yedek.0..2` (döner yedek, her başarılı yazımda sıradaki yuva; en yeni `yazimSayaci` kazanır),
-`bozukKayit-<ISO zaman>` (okunamayan ana kayıt; silinmez), `iceAktarimOncesi-<ISO zaman>` (içe aktarmadan önceki kayıt).
+`bozukKayit-<ISO zaman>` (okunamayan ya da onarılan ana kaydın özgün metni; silinmez), `kurtarmaOncesi-<ISO zaman>` (kurtarma
+anında yedek yuvalarının kopyası; silinmez), `iceAktarimOncesi-<ISO zaman>` (içe aktarmadan önceki kayıt).
 İçe aktarma ilerlemeyi yedektekiyle değiştirir; sahip olunan ürünler, verilen işlem kimlikleri ve kozmetikler cihazdaki kayıttan korunur (birleşim).
 
 ## Şema
