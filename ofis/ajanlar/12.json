@@ -4,9 +4,11 @@
   "kisa": "ipucu-muhendisi",
   "oda": "Bulmaca Laboratuvarı",
   "hayvan": "🐞",
-  "durum": "bekliyor",
-  "is": "",
-  "guncelleme": "2026-12-04T16:20:10.422Z",
-  "teslimler": [],
+  "durum": "inceleniyor",
+  "is": "K1: Açıklamalı ipucu motoru teslim edildi",
+  "guncelleme": "2026-12-04T17:20:00.000Z",
+  "teslimler": [
+    "K1 ipucu motoru: bulmaca/ipucu/ipucu.ts (ipucuVer, adimdanIpucu, IPUCU_ANAHTARLARI), 28 ipucu.* metni tr+en, 14 test; tsc/test/dogrula/derle geçti"
+  ],
   "dinleniyor": false
 }
