@@ -18,6 +18,8 @@
 - Ayarlar: `kayit.ayarlar.hareketAzalt / solEl / yaziOlcek` (menüde şimdilik yalnızca hareket azaltma).
 - Kayıt yedekten kurtarıldıysa (`sonuc.kaynak === 'yedek'` ya da `bozukAnahtar`) `kayit.kurtarildi` bildirimi gösterilir.
 - İçe aktarma hatası → `iceAktarmaHataAnahtari()` → `kayit.hata.bicim | surum | dogrulama | genel` (ayar ekranı K4'te kullanacak).
+- Salt okunur kayıt (`sonuc.saltOkunur`, diskte daha yeni şema): `main.ts` kalıcı şerit `kaliciBildirim(t('kayit.saltOkunur'))` (Tamam ile kapanır, geri sayım yok) + `guncelleme.simdiDenetle()`. `OyunKaydi.saltOkunur`.
+- Yedek içe aktarma ekranı (henüz yok) şunları kullanmalı: düğme `yedekIceAktarmaGorunur(kayit.saltOkunur)` iken görünür; işlem `yedekIceAktarVeYenile(yonetici, metin, () => location.reload())` → başarılıysa yeniden yükleme (K2 B6: gelir yöneticisi bayat kalmasın), hata → dil anahtarı.
 
 ### K1 geçici biçimi (V0, artık yazılmıyor)
 K1'in ilk sürümü `localStorage`'a yazıyordu; Ajan 16 bunları V1'e taşır, eski anahtarlar silinmez:
@@ -46,11 +48,12 @@ Biçimi kanıtlayan yazıcılar (`ilerlemeKaydet`, `ayarlarKaydet`) yalnızca ge
 - `metaGorunum.ts` — saf yardımcılar (dil anahtarları `dost.<id tiresiz>.ad|tur|kisilik`, `aile.<id>.ad`, `dunya.d<n>.ad|giris|bitis`; harita yerleşimi; seri göstergesi).
 - Açılış: süren oturum → o seviye; hiç çözülmüş seviye yok → D1-1; değilse harita. Tahtadaki bütün fenerleri seçili dost taşır.
 - Ekonomi pencereleri `uygulama.ts`: ipucu (bedava hak / stok / yardım eli sorgusuz; yoksa reklam ya da 20 ışık), kalp bitti (reklam ya da 30 ışık), seri kurtarma (kalpler bittikten sonra baştan başlayınca ya da çıkınca; süre baskısı yok).
-- Güncelleme (Ajan 19): `guvenliAnMi()` (seviye ortasında değil, pencere yok), `guvenliAnDinle()`, `yeniliklerGoster()`, `gunlukAc()` (şimdilik harita).
+- Güncelleme (Ajan 19): `guvenliAnMi()` → `guvenliAn.ts` `guvenliAnKarari` (DOM'suz, testli). Güvenli: harita, albüm, yeni seviyenin ilk anı (hamle yok), sonuç penceresi kapandıktan sonra. Güvensiz: seviye ortası, kutlama, sonuç penceresi (çözülmüş seviye ekrandayken), açık pencere, geçiş reklamı. `guvenliAnDinle()` dinleyicisi harita, albüm, `seviyeAc` sonu ve `bitistenCik` sonunda çağrılır; seviye çözülünce **çağrılmaz** (K2 B2). `yeniliklerGoster()`, `gunlukAc()` (şimdilik harita).
 
 ## Gelir bağlantısı (Ajan 21 katmanı; şartname 2.9, 2.10)
 - `main.ts`: `tarayiciGeliri({ depo: kayitGelirDeposu(yonetici), odulVer: kopru.odulVer, teslimEt })`; `teslimEt` → `teslimUygula` (ipucu + `kozmetikEkle`, eşgüçlü) + `hemenYaz`. Açılışta bir kez `oturumBasladi()`, `bekleyenleriIsle()`; uzak ayar gelirse `ayarGuncelle`.
-- Seviye çözülünce `seviyeBitti()`. Bitiş ekranında Sonraki / Tekrar / Harita → önce `bitisSonrasi(cozulen)` (`gecisDene`, an `seviyeBitisiSonrasi`), reklam kapanınca sonraki ekran. Başka hiçbir yerde geçiş reklamı sorulmaz.
+- Seviye çözülünce `seviyeBitti()`. Bitiş ekranında Sonraki / Tekrar / Harita → önce `bitisSonrasi(cozulen, kip)` (`gecisDene`, an `seviyeBitisiSonrasi`; `kip` varsayılan `yolculuk`, günlük ekranı `'gunluk'` geçmeli → politika reklam göstermez), reklam kapanınca sonraki ekran. Başka hiçbir yerde geçiş reklamı sorulmaz.
+- Oturum: `main.ts` `gelir.oturumBasladi()` yalnızca `yeniOturumMu(sessionStorage)` true iken (`oturumIsareti.ts`); güncelleme ya da elle yenileme yeni oturum sayılmaz (K2 B3).
 - Ödüllü reklam yalnızca düğmeyle: ipucu ödeme, kalp bitti, seri kurtarma pencerelerinde `kalan(k) > 0` iken "Reklam izle: …" düğmesi ve altında "Bugün N reklam hakkın kaldı". Ödülü düğmenin bıraktığı iş verir (`odulVer` → tam bir kez); yarıda kapatma sessiz; yok/hata → `gelir.videoYok`.
 - Menü (ayarlar): "Satın almaları geri yükle" yalnızca `satinAlmaGorunur()` (üretim web'de gizli); "Uygunsuz reklamı bildir" `bildirmeYolu() === 'oyunIci'` iken, son reklam yoksa pasif + açıklama; neden penceresi → `reklamBildir`.
 - Seri kalkanı: `yeniOturum(veri, { kalkan: meta.avantajlar().kalkan })`; hazırken kalplerin yanında kalkan simgesi; kalkanlı yanlışta `oyun.kalkanKarsiladi` bildirimi, kalp kaybı sesi/duyurusu yok, dost şaşırır.

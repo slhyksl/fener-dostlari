@@ -3,7 +3,7 @@
 // düğme izlemeye başlamadan önce "ödül gelince ne yapılacağını" (uygula) bırakır; köprü onu tam bir kez çalıştırır.
 // Geçiş reklamı yalnızca seviye bitiş ekranından sonra, sonraki ekran açılmadan önce sorulur (şartname 2.9).
 
-import type { GelirYoneticisi, OdulluKullanim, OdulluSonuc, Teslimat } from '../gelir/index.ts';
+import type { GelirYoneticisi, OdulluKullanim, OdulluSonuc, OyunKipi, Teslimat } from '../gelir/index.ts';
 import { kozmetikEkle, type Kayit } from '../kayit/index.ts';
 import { ipucuEkle, type GunlukHediyeDurumu } from '../meta/index.ts';
 
@@ -61,11 +61,14 @@ export class GelirKoprusu implements OdulluBaglanti {
     this.gelir?.seviyeBitti();
   }
 
-  /** Bitiş ekranından çıkarken (sonraki ekran açılmadan önce). Kurallar izin verirse geçiş reklamı gösterilir. */
-  async bitisSonrasi(cozulenSeviye: number): Promise<boolean> {
+  /**
+   * Bitiş ekranından çıkarken (sonraki ekran açılmadan önce). Kurallar izin verirse geçiş reklamı gösterilir.
+   * `kip`: az önce biten seviyenin kipi; günlük bulmaca ve etkinlikte politika geçiş reklamı göstermez (şartname 2.9).
+   */
+  async bitisSonrasi(cozulenSeviye: number, kip: OyunKipi = 'yolculuk'): Promise<boolean> {
     if (!this.gelir) return false;
     try {
-      return await this.gelir.gecisDene({ an: 'seviyeBitisiSonrasi', kip: 'yolculuk', cozulenSeviye, reklamsiz: false });
+      return await this.gelir.gecisDene({ an: 'seviyeBitisiSonrasi', kip, cozulenSeviye, reklamsiz: false });
     } catch {
       return false;
     }

@@ -11,3 +11,10 @@ Kaynak: K2 incelemesi B1 (`ofis/raporlar/inceleme/2026-12-04-k2.md`), kayıt tar
 2. Aynı anda güncelleme denetimini hemen tetikle (Ajan 19 `guncelleme/` denetleyicisi); yeni sürüm gelince yenileme ilerlemeyi yerinde bulur.
 3. Salt okunur kipte yedek içe aktarma düğmesi gizlensin ya da `GecisHatasi('surum')` mevcut eşlemeyle (`iceAktarmaHataAnahtari`) gösterilsin.
 4. (K2 B6) Yedek içe aktarma ekranı bağlanınca: `yedekIceAktar` başarılı olduktan sonra sayfa yeniden yüklensin; gelir yöneticisi durumu bellekte tutuyor, yeniden okumazsa içe aktarılan birleşimi ezer.
+
+## Yapıldı (Ajan 17, 2026-12-04)
+1. `kayit.saltOkunur` (tr/en) + `arayuz/bildirim.ts` `kaliciBildirim`: üstte sakin şerit, kendiliğinden kaybolmaz, "Tamam" ile kapanır, geri sayım yok (`main.ts`).
+2. Aynı anda `guncelleme.simdiDenetle()`.
+3. İçe aktarma arayüzü henüz yok; hazırlık: `kayitKoprusu.ts` `yedekIceAktarmaGorunur(saltOkunur)` (salt okunurda gizli), `OyunKaydi.saltOkunur`.
+4. Hazırlık: `yedekIceAktarVeYenile(yonetici, metin, yenile)`: başarılıysa `yenile()` (sayfa yeniden yükleme), hata → `iceAktarmaHataAnahtari`. İçe aktarma ekranı bunu kullanmalı (`arayuz/BENIOKU.md`).
+Testler: `test/birim/arayuz/guvenli-an.test.ts` (salt okunur bölümü).

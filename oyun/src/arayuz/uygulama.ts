@@ -9,6 +9,7 @@ import { EKONOMI, kimlikCoz, seviyeKimligi, siradakiSeviye, toplamYildiz, type I
 import { dostAnimasyonCss } from '../sanat/dostlar.ts';
 import { dunyaArkaPlanSvg } from '../sanat/ortam.ts';
 import { dunyaPaleti } from '../sanat/palet.ts';
+import type { OyunKipi } from '../gelir/index.ts';
 import { sesAyarlariniUygula } from '../ses/index.ts';
 import { albumAc } from './albumEkrani.ts';
 import { ayarlariUygula } from './ayarlar.ts';
@@ -17,6 +18,7 @@ import type { OyunKaydi } from './kayitKoprusu.ts';
 import { OyunEkrani } from './oyunEkrani.ts';
 import { bildirim } from './bildirim.ts';
 import { cozulenSeviyeSayisi, GelirKoprusu, gunlukHediyeSecenekleri, odulluSonucAnahtari } from './gelirKoprusu.ts';
+import { guvenliAnKarari } from './guvenliAn.ts';
 import { dugme, pencereAc } from './pencere.ts';
 import { paketEkle, paketliDunyalar, paketYukle, yukluPaket, type DunyaPaketi } from './seviyePaketleri.ts';
 import { isikSvg } from './ustSerit.ts';
@@ -146,7 +148,7 @@ export class Uygulama {
         const sonuc = this.meta.seviyeBitti({ id, yildiz: y, kalpAlindi });
         void this.kayit.seviyeCozuldu(id, y);
         this.gelir.seviyeBitti();
-        this.guvenliAnBildir();
+        // Güvenli an burada bildirilmez: kutlama ve sonuç penceresi sürüyor (K2 B2). Sonuç kapanınca sıradaki ekran bildirir.
         return sonuc;
       },
       kaybedildi: () => this.seriKaybi(),
@@ -177,6 +179,8 @@ export class Uygulama {
       harita: () => void this.bitistenCik(() => this.haritaAc()),
       menu: () => this.menuAc(),
     });
+    // Yeni seviyenin ilk anı (henüz hamle yok): bekleyen güncelleme varsa şimdi uygulanabilir.
+    this.guvenliAnBildir();
     return true;
   }
 
@@ -184,15 +188,17 @@ export class Uygulama {
    * Seviye bitiş ekranından sonraki ekrana geçiş. Geçiş reklamı yalnızca burada sorulur (şartname 2.9; ilk oturum,
    * ilk 15 seviye, aralık ve günlük sınır gelir/reklamPolitikasi.ts'de). Reklam kapanmadan sonraki ekran açılmaz.
    */
-  private async bitistenCik(git: () => Promise<unknown>): Promise<void> {
+  private async bitistenCik(git: () => Promise<unknown>, kip: OyunKipi = 'yolculuk'): Promise<void> {
     if (this.bitistenCikiliyor) return;
     this.bitistenCikiliyor = true;
     try {
-      await this.gelir.bitisSonrasi(cozulenSeviyeSayisi(this.meta.kayit));
+      await this.gelir.bitisSonrasi(cozulenSeviyeSayisi(this.meta.kayit), kip);
       await git();
     } finally {
       this.bitistenCikiliyor = false;
     }
+    // Sonuç penceresi kapandı, sıradaki ekran açıldı: güvenli an.
+    this.guvenliAnBildir();
   }
 
   private async sonrakiSeviye(): Promise<void> {
@@ -228,6 +234,7 @@ export class Uygulama {
   albumAc(): void {
     this.ekranlariKapat();
     this.ekranKapat = albumAc(this.kap, { meta: this.meta, geri: () => void this.haritaAc() });
+    this.guvenliAnBildir();
   }
 
   /** `/gunluk` bağlantısı: günlük ekranı ayrı iş; şimdilik haritayı açar. */
@@ -409,13 +416,21 @@ export class Uygulama {
 
   // ---------------------------------------------------------------- güncelleme (Ajan 19) bağlantısı
 
-  /** Güvenli an: seviyenin ortasında değil ve hiçbir pencere açık değil. */
+  /**
+   * Güvenli an (guvenliAn.ts): harita / albüm, yeni seviyenin ilk anı ya da sonuç penceresi kapandıktan sonra.
+   * Seviye ortası, kutlama, sonuç penceresi, açık pencere ve geçiş reklamı sırasında false.
+   */
   guvenliAnMi(): boolean {
-    if (this.acikPencere > 0 || document.querySelector('.pencere-perde')) return false;
-    return !this.oyun || !this.oyun.ortasinda;
+    const o = this.oyun;
+    return guvenliAnKarari({
+      acikPencere: this.acikPencere,
+      perdeVar: document.querySelector('.pencere-perde') !== null,
+      bitistenCikiliyor: this.bitistenCikiliyor,
+      oyun: o ? { ortasinda: o.ortasinda, pencereAcik: o.pencereAcik, cozuldu: o.oturum.cozuldu } : null,
+    });
   }
 
-  /** Güvenli an olduğunda (seviye bitişi, harita) çağrılacak dinleyici. */
+  /** Güvenli an olduğunda (harita, albüm, yeni seviyenin ilk anı) çağrılacak dinleyici. */
   guvenliAnDinle(f: () => void): void {
     this.guvenliDinleyiciler.push(f);
   }

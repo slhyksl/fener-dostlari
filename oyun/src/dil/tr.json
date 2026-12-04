@@ -119,6 +119,7 @@
   "secim.yildizli": { "one": "Seviye {no}, {sayi} yıldız", "other": "Seviye {no}, {sayi} yıldız" },
   "secim.oyna": "Oyuna dön",
   "kayit.kurtarildi": "Kaydında bir sorun vardı; yedekten kurtarıldı, ilerlemen yerinde.",
+  "kayit.saltOkunur": "Kaydın oyunun daha yeni bir sürümünden. İlerlemen güvende; kaydetmek için oyunu güncelle.",
   "kayit.hata.bicim": "Bu yedek okunamadı. Metnin tamamını kopyaladığından emin ol.",
   "kayit.hata.surum": "Bu yedek oyunun daha yeni bir sürümünden. Önce oyunu güncelle.",
   "kayit.hata.dogrulama": "Bu yedek bozuk görünüyor; kaydın değiştirilmedi.",

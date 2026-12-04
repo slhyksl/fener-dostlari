@@ -3,7 +3,7 @@
 // Dünya seviye paketleri tembel yüklenir (arayuz/seviyePaketleri.ts).
 
 import './arayuz/stil.css';
-import { aktifDil, dilSec } from './dil/dil.ts';
+import { aktifDil, dilSec, t } from './dil/dil.ts';
 import { reklamAyariOlustur } from './gelir/index.ts';
 import { tarayiciGeliri } from './gelir/tarayici.ts';
 import { acilisYenilikleri, ayarYukle, guncellemeBaslat, gunlukIsaretiniKaldir, gunlukIstendi } from './guncelleme/index.ts';
@@ -11,6 +11,8 @@ import { kayitBaslat, kayitGelirDeposu } from './kayit/index.ts';
 import { sesAyarlariniUygula, sesKur } from './ses/index.ts';
 import { GelirKoprusu, teslimUygula } from './arayuz/gelirKoprusu.ts';
 import { OyunKaydi } from './arayuz/kayitKoprusu.ts';
+import { kaliciBildirim } from './arayuz/bildirim.ts';
+import { tarayiciOturumDeposu, yeniOturumMu } from './arayuz/oturumIsareti.ts';
 import { Uygulama } from './arayuz/uygulama.ts';
 
 async function baslat(): Promise<void> {
@@ -34,7 +36,8 @@ async function baslat(): Promise<void> {
     },
   });
   gelirKoprusu.bagla(gelir);
-  gelir.oturumBasladi(); // her açılışta bir kez: ilk oturumda geçiş reklamı yok
+  // Oturum yalnızca sekmenin ilk yüklemesinde sayılır; güncelleme ya da elle yenileme yeni oturum değildir (K2 B3).
+  if (yeniOturumMu(tarayiciOturumDeposu())) gelir.oturumBasladi(); // ilk oturumda geçiş reklamı yok
   void gelir.bekleyenleriIsle();
   // Uzak ayar gelirse reklam sıklığı ondan (yalnızca seyrekleşebilir; tabanlar gelir/ayar.ts'de).
   void ayarYukle()
@@ -67,6 +70,13 @@ async function baslat(): Promise<void> {
     hemenYaz: () => yonetici.hemenYaz(),
   });
   uygulama.guvenliAnDinle(() => guncelleme.guvenliAnBildir());
+
+  // Kayıt bu oyunun bildiğinden yeni bir sürümden: hiçbir şey yazılmaz. Sakin, kalıcı bildirim ve hemen güncelleme
+  // denetimi; yeni sürüm gelince yenileme ilerlemeyi diskte yerinde bulur.
+  if (sonuc.saltOkunur) {
+    kaliciBildirim(t('kayit.saltOkunur'), t('genel.tamam'), 'saltOkunur');
+    void guncelleme.simdiDenetle().catch(() => null);
+  }
 }
 
 void baslat();

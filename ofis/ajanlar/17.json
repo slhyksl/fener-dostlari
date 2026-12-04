@@ -5,9 +5,13 @@
   "oda": "Mühendislik Odası",
   "hayvan": "🦡",
   "durum": "inceleniyor",
-  "is": "K2: kurala özgü ipuçları ve dünya kural kartları teslim edildi",
-  "guncelleme": "2026-12-04T19:17:58.000Z",
+  "is": "K2 B2/B3/B4 ve salt okunur kayıt bildirimi teslim edildi",
+  "guncelleme": "2026-12-04T19:23:24.000Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T19:23:24.000Z",
+      "ozet": "B2: guvenliAnKarari (kutlama/sonuç/geçiş reklamında false; cozuldu içindeki erken bildirim kaldırıldı, bildirim harita/albüm/yeni seviye/sonuç sonrası); B3: oturum sessionStorage işaretiyle; B4: bitisSonrasi kip parametresi; salt okunur kayıt: kalıcı şerit + simdiDenetle, içe aktarma gizleme ve içe aktarma sonrası yenileme hazırlığı; 12 test"
+    },
     {
       "zaman": "2026-12-04T19:17:58.000Z",
       "ozet": "Oyun ekranında kural kartı satırı (kartli ızgara), ipucu baloncuğunda ek cümle (ipucuMetni), menüde Kurallar penceresi; mum/renkli fenere tür rozeti (tahta + kart); başsız Chrome doğrulaması"

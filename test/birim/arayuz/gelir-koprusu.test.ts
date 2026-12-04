@@ -112,6 +112,18 @@ describe('seviye bitişi politika sırası', () => {
     expect(await kopru.bitisSonrasi(19)).toBe(true);
   });
 
+  it('geçiş reklamı kipi parametre: günlük bulmaca ve etkinlikte gösterilmez, yolculukta gösterilir', async () => {
+    const { kopru, y, reklam } = kur();
+    y.oturumBasladi();
+    y.oturumBasladi(); // ikinci oturum
+    for (let n = 0; n < 3; n++) kopru.seviyeBitti();
+    expect(await kopru.bitisSonrasi(20, 'gunluk')).toBe(false);
+    expect(await kopru.bitisSonrasi(20, 'etkinlik')).toBe(false);
+    expect(reklam.kayit.gecis).toBe(0);
+    expect(await kopru.bitisSonrasi(20)).toBe(true); // varsayılan yolculuk
+    expect(reklam.kayit.gecis).toBe(1);
+  });
+
   it('çözülen seviye sayısı yalnızca çözülmüşleri sayar', () => {
     const k = yeniKayit(new Date('2026-12-04T00:00:00Z'));
     k.ilerleme['d1-001'] = { yildiz: 3, cozuldu: true, deneme: 1 };

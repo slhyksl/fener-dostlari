@@ -119,6 +119,7 @@
   "secim.yildizli": { "one": "Level {no}, {sayi} star", "other": "Level {no}, {sayi} stars" },
   "secim.oyna": "Back to game",
   "kayit.kurtarildi": "There was a problem with your save; it was restored from a backup and your progress is safe.",
+  "kayit.saltOkunur": "Your save is from a newer version of the game. Your progress is safe; update the game to keep saving.",
   "kayit.hata.bicim": "This backup could not be read. Make sure you copied the whole text.",
   "kayit.hata.surum": "This backup is from a newer version of the game. Update the game first.",
   "kayit.hata.dogrulama": "This backup looks damaged; your save was not changed.",

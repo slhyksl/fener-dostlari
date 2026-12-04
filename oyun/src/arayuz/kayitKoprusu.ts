@@ -12,6 +12,8 @@ export interface KayitSahibi {
   readonly kayit: Kayit;
   degistir(f: (k: Kayit) => void): void;
   hemenYaz(): Promise<void>;
+  /** true: diskteki kayıt daha yeni bir sürümden; hiçbir şey yazılmaz (KayitYoneticisi.saltOkunur). */
+  readonly saltOkunur?: boolean;
 }
 
 /** Arayüzün kayıt işlemleri. */
@@ -23,6 +25,11 @@ export class OyunKaydi {
   constructor(y: KayitSahibi) {
     this.y = y;
     this.meta = new Meta(y);
+  }
+
+  /** Kayıt salt okunur mu (daha yeni sürümden; oyun güncellenince yazılır). */
+  get saltOkunur(): boolean {
+    return this.y.saltOkunur === true;
   }
 
   /** Bekleyen değişikliği hemen yazar. */
@@ -116,4 +123,27 @@ export function iceAktarmaHataAnahtari(h: Pick<GecisHatasi, 'kod'> | unknown): s
   const kod = (h as { kod?: unknown } | null)?.kod;
   if (kod === 'bicim' || kod === 'surum' || kod === 'dogrulama') return `kayit.hata.${kod}`;
   return 'kayit.hata.genel';
+}
+
+/** Yedek içe aktarma düğmesi gösterilsin mi: salt okunur kayıtta gizli (içe aktarma zaten `surum` hatası verir). */
+export function yedekIceAktarmaGorunur(saltOkunur: boolean): boolean {
+  return !saltOkunur;
+}
+
+/**
+ * Yedek içe aktarma ekranının işi (K2 B6): başarılıysa sayfa yeniden yüklenir (gelir yöneticisi durumu bellekte
+ * tutuyor; yenilenmezse içe aktarılan birleşimi ezer). Hata → dil anahtarı (`iceAktarmaHataAnahtari`), yenileme yok.
+ */
+export async function yedekIceAktarVeYenile(
+  y: { yedekIceAktar(metin: string): Promise<unknown> },
+  metin: string,
+  yenile: () => void,
+): Promise<string | null> {
+  try {
+    await y.yedekIceAktar(metin);
+  } catch (e) {
+    return iceAktarmaHataAnahtari(e);
+  }
+  yenile();
+  return null;
 }
