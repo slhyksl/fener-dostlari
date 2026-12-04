@@ -1,21 +1,52 @@
 {
   "dongu": 0,
-  "surum": "0.0.0",
-  "kilometreTasi": "K0",
-  "kilometreYuzde": 5,
+  "surum": "0.1.0",
+  "kilometreTasi": "K1",
+  "kilometreYuzde": 10,
   "kilometreTaslari": [
-    {"kod": "K0", "ad": "Kurulum", "durum": "suruyor"},
-    {"kod": "K1", "ad": "Oynanabilir çekirdek", "durum": "bekliyor"},
-    {"kod": "K2", "ad": "Üretim hattı", "durum": "bekliyor"},
-    {"kod": "K3", "ad": "Meta", "durum": "bekliyor"},
-    {"kod": "K4", "ad": "Cila", "durum": "bekliyor"},
-    {"kod": "K5", "ad": "Çevrimiçi ve yayına hazır", "durum": "bekliyor"},
-    {"kod": "K6", "ad": "Sonsuz geliştirme", "durum": "bekliyor"}
+    {
+      "kod": "K0",
+      "ad": "Kurulum",
+      "durum": "bitti"
+    },
+    {
+      "kod": "K1",
+      "ad": "Oynanabilir çekirdek",
+      "durum": "suruyor"
+    },
+    {
+      "kod": "K2",
+      "ad": "Üretim hattı",
+      "durum": "bekliyor"
+    },
+    {
+      "kod": "K3",
+      "ad": "Meta",
+      "durum": "bekliyor"
+    },
+    {
+      "kod": "K4",
+      "ad": "Cila",
+      "durum": "bekliyor"
+    },
+    {
+      "kod": "K5",
+      "ad": "Çevrimiçi ve yayına hazır",
+      "durum": "bekliyor"
+    },
+    {
+      "kod": "K6",
+      "ad": "Sonsuz geliştirme",
+      "durum": "bekliyor"
+    }
   ],
   "dogrulanmisSeviye": 0,
-  "test": {"gecen": 0, "kalan": 0},
-  "derleme": "yok",
+  "test": {
+    "gecen": 1,
+    "kalan": 0
+  },
+  "derleme": "basarili",
   "canliAdres": "https://slhyksl.github.io/fener-dostlari/",
-  "ozet": "Stüdyo kuruluyor.",
-  "sonGuncelleme": "2026-12-04T16:20:49Z"
+  "ozet": "K0 bitti. K1: çözücü, tasarım ve sanat çalışıyor.",
+  "sonGuncelleme": "2026-12-04T16:47:09.181Z"
 }

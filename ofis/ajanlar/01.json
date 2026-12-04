@@ -4,9 +4,11 @@
   "kisa": "orkestra-sefi",
   "oda": "Yönetim Katı",
   "hayvan": "🦉",
-  "durum": "bekliyor",
-  "is": "",
-  "guncelleme": "2026-12-04T16:20:10.388Z",
-  "teslimler": [],
+  "durum": "calisiyor",
+  "is": "K0 bitiriliyor, K1 dağıtıldı",
+  "guncelleme": "2026-12-04T16:45:27.269Z",
+  "teslimler": [
+    "Depo, 38 ajan dosyası, GitHub deposu"
+  ],
   "dinleniyor": false
 }

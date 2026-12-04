@@ -1,2 +1,10 @@
 {"zaman":"2026-12-04T16:20:49Z","ajan":"01","olay":"Stüdyo açıldı, kurulum başladı"}
 {"zaman":"2026-12-04T16:20:49Z","ajan":"01","olay":"38 ajan masasına oturdu"}
+{"zaman":"2026-12-04T16:27:47.572Z","ajan":"kullanici","olay":"Eş zamanlı ajan sayısını 4 yaptı"}
+{"zaman":"2026-12-04T16:45:27.275Z","ajan":"01","hedef":"10","olay":"Ortak model ve çözücü işi verildi"}
+{"zaman":"2026-12-04T16:45:27.275Z","ajan":"01","hedef":"03","olay":"Tasarım belgeleri işi verildi"}
+{"zaman":"2026-12-04T16:45:27.275Z","ajan":"01","hedef":"24","olay":"Stil ve dost çizimleri işi verildi"}
+{"zaman":"2026-12-04T16:45:34.146Z","ajan":"kullanici","olay":"Eş zamanlı ajan sayısını 4 yaptı"}
+{"zaman":"2026-12-04T16:45:41.294Z","ajan":"03","olay":"Tasarım Odası işe başladı (05→06→07→08→09→GDD)","hedef":"05"}
+{"zaman":"2026-12-04T16:45:41.792Z","ajan":"05","olay":"kurallar.md yazımı başladı"}
+{"zaman":"2026-12-04T16:47:09.181Z","ajan":"01","olay":"Sanal ofis açıldı: http://127.0.0.1:4778"}

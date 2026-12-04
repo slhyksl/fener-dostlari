@@ -13,5 +13,26 @@
     "Ofis Hizmetleri": 3
   },
   "dinlenenAjanlar": [],
-  "komutlar": []
+  "komutlar": [
+    {
+      "id": "13ec9495-9f06-449b-a6b4-a651cb45a6e6",
+      "tur": "es-zamanli",
+      "veri": {
+        "deger": 4
+      },
+      "zaman": "2026-12-04T16:27:47.572Z",
+      "uygulandi": true,
+      "uygulanmaZamani": "2026-12-04T16:47:09.181Z"
+    },
+    {
+      "id": "164f1283-e1ae-4cc8-bb4f-08c448998c66",
+      "tur": "es-zamanli",
+      "veri": {
+        "deger": 4
+      },
+      "zaman": "2026-12-04T16:45:34.146Z",
+      "uygulandi": true,
+      "uygulanmaZamani": "2026-12-04T16:47:09.181Z"
+    }
+  ]
 }

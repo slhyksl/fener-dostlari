@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Fener Dostları Ofisi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="ofis.css">
+</head>
+<body>
+  <header class="ust-serit">
+    <div class="marka">
+      <span class="marka-fener" aria-hidden="true"></span>
+      <div>
+        <h1>Fener Dostları</h1>
+        <p class="ozet" id="ozet">Ağaç ev atölyesi uyanıyor…</p>
+      </div>
+    </div>
+    <ul class="gostergeler" aria-label="Stüdyo göstergeleri">
+      <li><span class="etiket">Döngü</span><b id="g-dongu">–</b></li>
+      <li><span class="etiket">Sürüm</span><b id="g-surum">–</b></li>
+      <li class="kilometre">
+        <span class="etiket">Kilometre taşı</span>
+        <b><span id="g-km">–</span> <small id="g-km-ad"></small></b>
+        <span class="ilerleme" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="g-km-cubuk"><span id="g-km-dolu"></span></span>
+      </li>
+      <li><span class="etiket">Doğrulanmış seviye</span><b id="g-seviye">–</b></li>
+      <li><span class="etiket">Son test</span><b><span class="iyi" id="g-gecen">–</span> / <span class="kotu" id="g-kalan">–</span></b></li>
+      <li><span class="etiket">Derleme</span><b id="g-derleme">–</b></li>
+      <li><span class="etiket">Canlı oyun</span><b><a id="g-canli" target="_blank" rel="noopener noreferrer">–</a></b></li>
+      <li><span class="etiket">Stüdyo</span><b id="g-studyo" class="studyo">–</b></li>
+    </ul>
+    <button class="kontrol-ac" id="kontrol-ac" type="button" aria-controls="kontrol" aria-expanded="false">🎛️ Kontrol</button>
+  </header>
+
+  <div class="baglanti-yok" id="baglanti-yok" role="status" hidden>🔌 Bağlantı yok, yeniden deneniyor…</div>
+
+  <nav class="sekmeler" role="tablist" aria-label="Görünümler">
+    <button role="tab" data-sekme="ofis" aria-selected="true">🌳 Ofis</button>
+    <button role="tab" data-sekme="isler" aria-selected="false">📋 İşler</button>
+    <button role="tab" data-sekme="hatalar" aria-selected="false">🐞 Hatalar <span class="rozet" id="rozet-hata" hidden></span></button>
+    <button role="tab" data-sekme="denge" aria-selected="false">⚖️ Denge raporları</button>
+    <button role="tab" data-sekme="kararlar" aria-selected="false">📜 Kararlar</button>
+    <button role="tab" data-sekme="sorular" aria-selected="false">❓ Sorular</button>
+  </nav>
+
+  <main>
+    <section class="sayfa sahne" data-sayfa="ofis" id="sahne" aria-label="Ağaç ev atölyesi">
+      <div class="gok" aria-hidden="true">
+        <div class="yildizlar" id="yildizlar"></div>
+        <div class="ay"></div>
+        <div class="uzak-orman"></div>
+      </div>
+      <div class="agac" id="agac">
+        <div class="yapraklar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="govde" aria-hidden="true"><span class="merdiven"></span></div>
+        <!-- odalar ofis.js ile eklenir -->
+      </div>
+      <div class="zemin" aria-hidden="true"><span class="kokler"></span></div>
+      <div class="ucuslar" id="ucuslar" aria-hidden="true"></div>
+    </section>
+
+    <section class="sayfa" data-sayfa="isler" hidden>
+      <div class="pano" id="isler-pano">
+        <div class="sutun" data-durum="bekliyor"><h2>⏳ Bekliyor <small></small></h2><ol></ol></div>
+        <div class="sutun" data-durum="suruyor"><h2>🔨 Sürüyor <small></small></h2><ol></ol></div>
+        <div class="sutun" data-durum="bitti"><h2>✅ Bitti <small></small></h2><ol></ol></div>
+        <div class="sutun" data-durum="takildi"><h2>🧱 Takıldı <small></small></h2><ol></ol></div>
+      </div>
+    </section>
+
+    <section class="sayfa metin-sayfa" data-sayfa="hatalar" hidden><div id="hatalar-icerik"></div></section>
+    <section class="sayfa metin-sayfa" data-sayfa="denge" hidden><div id="denge-icerik"></div></section>
+    <section class="sayfa metin-sayfa" data-sayfa="kararlar" hidden><div class="md" id="kararlar-icerik"></div></section>
+    <section class="sayfa metin-sayfa" data-sayfa="sorular" hidden><div class="md" id="sorular-icerik"></div></section>
+  </main>
+
+  <footer class="alt-serit" aria-label="Canlı günlük">
+    <span class="alt-baslik">📜 Günlük</span>
+    <ol class="gunluk" id="gunluk" aria-live="polite"></ol>
+  </footer>
+
+  <!-- Ajan yan paneli -->
+  <aside class="panel yan-panel" id="yan-panel" aria-label="Ajan ayrıntısı" hidden>
+    <button class="kapat" type="button" data-kapat aria-label="Kapat">✕</button>
+    <div class="panel-bas">
+      <span class="panel-hayvan" id="p-hayvan"></span>
+      <div>
+        <h2 id="p-ad"></h2>
+        <p class="soluk"><span id="p-no"></span> · <span id="p-oda"></span></p>
+        <p><span class="durum-etiketi" id="p-durum"></span> <span class="soluk" id="p-zaman"></span></p>
+      </div>
+    </div>
+    <h3>Şu anki iş</h3>
+    <p id="p-is" class="kutu"></p>
+    <h3>Son teslimler</h3>
+    <ol id="p-teslimler" class="teslimler"></ol>
+    <h3>Öğrendiklerim</h3>
+    <div id="p-ogrendiklerim" class="md kutu"></div>
+    <h3>Not bırak</h3>
+    <form id="p-not-form" class="not-form">
+      <textarea id="p-not" maxlength="2000" rows="3" placeholder="Bu not, ajanın bir sonraki işinde talimat olarak verilir."></textarea>
+      <div class="satir">
+        <button type="submit" class="dugme">✉️ Notu gönder</button>
+        <button type="button" class="dugme ikincil" id="p-dinlendir">💤 Dinlendir</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Kontrol çekmecesi -->
+  <aside class="panel kontrol" id="kontrol" aria-label="Kontrol paneli" hidden>
+    <button class="kapat" type="button" data-kapat aria-label="Kapat">✕</button>
+    <h2>🎛️ Kontrol</h2>
+    <div class="dugmeler">
+      <button class="dugme" type="button" data-komut="duraklat">⏸️ Duraklat</button>
+      <button class="dugme" type="button" data-komut="devam">▶️ Devam</button>
+      <button class="dugme tehlike" type="button" data-komut="dur">⏹️ DUR</button>
+      <button class="dugme" type="button" data-komut="simdi-yayinla">🚀 Şimdi yayınla</button>
+    </div>
+    <label class="kaydirici">
+      <span>Eş zamanlı ajan <b id="k-es-deger">–</b></span>
+      <input type="range" min="1" max="8" step="1" id="k-es">
+    </label>
+    <label class="anahtar">
+      <input type="checkbox" id="k-oto">
+      <span class="anahtar-iz" aria-hidden="true"></span>
+      <span>Otomatik gönderim (GitHub)</span>
+    </label>
+    <h3>Oda öncelikleri</h3>
+    <div id="k-odalar" class="oda-oncelik"></div>
+    <h3>Yeni fikir</h3>
+    <form id="k-fikir-form" class="not-form">
+      <textarea id="k-fikir" maxlength="2000" rows="3" placeholder="İş listesinin en üstüne eklenir."></textarea>
+      <button type="submit" class="dugme">💡 Fikri gönder</button>
+    </form>
+    <h3>Bekleyen komutlar</h3>
+    <ol id="k-bekleyen" class="bekleyen"></ol>
+  </aside>
+  <div class="perde" id="perde" hidden></div>
+
+  <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+
+  <script src="ofis.js"></script>
+</body>
+</html>

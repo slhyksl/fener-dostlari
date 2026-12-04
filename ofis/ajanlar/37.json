@@ -4,9 +4,14 @@
   "kisa": "ofis-gelistiricisi",
   "oda": "Ofis Hizmetleri",
   "hayvan": "🐝",
-  "durum": "calisiyor",
-  "is": "K0-03 Sanal ofis ilk sürüm (sunucu + ağaç ev)",
-  "guncelleme": "2026-12-04T16:21:36.530Z",
-  "teslimler": [],
+  "durum": "bekliyor",
+  "is": "",
+  "guncelleme": "2026-12-04T16:46:25.046Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T16:46:25.046Z",
+      "ozet": "K0-03: Sanal ofis ilk sürüm — sunucu.mjs (API, kontrol, Host/Origin denetimi) + ağaç ev arayüzü (ofis/web)"
+    }
+  ],
   "dinleniyor": false
 }
