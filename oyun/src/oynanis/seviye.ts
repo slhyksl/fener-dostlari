@@ -2,8 +2,10 @@
 // Yalnızca tahta boyutu, hücre karakterleri ve `cozum` dizesi okunur;
 // ışık ve kısıt hesabı bulmaca/ katmanının işidir.
 
-/** Oyuncunun koyabildiği parça türü. */
-export type Parca = 'fener' | 'mum' | 'fenerA' | 'fenerB';
+import { PARCA_KARAKTER, PARCA_TURLERI, type ParcaTuru } from '../../../bulmaca/model.ts';
+
+/** Oyuncunun koyabildiği parça türü (bulmaca/model.ts `ParcaTuru`). */
+export type Parca = ParcaTuru;
 
 /** SEMA.md'deki seviye nesnesinin oynanışın kullandığı kısmı. */
 export interface SeviyeVerisi {
@@ -33,29 +35,20 @@ export interface OyunSeviyesi {
   dongu: readonly Parca[];
 }
 
-const COZUM_KARAKTERI: Record<string, Parca | null> = {
-  '.': null,
-  F: 'fener',
-  m: 'mum',
-  A: 'fenerA',
-  B: 'fenerB',
-};
-
-const PARCA_KARAKTERI: Record<Parca, string> = {
-  fener: 'F',
-  mum: 'm',
-  fenerA: 'A',
-  fenerB: 'B',
-};
+/** Çözüm karakteri → parça; tablo bulmaca/model.ts'den türetilir. */
+const COZUM_KARAKTERI: ReadonlyMap<string, Parca | null> = new Map<string, Parca | null>([
+  ['.', null],
+  ...PARCA_TURLERI.map((p): [string, Parca] => [PARCA_KARAKTER[p], p]),
+]);
 
 /** Parçayı çözüm dizesindeki karakterine çevirir (null → '.'). */
 export function parcaKarakteri(p: Parca | null): string {
-  return p === null ? '.' : PARCA_KARAKTERI[p];
+  return p === null ? '.' : PARCA_KARAKTER[p];
 }
 
 /** Çözüm karakterini parçaya çevirir; tanınmayan karakterde hata atar. */
 export function karakterdenParca(k: string): Parca | null {
-  const p = COZUM_KARAKTERI[k];
+  const p = COZUM_KARAKTERI.get(k);
   if (p === undefined) throw new Error(`Bilinmeyen parça karakteri: ${k}`);
   return p;
 }

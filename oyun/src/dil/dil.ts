@@ -61,8 +61,11 @@ function cogulKurali(kod: DilKodu): Intl.PluralRules {
 }
 
 function bul(kod: DilKodu, anahtar: string): Metin | undefined {
-  if (anahtar.startsWith('_')) return undefined;
-  return SOZLUKLER[kod][anahtar];
+  const s = SOZLUKLER[kod];
+  // Yalnızca sözlüğün kendi anahtarları: `constructor`, `toString` gibi prototip adları metin değildir.
+  if (anahtar.startsWith('_') || !Object.hasOwn(s, anahtar)) return undefined;
+  const m = s[anahtar];
+  return typeof m === 'string' || (typeof m === 'object' && m !== null && typeof m.other === 'string') ? m : undefined;
 }
 
 /**

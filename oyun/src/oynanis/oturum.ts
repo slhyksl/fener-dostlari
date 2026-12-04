@@ -11,6 +11,9 @@ import {
   type SeviyeVerisi,
 } from './seviye.ts';
 import { yildizHesapla, type Kip } from './yildiz.ts';
+import { ayniGrup } from '../../../bulmaca/kisit.ts';
+
+export { ayniGrup };
 
 export type { Kip } from './yildiz.ts';
 export type { Parca } from './seviye.ts';
@@ -204,10 +207,10 @@ export class Oturum {
     return this.kip === 'yolculuk' && this._kalp <= 0 && !this._cozuldu;
   }
   get geriAlinabilir(): boolean {
-    return this.bekleyen !== null || this.gecmis.length > 0;
+    return !this.kilitli && !this._cozuldu && (this.bekleyen !== null || this.gecmis.length > 0);
   }
   get ileriAlinabilir(): boolean {
-    return this.ileri.length > 0;
+    return !this.kilitli && !this._cozuldu && this.ileri.length > 0;
   }
   /** Çözülmüşse yıldız sayısı, değilse null. */
   get yildiz(): 1 | 2 | 3 | null {
@@ -368,9 +371,9 @@ export class Oturum {
     this.ileri = [];
   }
 
-  /** Son hamleyi geri alır. Bekleyen tür varsa önce onu iptal eder. Kalp geri gelmez. */
+  /** Son hamleyi geri alır. Bekleyen tür varsa önce onu iptal eder. Kalp geri gelmez; kalpler bitmişken (kilitli) çalışmaz. */
   geriAl(): boolean {
-    if (this._cozuldu) return false;
+    if (this._cozuldu || this.kilitli) return false;
     if (this.bekleyen) {
       const b = this.bekleyen;
       this.bekleyen = null;
@@ -387,7 +390,7 @@ export class Oturum {
 
   /** Geri alınan son hamleyi yineler. */
   ileriAl(): boolean {
-    if (this._cozuldu) return false;
+    if (this._cozuldu || this.kilitli) return false;
     this.oturt();
     if (this.kilitli || this._cozuldu) return false;
     const h = this.ileri.pop();
@@ -436,7 +439,7 @@ export class Oturum {
   /**
    * Usta kipi denetimi: hatalı parçaların hücrelerini (sıralı) döndürür.
    * Hatalı = çözümle uyuşmayan parça; `gorunurluk` verildiyse aynı gruptaki birbirini gören parçalar da.
-   * Hata bulunursa başarısız denetim sayılır.
+   * Usta kipinde hata bulunursa başarısız denetim sayılır (diğer kiplerde sayaç değişmez).
    */
   denetle(): number[] {
     this.oturt();
@@ -446,7 +449,7 @@ export class Oturum {
     });
     for (const i of this.cakisanlar()) hatali.add(i);
     const liste = [...hatali].sort((a, b) => a - b);
-    if (liste.length > 0 && !this._cozuldu) {
+    if (liste.length > 0 && !this._cozuldu && this.kip === 'usta') {
       this._basarisizDenetim++;
       this.yay({ tur: 'degisti' });
     }
@@ -531,13 +534,6 @@ export class Oturum {
     this.baslangic = a.duraklatildi || a.cozuldu ? null : this.saat();
     this.yay({ tur: 'degisti' });
   }
-}
-
-/** İki parça aynı çakışma grubunda mı (renkliler yalnızca kendi rengiyle). */
-export function ayniGrup(a: Parca, b: Parca): boolean {
-  const renkli = (p: Parca) => p === 'fenerA' || p === 'fenerB';
-  if (renkli(a) || renkli(b)) return a === b;
-  return true;
 }
 
 /** Yeni oturum açar. Seviye ham (SEMA.md) ya da ayrıştırılmış olabilir. */

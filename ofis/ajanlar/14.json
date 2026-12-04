@@ -6,8 +6,12 @@
   "hayvan": "🐸",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T17:15:27.188Z",
+  "guncelleme": "2026-12-04T17:30:44.525Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T17:30:44.525Z",
+      "ozet": "B5: Parca/karakter tablosu ve ayniGrup bulmaca/model.ts ve kisit.ts den içe aktarılıyor; B6: denetle sayacı yalnızca usta, kilitliyken geri/ileri al kapalı; 4 test"
+    },
     {
       "zaman": "2026-12-04T17:15:27.188Z",
       "ozet": "Verilen parçalar: seviye.ts verilen alanı, oturumda sabit/konamaz, verilenMi(); 7 test"
