@@ -12,7 +12,8 @@
     "seviye:uret": "node bulmaca/araclar/uret.ts",
     "seviye:dogrula": "node bulmaca/araclar/dogrula.ts",
     "ofis": "node ofis/sunucu.mjs",
-    "bot": "node test/bot/calistir.ts"
+    "bot": "node test/bot/calistir.ts",
+    "surum": "node oyun/araclar/surum.mjs"
   },
   "engines": {
     "node": ">=22.18"

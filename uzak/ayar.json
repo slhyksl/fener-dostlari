@@ -1,0 +1,25 @@
+{
+  "sema": 1,
+  "surum": "2026-12-04",
+  "reklam": {
+    "gecis": {
+      "ilkSeviyeSayisi": 15,
+      "enAzSaniye": 180,
+      "enAzSeviye": 3,
+      "gundeEnFazla": 8
+    },
+    "odullu": {
+      "gundeEnFazla": 20,
+      "seviyeSonuIkiKatGundeEnFazla": 5
+    }
+  },
+  "ozellikler": {
+    "gunlukBulmaca": true,
+    "festival": true,
+    "lig": false,
+    "sonsuzOrman": true,
+    "paylas": true,
+    "gorevler": true,
+    "sezonAlbumu": true
+  }
+}

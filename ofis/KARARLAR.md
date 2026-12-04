@@ -20,3 +20,6 @@ Her satır bir karar: tarih — ajan — karar — gerekçe.
 - 2026-12-04 — 24 — K1 görsel onayı: tahta, ışık akışı, yanlış hamle, yaprak, kutlama ekran görüntüleriyle onaylandı. Not: dikey ekranda tahta ile düğmeler arasında büyük boşluk var; K4 cilasında ilerleme/dost alanıyla doldurulacak.
 - 2026-12-04 — 04 — .gitattributes ile satır sonları LF'ye sabitlendi. — Windows'ta CRLF farkı diff'leri şişiriyordu.
 - 2026-12-04 — 06 — Dünya 1'de T4 49. seviyeden, T5 61. seviyeden önce yok; zorluk 1–48'de tahta boyutu ve kütük sayısıyla dalgalanır. — Bot: yeni oyuncunun kalbini T4 adımları bitiriyor (r=0,40).
+- 2026-12-04 — 19 — Uzaktan reklam ayarı yalnızca seyrekleştirebilir (şemada taban/tavan zorunlu). — Kesin sınır 2.9 uzaktan gevşetilemesin.
+- 2026-12-04 — 19 — Servis çalışanı kendiliğinden etkinleşmez; oyuncu seviye ortasında değilken, kayıt yazıldıktan sonra iletiyle etkinleşir. — Hiçbir güncelleme ilerlemeyi silmez / seviyeyi bölmez.
+- 2026-12-04 — 21 — Web sürümünde gerçek ödeme yok; satın alma düğmeleri üretim web derlemesinde gizli, yalnızca mobil pakette (K5) etkin. — Ücretsiz/ödeme altyapısız web.

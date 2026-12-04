@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Fener Dostları",
+  "short_name": "Fener Dostları",
+  "description": "Gece ormanını fenerlerle aydınlat. Günlük mantık bulmacası.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#11163a",
+  "theme_color": "#11163a",
+  "categories": [
+    "games",
+    "puzzle"
+  ],
+  "icons": [
+    {
+      "src": "simge.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "simge-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

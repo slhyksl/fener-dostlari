@@ -1,0 +1,19 @@
+{
+  "sema": 1,
+  "festival": {
+    "tekrar": "haftalik",
+    "gun": 5,
+    "saat": 0,
+    "sureSaat": 72
+  },
+  "odulYoluEsikleri": [4, 9, 15, 22, 30, 39, 49, 60, 72, 85],
+  "ozel": [
+    {
+      "id": "yilbasi-2026",
+      "tur": "festival",
+      "basla": "2026-12-31T00:00:00Z",
+      "bitis": "2027-01-03T00:00:00Z",
+      "tema": "kar"
+    }
+  ]
+}

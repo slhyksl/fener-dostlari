@@ -4,9 +4,18 @@
   "kisa": "yayin-muhendisi",
   "oda": "Mühendislik Odası",
   "hayvan": "🐀",
-  "durum": "calisiyor",
-  "is": "Sürüm betiği (npm run surum) ve derleme çıktısı denetimi",
-  "guncelleme": "2026-12-04T17:33:17.000Z",
-  "teslimler": [],
+  "durum": "inceleniyor",
+  "is": "Sürüm betiği npm run surum hazır; derlemeye sw.js, önbellek listesi, uzak/ kopyası eklendi",
+  "guncelleme": "2026-12-04T17:49:20.000Z",
+  "teslimler": [
+    {
+      "dosya": "oyun/araclar/surum.mjs",
+      "zaman": "2026-12-04T17:49:20.000Z"
+    },
+    {
+      "dosya": "oyun/vite.config.ts",
+      "zaman": "2026-12-04T17:49:20.000Z"
+    }
+  ],
   "dinleniyor": false
 }
