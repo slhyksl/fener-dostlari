@@ -4,9 +4,14 @@
   "kisa": "meta-muhendisi",
   "oda": "Mühendislik Odası",
   "hayvan": "🦝",
-  "durum": "bekliyor",
-  "is": "",
-  "guncelleme": "2026-12-04T16:20:10.429Z",
-  "teslimler": [],
+  "durum": "inceleniyor",
+  "is": "K3 meta mantığı teslim edildi; ekranlar Ajan 17de",
+  "guncelleme": "2026-12-04T17:47:51.432Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:47:51.432Z",
+      "ozet": "oyun/src/meta: ilerleme + dünya kapısı, ışık ekonomisi (ekonomi.json), Kusursuz Seri + kurtarma, yardım eli, albüm + festival dostu, Meta sınıfı; 32 test"
+    }
+  ],
   "dinleniyor": false
 }

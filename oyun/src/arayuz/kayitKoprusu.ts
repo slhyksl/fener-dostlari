@@ -3,6 +3,7 @@
 
 import type { AnlikGoruntu } from '../oynanis/index.ts';
 import { yeniKayit, type GecisHatasi, type Kayit } from '../kayit/index.ts';
+import { Meta } from '../meta/index.ts';
 import type { GorunumAyarlari } from './ayarlar.ts';
 import { kayittanIlerleme, type Ilerleme } from './ilerleme.ts';
 
@@ -16,9 +17,17 @@ export interface KayitSahibi {
 /** Arayüzün kayıt işlemleri. */
 export class OyunKaydi {
   private readonly y: KayitSahibi;
+  /** Meta katmanı (Ajan 15): ilerleme, ekonomi, seri, albüm. */
+  readonly meta: Meta;
 
   constructor(y: KayitSahibi) {
     this.y = y;
+    this.meta = new Meta(y);
+  }
+
+  /** Bekleyen değişikliği hemen yazar. */
+  hemenYaz(): Promise<void> {
+    return this.y.hemenYaz();
   }
 
   ilerleme(): Ilerleme {

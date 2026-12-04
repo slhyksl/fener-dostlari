@@ -11,6 +11,10 @@ export const SIMGE = {
   menu: sar('<path d="M5 7h14M5 12h14M5 17h14"/>'),
   kapat: sar('<path d="M6 6l12 12M18 6 6 18"/>'),
   kilit: sar('<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>'),
+  album: sar('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13Z"/><circle cx="7.5" cy="10" r="1.6"/><circle cx="16.5" cy="10" r="1.6"/>'),
+  harita: sar('<path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2Z"/><path d="M9 4v14M15 6v14"/>'),
+  sol: sar('<path d="m15 5-7 7 7 7"/>'),
+  sag: sar('<path d="m9 5 7 7-7 7"/>'),
   izgara: sar('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'),
 } as const;
 

@@ -25,3 +25,5 @@ Her satır bir karar: tarih — ajan — karar — gerekçe.
 - 2026-12-04 — 21 — Web sürümünde gerçek ödeme yok; satın alma düğmeleri üretim web derlemesinde gizli, yalnızca mobil pakette (K5) etkin. — Ücretsiz/ödeme altyapısız web.
 - 2026-12-04 — 21 — Ödüllü reklamdan sonra 60 sn geçmeden geçiş reklamı yok; "etkinlik sırasında" = etkinlik kipindeki seviye; günlük sınırlar UTC gününe göre; geri yüklemede yalnızca kalıcı haklar (Reklamsız, kozmetik) döner. — Google peş peşe reklam yasağı; açık ve kandırmayan kurallar.
 - 2026-12-04 — 27 — Uygulama simgesi: 4×4 tahta, kenarda fener, ışık hattı ve onu durduran kütük; karakter yok. — Bulmacayı öne çıkarır, mağazada "çocuklara yönelik" izlenimi vermez.
+- 2026-12-04 — 17 — Tahtadaki bütün fenerleri seçili dost taşır; açılış: yarım oturum → o seviye, hiç çözülmüş yoksa D1-1, değilse harita. — Seçim görünür ve anlamlı olsun; yeni oyuncu ilk saniyede oyunda.
+- 2026-12-04 — 15 — Seri yalnızca kalpler bittikten sonra baştan başlama ya da seviyeden çıkışla kaybedilir; kalp alınarak bitirilen seviye seriyi büyütmez ama bozmaz; seri çarpanı yukarı yuvarlanır. — Adil ve cezalandırmayan seri.

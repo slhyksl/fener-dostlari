@@ -6,13 +6,13 @@ import { t } from '../dil/dil.ts';
 import { pencereAc } from './pencere.ts';
 
 /** Ödüllü reklamın sonucunu verir: true ise ödül hak edildi. */
-export type OdulluReklam = () => Promise<boolean>;
+export type OdulluReklam = (metin?: string) => Promise<boolean>;
 
 /** Bekleme süresi (ms). */
 export const SAHTE_REKLAM_MS = 1000;
 
 /** Sahte (test) ödüllü reklam. */
-export const sahteOdulluReklam: OdulluReklam = () =>
+export const sahteOdulluReklam: OdulluReklam = (metin) =>
   new Promise<boolean>((coz) => {
     let bitti = false;
     const p = pencereAc({
@@ -25,7 +25,7 @@ export const sahteOdulluReklam: OdulluReklam = () =>
       },
     });
     const m = document.createElement('p');
-    m.textContent = t('reklam.testMetin');
+    m.textContent = metin ?? t('reklam.testMetin');
     const cubuk = document.createElement('div');
     cubuk.className = 'reklam-cubuk';
     cubuk.style.setProperty('--sure', `${SAHTE_REKLAM_MS}ms`);

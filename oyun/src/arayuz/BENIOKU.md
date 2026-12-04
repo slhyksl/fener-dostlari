@@ -35,3 +35,13 @@ Biçimi kanıtlayan yazıcılar (`ilerlemeKaydet`, `ayarlarKaydet`) yalnızca ge
 - `ipucu`, `kalpKaybi` (0,25 sn gecikme, yalnızca yolculuk), `tik` (menü, yaprak kipi, pencere düğmeleri).
 - Tahta sesleri (kondu + ışık akışı, kalktı, yanlış, konamaz, yaprak) `TahtaGorunumu` içinde (`ses` seçeneği).
 - Menüde Ses / Müzik anahtarı: kapalı = 0, açık = önceki düzey ya da varsayılan (`OyunKaydi.sesAnahtari`, kayda yazılır).
+
+## K3: harita, albüm, meta (Ajan 17)
+- `harita.ts` — yolculuk haritası (dünya başlığı + arka plan, kıvrılan yol, düğüm yıldız/kilit, geçerli seviyede seçili dost, kilitli dünyada kapı kartı). `seviyeSecimi.ts` artık kullanılmıyor (silme kullanıcı onayı ister).
+- `albumEkrani.ts` — 8 sayfa × 8 dost; açılan: renkli + ad + kişilik (ayrıntı penceresi), kilitli: siluet + koşul ("yakında" etiketli koşullar); "Feneri o taşısın" ile seçim.
+- `ustSerit.ts` — `IsikSayaci` (sayarak yükselir), `SeriGostergesiOgesi` (alev + 5 çentik + sonraki kademeye çubuk).
+- `seviyePaketleri.ts` — `import.meta.glob` ile dünya paketleri ayrı parçalar, tembel yüklenir.
+- `metaGorunum.ts` — saf yardımcılar (dil anahtarları `dost.<id tiresiz>.ad|tur|kisilik`, `aile.<id>.ad`, `dunya.d<n>.ad|giris|bitis`; harita yerleşimi; seri göstergesi).
+- Açılış: süren oturum → o seviye; hiç çözülmüş seviye yok → D1-1; değilse harita. Tahtadaki bütün fenerleri seçili dost taşır.
+- Ekonomi pencereleri `uygulama.ts`: ipucu (bedava hak / stok / yardım eli sorgusuz; yoksa reklam ya da 20 ışık), kalp bitti (reklam ya da 30 ışık), seri kurtarma (kalpler bittikten sonra baştan başlayınca ya da çıkınca; süre baskısı yok).
+- Güncelleme (Ajan 19): `guvenliAnMi()` (seviye ortasında değil, pencere yok), `guvenliAnDinle()`, `yeniliklerGoster()`, `gunlukAc()` (şimdilik harita).

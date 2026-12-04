@@ -5,9 +5,13 @@
   "oda": "Mühendislik Odası",
   "hayvan": "🦡",
   "durum": "inceleniyor",
-  "is": "Arayüz sesleri ve menü ses/müzik anahtarı teslim edildi",
-  "guncelleme": "2026-12-04T17:37:33.558Z",
+  "is": "K3 harita, albüm, üst şerit, sonuç ödülleri ve PWA bağlama teslim edildi",
+  "guncelleme": "2026-12-04T18:01:00.283Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T18:01:00.283Z",
+      "ozet": "K3: yolculuk haritası, albüm (8×8, seçim), ışık sayacı + Kusursuz Seri göstergesi, sonuçta ışık/seri/yeni dost animasyonu, ipucu/kalp/seri kurtarma ödeme pencereleri, tahtada seçili dost + bilgi şeridi, dünya paketleri tembel; dostlar/dünya metinleri dil dosyalarına; PWA bağlama (manifest, Yenilikler, guncellemeBaslat); 19 test"
+    },
     {
       "zaman": "2026-12-04T17:37:33.558Z",
       "ozet": "Arayüz sesleri: sesKur + kayıttan düzey, dünya müziği, geri al/ipucu/kalp/yıldız/tik, seviyeTamam + yükseliş; menüde kayda yazılan ses/müzik anahtarı; 1 test"

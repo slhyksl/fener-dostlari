@@ -5,11 +5,14 @@ import { ipucuVer, type Ipucu } from '../../../bulmaca/ipucu/ipucu.ts';
 import { t } from '../dil/dil.ts';
 import { dusukGucMu } from '../efekt/cihaz.ts';
 import { Kutlama } from '../efekt/kutlama.ts';
-import { yeniOturum, type AnlikGoruntu, type Oturum, type OyunOlayi } from '../oynanis/index.ts';
+import { BASLANGIC_KALBI, yeniOturum, type AnlikGoruntu, type Oturum, type OyunOlayi } from '../oynanis/index.ts';
+import type { IpucuKaynagi, SeviyeSonucu } from '../meta/index.ts';
 import { dostSvg } from '../sanat/dostlar.ts';
 import { muzikBaslat, muzikYukselis, oynat } from '../ses/index.ts';
 import { dunyaPaleti, ORTAK } from '../sanat/palet.ts';
-import { TahtaGorunumu, varsayilanDost, type TahtaSeviyesi } from '../tahta/index.ts';
+import { TahtaGorunumu, type IpucuVurgusu, type TahtaSeviyesi } from '../tahta/index.ts';
+import { dostMetinleri } from './metaGorunum.ts';
+import { IsikSayaci, SeriGostergesiOgesi, isikSvg } from './ustSerit.ts';
 import { ipucuHucresi } from './ipucu.ts';
 import { dugme, pencereAc, type Pencere } from './pencere.ts';
 import type { OdulluReklam } from './sahteReklam.ts';
@@ -24,15 +27,37 @@ export interface OyunEkraniSecenekleri {
   ogretici: boolean;
   hareketAzalt: () => boolean;
   odulluReklam: OdulluReklam;
-  cozuldu: (yildiz: 1 | 2 | 3) => void;
+  /** Seviye çözüldü; meta sonucu (ışık, seri, yeni dost) sonuç penceresinde gösterilir. */
+  cozuldu: (yildiz: 1 | 2 | 3, kalpAlindi: boolean) => SeviyeSonucu | null | void;
+  /** Tahtada feneri taşıyan (seçili) dost. */
+  dost: string;
+  /** Tahta altındaki ilerleme yazısı (ör. "1. dünya · 12 / 75"). */
+  ilerleme?: string;
+  /** Meta bağlantısı (yoksa ipucu bedava, kalp yalnızca reklamla). */
+  ekonomi?: OyunEkonomisi;
+  /** Kalpler bitti ve oyuncu baştan başladı (seviye kaybı: Kusursuz Seri sıfırlanır). */
+  kaybedildi?: () => void;
   /** Yarıda kalmış oturumun anlık görüntüsü (sayfa yenilenince kaldığı yerden). */
   anlik?: AnlikGoruntu | null;
   /** Oturum değişti: anlık görüntüyü kaydet (çözülünce null). */
   oturumDegisti?: (anlik: AnlikGoruntu | null) => void;
   sonraki: () => void;
   tekrar: () => void;
-  seviyeler: () => void;
+  harita: () => void;
   menu: () => void;
+}
+
+/** Oyun ekranının meta katmanıyla bağlantısı (Ajan 15'in Meta'sı üzerinden Uygulama kurar). */
+export interface OyunEkonomisi {
+  isik(): number;
+  seriSayac(): number;
+  kalpFiyati: number;
+  /** Işıkla +1 kalp öder; yetmezse false. */
+  kalpIsikla(): boolean;
+  /** Kademe ≥ 4: seviye başında 1 bedava ipucu. */
+  bedavaIpucu: boolean;
+  /** İpucu için ödeme (gerekirse pencereyle sorar). null: oyuncu vazgeçti. */
+  ipucuIzni(bedavaHak: boolean): Promise<IpucuKaynagi | null>;
 }
 
 /** Bir seviyeyi oynatan ekran. `yokEt()` ile kaldırılır. */
@@ -55,6 +80,10 @@ export class OyunEkrani {
   private kutlama: Kutlama | null = null;
   private oncekiKalp: number;
   private bitti = false;
+  private bedavaIpucu: boolean;
+  private ipucuBekliyor = false;
+  private readonly bilgiDost: HTMLElement;
+  private readonly seri: SeriGostergesiOgesi | null = null;
   private readonly gorunurlukDegisti = () => {
     if (document.hidden) this.oturum.duraklat();
     else if (!this.pencere) this.oturum.surdur();
@@ -74,6 +103,8 @@ export class OyunEkrani {
       }
     }
     this.oncekiKalp = this.oturum.kalp;
+    // Bedava ipucu seviye başında verilir; kaldığı yerden sürülen seviyede ipucu kullanılmışsa yok.
+    this.bedavaIpucu = !!s.ekonomi?.bedavaIpucu && this.oturum.ipucuSayisi === 0;
 
     const kok = document.createElement('section');
     kok.className = 'ekran ekran-oyun';
@@ -84,6 +115,7 @@ export class OyunEkrani {
         <button type="button" class="simge-dugme d-menu"></button>
       </header>
       <div class="tahta-alani"><div class="tahta-kap"></div></div>
+      <div class="oyun-bilgi"><span class="bilgi-dost" role="img"></span><div class="bilgi-orta"><span class="bilgi-ilerleme"></span></div></div>
       <div class="ipucu-baloncuk" role="status" hidden><p></p><button type="button" class="simge-dugme kucuk d-ipucu-kapat"></button></div>
       <nav class="alt-dugmeler">
         <button type="button" class="alt-dugme d-geri"></button>
@@ -98,6 +130,14 @@ export class OyunEkrani {
     this.canli = bul('[aria-live]');
     this.baloncuk = bul('.ipucu-baloncuk');
     bul('.seviye-no').textContent = t('oyun.seviye', { no: s.no });
+    this.bilgiDost = bul('.bilgi-dost');
+    this.bilgiDost.setAttribute('aria-label', t('oyun.dostTasiyor', { ad: t(dostMetinleri(s.dost).ad) }));
+    this.dostIfade('normal');
+    bul('.bilgi-ilerleme').textContent = s.ilerleme ?? '';
+    if (s.ekonomi) {
+      this.seri = new SeriGostergesiOgesi(s.ekonomi.seriSayac(), true);
+      bul('.bilgi-orta').prepend(this.seri.kok);
+    }
     const menu = bul<HTMLButtonElement>('.d-menu');
     menu.innerHTML = SIMGE.menu;
     menu.setAttribute('aria-label', t('oyun.menu'));
@@ -132,7 +172,7 @@ export class OyunEkrani {
     this.tahta = new TahtaGorunumu(tahtaKap, s.veri, this.oturum, {
       dunya: s.dunya,
       hareketAzalt: s.hareketAzalt,
-      dostSec: (h) => varsayilanDost(s.dunya, h),
+      dostSec: () => s.dost,
       ses: oynat,
       dokunuldu: () => this.isaretGizle(),
     });
@@ -156,6 +196,28 @@ export class OyunEkrani {
     muzikBaslat(s.dunya);
     document.addEventListener('visibilitychange', this.gorunurlukDegisti);
     this.guncelle();
+    // Kalpler bitmişken yenilenen sayfa: pencere yeniden açılır (oyuncu takılı kalmasın).
+    if (this.oturum.kilitli) window.setTimeout(() => this.kalpBittiAc(), 300);
+  }
+
+  /** Kalpler bitti ve kalp alınarak sürdürüldü mü (Kusursuz Seri büyümez). */
+  get kalpAlindi(): boolean {
+    return this.oturum.kalpKaybi >= BASLANGIC_KALBI;
+  }
+
+  /** Seviyenin ortasında mı: en az bir hamle yapılmış ve çözülmemiş (güncelleme beklesin). */
+  get ortasinda(): boolean {
+    return !this.oturum.cozuldu && (this.oturum.geriAlinabilir || this.oturum.kalpKaybi > 0 || this.oturum.ipucuSayisi > 0);
+  }
+
+  /** Açık pencere var mı? */
+  get pencereAcik(): boolean {
+    return this.pencere !== null || this.kutlama !== null;
+  }
+
+  private dostIfade(ifade: 'normal' | 'sevinc' | 'saskin'): void {
+    const sinif = ifade === 'normal' ? 'dost--uyku' : `dost--${ifade}`;
+    this.bilgiDost.innerHTML = `<span class="dost ${sinif}">${dostSvg(this.s.dost, ifade)}</span>`;
   }
 
   // ---------------------------------------------------------------- olaylar
@@ -169,6 +231,7 @@ export class OyunEkrani {
         break;
       case 'yanlis':
         this.duyur(t('oyun.kalpKaybedildi'));
+        this.dostIfade('saskin');
         if (this.oturum.kip === 'yolculuk') oynat('kalpKaybi', { gecikme: 0.25 });
         break;
       case 'kalpBitti':
@@ -286,8 +349,30 @@ export class OyunEkrani {
       this.baloncukGoster(t(ip.anahtar, ip.degiskenler));
       return;
     }
+    if (this.s.ekonomi) {
+      if (this.ipucuBekliyor) return;
+      this.ipucuBekliyor = true;
+      const bedava = this.bedavaIpucu;
+      const goster = ip;
+      this.oturum.duraklat();
+      void this.s.ekonomi.ipucuIzni(bedava).then((kaynak) => {
+        this.ipucuBekliyor = false;
+        if (this.bitti) return;
+        if (!this.pencere) this.oturum.surdur();
+        if (!kaynak || this.oturum.cozuldu || this.oturum.kilitli) return;
+        if (kaynak === 'bedava') this.bedavaIpucu = false;
+        this.ipucuUygula(goster);
+      });
+      return;
+    }
+    this.ipucuUygula(ip);
+  }
+
+  private ipucuUygula(ip: Ipucu): void {
+    const o = this.oturum;
     oynat('ipucu');
-    this.tahta.ipucuGoster(ip.hucreler, ip.vurgula, ip.tur);
+    // bitti/yok türleri ipucuIste içinde ayıklandı.
+    this.tahta.ipucuGoster(ip.hucreler, ip.vurgula, ip.tur as IpucuVurgusu);
     if (ip.anahtar) this.baloncukGoster(t(ip.anahtar, ip.degiskenler));
     o.ipucuKullanildi();
   }
@@ -332,16 +417,41 @@ export class OyunEkrani {
     const alt = document.createElement('small');
     alt.className = 'dugme-aciklama';
     alt.textContent = t('kalpBitti.reklam');
+    p.govde.append(metin, al, alt);
+    const e = this.s.ekonomi;
+    if (e) {
+      const yeter = e.isik() >= e.kalpFiyati;
+      const isikla = dugme(t('kalpBitti.isikTanesi', { fiyat: e.kalpFiyati }), () => {
+        if (this.bitti || !e.kalpIsikla()) return;
+        this.pencere = null;
+        p.kapat();
+        this.oturum.kalpEkle(1);
+        this.duyur(t('reklam.tamam'));
+      });
+      isikla.disabled = !yeter;
+      isikla.prepend(document.createRange().createContextualFragment(isikSvg(20)));
+      isikla.classList.add('isikli');
+      p.govde.appendChild(isikla);
+      if (!yeter) {
+        const y = document.createElement('small');
+        y.className = 'dugme-aciklama';
+        y.textContent = t('kalpBitti.yetersiz');
+        p.govde.appendChild(y);
+      }
+    }
     const bastan = dugme(t('kalpBitti.bastanBasla'), () => {
       this.pencere = null;
       p.kapat();
       this.oturum.yenidenBaslat();
+      this.bedavaIpucu = !!this.s.ekonomi?.bedavaIpucu;
+      this.s.kaybedildi?.();
     });
-    p.govde.append(metin, al, alt, bastan);
+    p.govde.append(bastan);
   }
 
   private cozuldu(yildiz: 1 | 2 | 3): void {
-    this.s.cozuldu(yildiz);
+    const odul = this.s.cozuldu(yildiz, this.kalpAlindi) ?? null;
+    this.dostIfade('sevinc');
     oynat('seviyeTamam');
     muzikYukselis();
     this.ipucuKapat();
@@ -363,19 +473,19 @@ export class OyunEkrani {
       bitti: () => {
         document.removeEventListener('pointerdown', this.atlamaDinle, true);
         this.kutlama = null;
-        if (!this.bitti) this.sonucAc(yildiz);
+        if (!this.bitti) this.sonucAc(yildiz, odul);
       },
     });
     document.addEventListener('pointerdown', this.atlamaDinle, true);
     this.kutlama.baslat();
   }
 
-  private sonucAc(yildiz: 1 | 2 | 3): void {
+  private sonucAc(yildiz: 1 | 2 | 3, odul: SeviyeSonucu | null): void {
     const p = pencereAc({ baslik: t('sonuc.seviyeTamam'), kapatilabilir: false, sinif: 'pencere-sonuc' });
     this.pencere = p;
     const dost = document.createElement('div');
     dost.className = 'sonuc-dost dost dost--sevinc';
-    dost.innerHTML = dostSvg(varsayilanDost(this.s.dunya, this.tahta.sonKonan < 0 ? 0 : this.tahta.sonKonan), 'sevinc');
+    dost.innerHTML = dostSvg(this.s.dost, 'sevinc');
     const yildizlar = document.createElement('div');
     yildizlar.className = 'sonuc-yildizlar';
     yildizlar.setAttribute('role', 'img');
@@ -389,11 +499,67 @@ export class OyunEkrani {
       // CSS yıldız düşüşüyle eş: 500 ms + sıra × 180 ms (hareket azaltmada beklemeden)
       if (i < yildiz) oynat('yildiz', { adim: i + 1, gecikme: this.s.hareketAzalt() ? i * 0.12 : 0.5 + i * 0.18 });
     }
+    p.govde.append(dost, yildizlar);
+    if (odul) p.govde.appendChild(this.odulSatiri(odul, yildiz));
     const sonraki = dugme(t('sonuc.sonraki'), () => this.s.sonraki(), 'birincil');
     const tekrar = dugme(t('sonuc.tekrar'), () => this.s.tekrar());
-    const secim = dugme(t('oyun.seviyeler'), () => this.s.seviyeler(), 'ikincil');
-    p.govde.append(dost, yildizlar, sonraki, tekrar, secim);
+    const harita = dugme(t('sonuc.harita'), () => this.s.harita(), 'ikincil');
+    p.govde.append(sonraki, tekrar, harita);
     sonraki.focus();
+  }
+
+  /** Sonuç penceresinde ışık kazancı (sayarak), seri artışı ve yeni dostlar. */
+  private odulSatiri(o: SeviyeSonucu, yildiz: number): HTMLElement {
+    const az = this.s.hareketAzalt();
+    const kutu = document.createElement('div');
+    kutu.className = 'sonuc-odul';
+    // Yıldızlar düştükten sonra başlasın.
+    const gecikme = az ? 0 : 500 + yildiz * 180 + 250;
+    const satir = document.createElement('div');
+    satir.className = 'odul-satir';
+    const isik = new IsikSayaci(0);
+    isik.kok.classList.add('odul-isik');
+    isik.kok.setAttribute('aria-label', t('sonuc.isikEtiket', { sayi: o.isik }));
+    isik.kok.querySelector('.isik-sayi')!.textContent = '+0';
+    satir.appendChild(isik.kok);
+    const seri = new SeriGostergesiOgesi(o.seri.oncekiSayac);
+    seri.kok.classList.add('odul-seri');
+    satir.appendChild(seri.kok);
+    kutu.appendChild(satir);
+    const notlar = document.createElement('div');
+    notlar.className = 'odul-notlar';
+    const not = (m: string, sinif = '') => {
+      const n = document.createElement('p');
+      n.className = `odul-not ${sinif}`.trim();
+      n.textContent = m;
+      notlar.appendChild(n);
+      return n;
+    };
+    if (o.seri.kademe > o.seri.oncekiKademe) not(t('sonuc.kademe', { kademe: o.seri.kademe }), 'kademe');
+    else if (!o.seri.buyudu) not(t('sonuc.seriKorundu'));
+    if (o.dunyaBitti) not(t('sonuc.dunyaBitti'), 'dunya');
+    for (const id of o.album.yeniDostlar) not(t('sonuc.yeniDost', { ad: t(dostMetinleri(id).ad) }), 'dost-not');
+    for (const aile of o.album.tamamSayfalar) not(t('album.sayfaTamam', { aile: t(`aile.${aile}.ad`) }), 'dost-not');
+    kutu.appendChild(notlar);
+    window.setTimeout(() => {
+      if (this.bitti) return;
+      const sayi = isik.kok.querySelector('.isik-sayi')!;
+      if (az || o.isik <= 0) sayi.textContent = `+${o.isik}`;
+      else {
+        let n = 0;
+        const adim = Math.max(1, Math.ceil(o.isik / 16));
+        isik.kok.classList.add('parla');
+        const z = window.setInterval(() => {
+          n = Math.min(o.isik, n + adim);
+          sayi.textContent = `+${n}`;
+          if (n >= o.isik || this.bitti) window.clearInterval(z);
+        }, 40);
+      }
+      if (o.isik > 0) oynat('tik');
+      seri.ayarla(o.seri.sayac, !az && o.seri.buyudu);
+      notlar.classList.add('gorunur');
+    }, gecikme);
+    return kutu;
   }
 
   yokEt(): void {
