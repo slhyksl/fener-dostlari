@@ -8,3 +8,87 @@
 {"zaman":"2026-12-04T16:45:41.294Z","ajan":"03","olay":"Tasarım Odası işe başladı (05→06→07→08→09→GDD)","hedef":"05"}
 {"zaman":"2026-12-04T16:45:41.792Z","ajan":"05","olay":"kurallar.md yazımı başladı"}
 {"zaman":"2026-12-04T16:47:09.181Z","ajan":"01","olay":"Sanal ofis açıldı: http://127.0.0.1:4778"}
+{"zaman":"2026-12-04T16:47:29.014Z","ajan":"10","olay":"çözücü işine başladı"}
+{"zaman":"2026-12-04T16:47:48.000Z","ajan":"33","olay":"ad denetimine başladı"}
+{"zaman":"2026-12-04T16:47:48.000Z","ajan":"35","olay":"uyumluluk raporuna başladı"}
+{"zaman":"2026-12-04T16:47:55Z","ajan":"24","olay":"İşe başladı: Stil rehberi ve palet (sanat/STIL.md, oyun/src/sanat/palet.ts)"}
+{"zaman":"2026-12-04T16:47:55Z","ajan":"25","olay":"İşe başladı: 64 fener dostunun parametrik SVG çizimi (oyun/src/sanat/dostlar.ts)"}
+{"zaman":"2026-12-04T16:47:55Z","ajan":"26","olay":"İşe başladı: 8 dünyanın karoları, arka planları ve efekt tarifi (oyun/src/sanat/ortam.ts, sanat/EFEKT.md)"}
+{"zaman":"2026-12-04T16:50:54.322Z","ajan":"05","olay":"kurallar.md v1 teslim edildi; kural adları eğriye devredildi","hedef":"06"}
+{"zaman":"2026-12-04T16:50:54.484Z","ajan":"06","olay":"Eğri planı yazımı başladı"}
+{"zaman":"2026-12-04T16:52:58.339Z","ajan":"06","olay":"Eğri planı teslim: 600 seviye, egri.json üretece hazır","hedef":"07"}
+{"zaman":"2026-12-04T16:52:58.492Z","ajan":"07","olay":"Ekonomi tasarımı başladı"}
+{"zaman":"2026-12-04T16:55:19.000Z","ajan":"33","olay":"ad denetimi teslim: doğrudan çakışma yok, 5 alternatif önerildi"}
+{"zaman":"2026-12-04T16:55:19.000Z","ajan":"35","olay":"uyumluluk raporu ve denetim listesi teslim"}
+{"zaman":"2026-12-04T16:55:19.000Z","ajan":"35","olay":"istek: reklam bildirme, geri yükleme, seviye başı reklam yasağı","hedef":"21"}
+{"zaman":"2026-12-04T16:55:19.000Z","ajan":"35","olay":"istek: uzaktan güncelleme sınırları (yalnız veri ve amaç değiştirmeyen JS)","hedef":"19"}
+{"zaman":"2026-12-04T16:55:19.000Z","ajan":"35","olay":"istek: kitle 13+, mağaza görselleri bebeksi olmasın, ad kararı","hedef":"03"}
+{"zaman":"2026-12-04T16:55:19.000Z","ajan":"35","olay":"istek: sıralama verisi beyanı, ülke seçimi, veri silme","hedef":"20"}
+{"zaman":"2026-12-04T16:59:19.095Z","ajan":"24","olay":"K1-sanat yeniden başladı: STIL.md ve palet.ts gözden geçiriliyor"}
+{"zaman":"2026-12-04T16:59:19.266Z","ajan":"25","olay":"dostlar.ts çizimine başladı"}
+{"zaman":"2026-12-04T16:59:19.427Z","ajan":"26","olay":"ortam.ts ve EFEKT.md işine başladı"}
+{"zaman":"2026-12-04T17:00:04.108Z","ajan":"10","olay":"K1 motor işine yeniden başladı (yarım dosyalar inceleniyor)"}
+{"zaman":"2026-12-04T17:00:16.818Z","ajan":"35","olay":"K1 araştırma tamamlandı (33+35): ad denetimi ve uyumluluk raporu eksikleri resmi kaynakla kapatıldı"}
+{"zaman":"2026-12-04T17:01:43.691Z","ajan":"14","olay":"Başladı: K1 oynanış durum makinesi"}
+{"zaman":"2026-12-04T17:01:43.691Z","ajan":"34","olay":"Başladı: K1 dil altyapısı (tr/en, t())"}
+{"zaman":"2026-12-04T17:04:27.000Z","ajan":"03","olay":"Yarıda kalan Tasarım Odası işi devralındı: kurallar ve eğri denetlendi (600 seviye, 0 ihlal), ekonomi tamamlanıyor","hedef":"07"}
+{"zaman":"2026-12-04T17:05:26.310Z","ajan":"07","olay":"ekonomi.md + ekonomi.json teslim; 30 günlük benzetimde tıkanma yok","hedef":"08"}
+{"zaman":"2026-12-04T17:07:23.511Z","ajan":"14","olay":"K1 oynanış durum makinesi teslim edildi"}
+{"zaman":"2026-12-04T17:07:23.511Z","ajan":"34","olay":"K1 dil altyapısı teslim edildi"}
+{"zaman":"2026-12-04T17:08:13.127Z","ajan":"10","olay":"K1 çözücü teslim (model, ışık, kısıt, kesin, insan T1–T5); üreteç işi devredildi","hedef":"11"}
+{"zaman":"2026-12-04T17:08:13.127Z","ajan":"11","olay":"K1 üreteç teslim: Dünya 1 ilk 30 seviye üretildi ve doğrulandı"}
+{"zaman":"2026-12-04T17:08:13.127Z","ajan":"10","olay":"istek: Dünya 1 seviye 1–3 yalnızca temel kuralla tek çözümlü olamıyor","hedef":"06"}
+{"zaman":"2026-12-04T17:08:56.690Z","ajan":"08","olay":"dostlar.json + dunya.md teslim; festival dostu sırası etkinliğe devredildi","hedef":"09"}
+{"zaman":"2026-12-04T17:08:56.690Z","ajan":"09","olay":"Etkinlik tasarımı başladı"}
+{"zaman":"2026-12-04T17:09:30.390Z","ajan":"13","olay":"Tahta işi başladı (K1)"}
+{"zaman":"2026-12-04T17:12:22.877Z","ajan":"25","olay":"teslim: 64 fener dostu SVG (dostlar.ts); onay için Ajan 24'e","hedef":"24"}
+{"zaman":"2026-12-04T17:12:23.035Z","ajan":"26","olay":"teslim: ortam karoları ve EFEKT.md; efekt kodu için Ajan 13'e","hedef":"13"}
+{"zaman":"2026-12-04T17:12:23.163Z","ajan":"24","olay":"onay: dostlar.ts ve ortam.ts stil ölçütlerini geçti (620 SVG denetimi, görsel bakış)"}
+{"zaman":"2026-12-04T17:12:26.895Z","ajan":"09","olay":"etkinlik.md + 30 görev + 63 başarım teslim; GDD için Baş Tasarımcıya devredildi","hedef":"03"}
+{"zaman":"2026-12-04T17:13:20.688Z","ajan":"14","olay":"Başladı: Verilen (sabit) parçalar"}
+{"zaman":"2026-12-04T17:13:20.688Z","ajan":"28","olay":"Başladı: Sanat birim testleri"}
+{"zaman":"2026-12-04T17:13:47.437Z","ajan":"05","olay":"kurallar.md v1.1: verilen parçalar + seri kuralı + renk kodu"}
+{"zaman":"2026-12-04T17:13:47.437Z","ajan":"03","olay":"İş: STIL.md ışık akışı 35 ms/kare ve ısınma 120 ms (kurallar.md §7) ile eşitlensin","hedef":"24"}
+{"zaman":"2026-12-04T17:13:47.437Z","ajan":"03","olay":"İş: dostlar/dunya/görev/başarım metinleri dil dosyalarına taşınsın","hedef":"34"}
+{"zaman":"2026-12-04T17:13:47.437Z","ajan":"03","olay":"İş: seri kuralı (kalp alınan seviye seriyi büyütmez), kalkan, yardım eli, festival 60. adım dostu","hedef":"15"}
+{"zaman":"2026-12-04T17:13:47.437Z","ajan":"03","olay":"İş: günlük bulmaca kural alt kümesi (temel, kütük, su, baykuş, ayna) ve egri.json kademe aralıkları","hedef":"11"}
+{"zaman":"2026-12-04T17:13:47.437Z","ajan":"03","olay":"GDD v1 teslim; Tasarım Odası K1 tasarım görevi tamamlandı","hedef":"01"}
+{"zaman":"2026-12-04T17:14:20.484Z","ajan":"10","olay":"verilen desteği çözücülere eklendi; üreteç kipi devredildi","hedef":"11"}
+{"zaman":"2026-12-04T17:14:20.484Z","ajan":"11","olay":"öğretici kipi teslim: Dünya 1 seviye 1–3 yalnızca temel kural + verilen, doğrulandı"}
+{"zaman":"2026-12-04T17:15:02.000Z","ajan":"12","olay":"K1 ipucu motoru işine başladı"}
+{"zaman":"2026-12-04T17:15:27.188Z","ajan":"14","olay":"Verilen (sabit) parçalar teslim edildi"}
+{"zaman":"2026-12-04T17:15:27.188Z","ajan":"28","olay":"Sanat birim testleri teslim edildi"}
+{"zaman":"2026-12-04T17:17:22.000Z","ajan":"29","olay":"K1 oynanış botu işine başladı"}
+{"zaman":"2026-12-04T17:17:37.253Z","ajan":"13","olay":"Tahta modülü hazır (Canvas 2D, ışık akışı, dokunuş, pil dostu döngü); efekte devir","hedef":"26"}
+{"zaman":"2026-12-04T17:17:43.660Z","ajan":"26","olay":"Efekt işi başladı (K1: ateş böcekleri, kutlama)"}
+{"zaman":"2026-12-04T17:19:34.288Z","ajan":"26","olay":"Efekt hazır (ateş böcekleri, kutlama); arayüze devir","hedef":"17"}
+{"zaman":"2026-12-04T17:19:34.425Z","ajan":"17","olay":"Arayüz işi başladı (K1: oynanabilir ilk ekran)"}
+{"zaman":"2026-12-04T17:20:00.000Z","ajan":"12","olay":"K1 ipucu motoru teslim: ipucuVer + 28 ipucu metni (tr/en) + testler; incelemeye hazır","hedef":"30"}
+{"zaman":"2026-12-04T17:20:51.791Z","ajan":"30","olay":"K1 kod incelemesi başladı (bulmaca/, oynanis/, dil.ts)"}
+{"zaman":"2026-12-04T17:22:21.638Z","ajan":"29","olay":"Oynanış botu teslim edildi; D1 denge raporu ofis/raporlar/denge/2026-12-04-dunya-1.md, Ajan 06 için öneriler raporda","hedef":"06"}
+{"zaman":"2026-12-04T17:23:15.204Z","ajan":"16","olay":"K2 kayıt sistemi teslim edildi (oyun/src/kayit, 26 test); arayüz entegrasyonu Ajan 17 işi","hedef":"17"}
+{"zaman":"2026-12-04T17:24:03.707Z","ajan":"06","olay":"Dünya 1 denge raporu alındı; 1–30 eğrisi yeniden planlanıyor"}
+{"zaman":"2026-12-04T17:25:19.018Z","ajan":"18","olay":"Ses motoru, efektler ve ortam müziği işine başladı"}
+{"zaman":"2026-12-04T17:28:32.675Z","ajan":"30","olay":"K1 incelemesi bitti: bulmaca/oynanis/dil onay; önemli bulgu T5 derinliği şartnameyi aşıyor, istek bırakıldı","hedef":"10"}
+{"zaman":"2026-12-04T17:29:30.134Z","ajan":"14","olay":"Başladı: İnceleme B5, B6 düzeltmeleri"}
+{"zaman":"2026-12-04T17:29:30.134Z","ajan":"34","olay":"Başladı: İnceleme B7 düzeltmesi"}
+{"zaman":"2026-12-04T17:30:44.525Z","ajan":"14","olay":"İnceleme B5, B6 düzeltildi"}
+{"zaman":"2026-12-04T17:30:44.525Z","ajan":"34","olay":"İnceleme B7 düzeltildi"}
+{"zaman":"2026-12-04T17:32:55.138Z","ajan":"26","olay":"Efekt sürelerini eşitleme isteği bırakıldı","hedef":"05"}
+{"zaman":"2026-12-04T17:32:55.313Z","ajan":"17","olay":"Oyun ekranı, kutlama, sonuç/kalp pencereleri, seviye seçimi, kayıt bağlantısı tamam; tarayıcıda uçtan uca oynandı"}
+{"zaman":"2026-12-04T17:32:55.482Z","ajan":"13","olay":"Tahta: ipucu vurgusu, verilen parça kaidesi, tek saat düzeltmesi; ses/titreşim/ipucu kancaları için not","hedef":"18"}
+{"zaman":"2026-12-04T17:33:17.000Z","ajan":"19","olay":"PWA ve otomatik güncelleme işine başladı (Ajan 22 ile sürüm betiği)"}
+{"zaman":"2026-12-04T17:34:09.496Z","ajan":"18","olay":"Ses modülü teslim edildi (oyun/src/ses, 34 test); olay bağlama Ajan 13 (tahta) ve 17 (arayüz) işi, eşleme BENIOKU.md","hedef":"13,17"}
+{"zaman":"2026-12-04T17:35:06.255Z","ajan":"38","olay":"Döngü 1 geriye bakışına başladı"}
+{"zaman":"2026-12-04T17:35:16.692Z","ajan":"13","olay":"Ses bağlama işi başladı (tahta)"}
+{"zaman":"2026-12-04T17:35:16.844Z","ajan":"17","olay":"Ses bağlama işi başladı (arayüz)"}
+{"zaman":"2026-12-04T17:36:33.844Z","ajan":"10","olay":"T5 iki turluk deneme (yalnızca T1–T3), B3/B9/B10 düzeltildi; istek dosyasına yazıldı","hedef":"30"}
+{"zaman":"2026-12-04T17:36:33.844Z","ajan":"11","olay":"uret.ts kabul ölçütleri; Dünya 1 yeniden üretildi, seviye:dogrula 30/30, bot raporu güncellendi"}
+{"zaman":"2026-12-04T17:36:33.844Z","ajan":"06","olay":"Dünya 1 eğrisi v2 teslim: sıçrama 0, üç zor 0, düzlük 0, yeni oyuncu kalp bitme en çok %20"}
+{"zaman":"2026-12-04T17:36:46.562Z","ajan":"38","olay":"Döngü 1 raporu yazıldı (dongu-001.md); dersler ajan dosyalarına ve CLAUDE.md ortak derslere işlendi; öneriler orkestraya","hedef":"01"}
+{"zaman":"2026-12-04T17:37:33.335Z","ajan":"13","olay":"Tahta sesleri bağlandı (kondu+ışık gecikmeli, kalktı, yanlış, konamaz, yaprak; geri al sessiz)"}
+{"zaman":"2026-12-04T17:37:33.558Z","ajan":"17","olay":"Arayüz sesleri, müzik ve menü ses/müzik anahtarı bağlandı; tarayıcıda konsol hatasız"}
+{"zaman":"2026-12-04T17:38:31.923Z","ajan":"11","olay":"K2 600 seviye üretim hattı başladı (Ajan 10 + 11)"}
+{"zaman":"2026-12-04T17:39:24.677Z","ajan":"24","olay":"STIL.md süreleri kurallar.md §7'ye bağlandı (istek 05-his-sayilari yapıldı)"}
+{"zaman":"2026-12-04T17:39:24.867Z","ajan":"26","olay":"EFEKT.md süreleri kurallar.md §7'ye bağlandı (istek 26-kutlama-ve-efekt-sureleri yapıldı)"}
+{"zaman":"2026-12-04T17:40:32.577Z","ajan":"01","olay":"K1 tamamlandı, 0.2.0 yayında"}

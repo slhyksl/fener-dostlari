@@ -4,9 +4,9 @@
   "kisa": "yayin-muhendisi",
   "oda": "Mühendislik Odası",
   "hayvan": "🐀",
-  "durum": "bekliyor",
-  "is": "",
-  "guncelleme": "2026-12-04T16:20:10.448Z",
+  "durum": "calisiyor",
+  "is": "Sürüm betiği (npm run surum) ve derleme çıktısı denetimi",
+  "guncelleme": "2026-12-04T17:33:17.000Z",
   "teslimler": [],
   "dinleniyor": false
 }

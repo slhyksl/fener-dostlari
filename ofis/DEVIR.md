@@ -1,12 +1,9 @@
 # Devir notu
 
-**Geçerli kilometre taşı:** K1 – Oynanabilir çekirdek (K0 bitti; canlı: https://slhyksl.github.io/fener-dostlari/)
-**Süren işler (görev tanımları `ofis/gorevler/` altında):**
-- K1-motor.md — Ajan 10+11: model, ışık, kısıt, kesin + insan çözücü, üreteç, 30 seviye, doğrulama
-- K1-tasarim.md — Ajan 03, 05–09: kurallar, eğri, ekonomi, dostlar, etkinlik, GDD
-- K1-sanat.md — Ajan 24–26: stil, 64 dost SVG, ortam karoları
-- K1-arastirma.md — Ajan 33+35: ad denetimi, mağaza uyumluluğu
-Oturum kesilirse: bu dosyalar yarım işi tamamlatmak için yeniden verilir (diskteki yarım dosyalar korunur).
-**Sıradaki 5 iş:** K1-03 tahta çizimi ve ışık akışı (13), K1-04 kural motoru: kalp/geri al/not (14), ana oyun ekranı + dil dosyaları (17+34), ipucu motoru (12), oynanış botu kısa koşu (29)
-**Bilinen sorunlar:** gh girişi yenilendi ama 'workflow' izni yok; `.github/workflows` değişikliği gönderilecekse `gh auth refresh -s workflow` gerekebilir (git push kimlik yöneticisiyle çalışıyor).
+**Geçerli kilometre taşı:** K2 – Üretim hattı (K0, K1 bitti; 0.2.0 yayında: https://slhyksl.github.io/fener-dostlari/)
+**Süren işler (görev tanımları `ofis/gorevler/`):**
+- K2-600-seviye.md — Ajan 10+11: D2–D8 kuralları, 600 seviye, 400+ gün günlük bulmaca, B2 (mum) ve B8
+- PWA/güncelleme (Ajan 19+22; görev metni ajana doğrudan verildi): manifest, servis çalışanı, surum.json denetimi, uzak içerik, /gunluk girişi, `npm run surum`. Bağlantı isteği `ofis/istekler/2026-12-04-19-pwa-baglama.md` olarak gelecek → Ajan 17.
+**Sıradaki 5 iş:** K2-05 ipucu dünya gerekçeleri (12), K2-06 tahta D2–D8 çizimi (13), K2-07 bot yeni kurallar (29), PWA bağlama (17), K3 meta başlangıcı: harita + yıldız + albüm (15/17)
+**Bilinen sorunlar:** sesler kulakla dinlenmedi; gerçek telefonda denenmedi; dost animasyon süreleri §7'den farklı (istek açık).
 **Son kararlar:** bkz. `ofis/KARARLAR.md`

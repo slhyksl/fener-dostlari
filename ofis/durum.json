@@ -1,8 +1,8 @@
 {
-  "dongu": 0,
-  "surum": "0.1.0",
-  "kilometreTasi": "K1",
-  "kilometreYuzde": 10,
+  "dongu": 1,
+  "surum": "0.2.0",
+  "kilometreTasi": "K2",
+  "kilometreYuzde": 55,
   "kilometreTaslari": [
     {
       "kod": "K0",
@@ -12,12 +12,12 @@
     {
       "kod": "K1",
       "ad": "Oynanabilir çekirdek",
-      "durum": "suruyor"
+      "durum": "bitti"
     },
     {
       "kod": "K2",
       "ad": "Üretim hattı",
-      "durum": "bekliyor"
+      "durum": "suruyor"
     },
     {
       "kod": "K3",
@@ -40,13 +40,13 @@
       "durum": "bekliyor"
     }
   ],
-  "dogrulanmisSeviye": 0,
+  "dogrulanmisSeviye": 30,
   "test": {
-    "gecen": 1,
+    "gecen": 302,
     "kalan": 0
   },
   "derleme": "basarili",
   "canliAdres": "https://slhyksl.github.io/fener-dostlari/",
-  "ozet": "K0 bitti. K1: çözücü, tasarım ve sanat çalışıyor.",
-  "sonGuncelleme": "2026-12-04T16:47:09.181Z"
+  "ozet": "K1 bitti, 0.2.0 yayında. K2: 600 seviye üretim hattı ve PWA sürüyor.",
+  "sonGuncelleme": "2026-12-04T17:40:32.577Z"
 }

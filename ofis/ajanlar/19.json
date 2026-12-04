@@ -4,9 +4,9 @@
   "kisa": "pwa-muhendisi",
   "oda": "Mühendislik Odası",
   "hayvan": "🦇",
-  "durum": "bekliyor",
-  "is": "",
-  "guncelleme": "2026-12-04T16:20:10.440Z",
+  "durum": "calisiyor",
+  "is": "PWA: manifest, servis çalışanı, sürüm denetleyici, uzak içerik yükleyici, /gunluk girişi",
+  "guncelleme": "2026-12-04T17:33:17.000Z",
   "teslimler": [],
   "dinleniyor": false
 }

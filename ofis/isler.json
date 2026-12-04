@@ -52,7 +52,7 @@
       "baslik": "Ortak bulmaca modeli ve kesin çözücü",
       "ajan": "10",
       "kilometre": "K1",
-      "durum": "bekliyor",
+      "durum": "bitti",
       "oncelik": 2,
       "bagimli": [
         "K0-04"
@@ -63,7 +63,7 @@
       "baslik": "Seviye şeması (SEMA.md)",
       "ajan": "11",
       "kilometre": "K1",
-      "durum": "bekliyor",
+      "durum": "bitti",
       "oncelik": 2,
       "bagimli": []
     },
@@ -72,7 +72,7 @@
       "baslik": "Tahta çizimi ve ışık akışı",
       "ajan": "13",
       "kilometre": "K1",
-      "durum": "bekliyor",
+      "durum": "bitti",
       "oncelik": 2,
       "bagimli": [
         "K0-04"
@@ -83,7 +83,7 @@
       "baslik": "Kural motoru: kalp, geri al, not kipi",
       "ajan": "14",
       "kilometre": "K1",
-      "durum": "bekliyor",
+      "durum": "bitti",
       "oncelik": 2,
       "bagimli": [
         "K1-01"
@@ -94,7 +94,7 @@
       "baslik": "Stil rehberi ve ilk dost çizimi",
       "ajan": "24",
       "kilometre": "K1",
-      "durum": "bekliyor",
+      "durum": "bitti",
       "oncelik": 2,
       "bagimli": []
     },
@@ -103,7 +103,7 @@
       "baslik": "30 doğrulanmış seviye",
       "ajan": "11",
       "kilometre": "K1",
-      "durum": "bekliyor",
+      "durum": "bitti",
       "oncelik": 2,
       "bagimli": [
         "K1-01",
@@ -115,8 +115,86 @@
       "baslik": "Ad çakışması araştırması",
       "ajan": "33",
       "kilometre": "K1",
-      "durum": "bekliyor",
+      "durum": "bitti",
       "oncelik": 3,
+      "bagimli": []
+    },
+    {
+      "id": "K2-01",
+      "baslik": "İnsan çözücüsü, zorluk kademeleri, açıklamalı ipucu",
+      "ajan": "10",
+      "kilometre": "K2",
+      "durum": "bitti",
+      "oncelik": 1,
+      "bagimli": []
+    },
+    {
+      "id": "K2-02",
+      "baslik": "Kayıt sistemi (IndexedDB, geçişler)",
+      "ajan": "16",
+      "kilometre": "K2",
+      "durum": "bitti",
+      "oncelik": 1,
+      "bagimli": []
+    },
+    {
+      "id": "K2-03",
+      "baslik": "8 dünya kuralı + 600 doğrulanmış seviye + günlük paketler",
+      "ajan": "11",
+      "kilometre": "K2",
+      "durum": "suruyor",
+      "oncelik": 1,
+      "bagimli": []
+    },
+    {
+      "id": "K2-04",
+      "baslik": "PWA, otomatik güncelleme, uzak içerik",
+      "ajan": "19",
+      "kilometre": "K4",
+      "durum": "suruyor",
+      "oncelik": 2,
+      "bagimli": []
+    },
+    {
+      "id": "K2-05",
+      "baslik": "İpucu motoru: dünya kuralı gerekçeleri",
+      "ajan": "12",
+      "kilometre": "K2",
+      "durum": "bekliyor",
+      "oncelik": 2,
+      "bagimli": [
+        "K2-03"
+      ]
+    },
+    {
+      "id": "K2-06",
+      "baslik": "Tahta: D2–D8 hücre çizimleri ve özel ışık parıltıları",
+      "ajan": "13",
+      "kilometre": "K2",
+      "durum": "bekliyor",
+      "oncelik": 2,
+      "bagimli": [
+        "K2-03"
+      ]
+    },
+    {
+      "id": "K2-07",
+      "baslik": "Bot: yeni kuralları oynayabilsin, 8 dünya raporu",
+      "ajan": "29",
+      "kilometre": "K2",
+      "durum": "bekliyor",
+      "oncelik": 2,
+      "bagimli": [
+        "K2-03"
+      ]
+    },
+    {
+      "id": "K2-08",
+      "baslik": "Dost animasyon süreleri §7 ile eşitlensin",
+      "ajan": "25",
+      "kilometre": "K2",
+      "durum": "bekliyor",
+      "oncelik": 4,
       "bagimli": []
     }
   ]
