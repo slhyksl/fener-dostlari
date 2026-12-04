@@ -6,7 +6,12 @@
   "hayvan": "🐰",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:20:10.411Z",
-  "teslimler": [],
+  "guncelleme": "2026-12-04T17:08:56.690Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:08:56.690Z",
+      "ozet": "tasarim/dostlar.json (64 dost, tr/en, makinece okunur açılma) + tasarim/dunya.md (8 dünya havası, palet, müzik, giriş/bitiş tr/en)"
+    }
+  ],
   "dinleniyor": false
 }

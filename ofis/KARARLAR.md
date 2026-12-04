@@ -12,3 +12,5 @@ Her satır bir karar: tarih — ajan — karar — gerekçe.
 - 2026-12-04 — 01 — Kullanıcının `DEVAM.cmd` başlatıcısı depoya alındı. — Oturumu tek tıkla sürdürmek için.
 - 2026-12-04 — 03 — Çalışma adı "Fener Dostları / Lantern Pals" korunuyor; son ad K5 öncesi kullanıcıya soruldu (SORULAR.md). — Doğrudan çakışma yok, marka veri tabanı elle denetlenecek.
 - 2026-12-04 — 35 — Mağaza beyanında rastgele kimlik + takma ad 'toplanan veri' olarak beyan edilecek; ülke oyuncu seçimiyle; seviye başında reklam yok; 'satın almaları geri yükle' ve 'reklamı bildir' yolu zorunlu. — magaza/uyumluluk/rapor.md
+- 2026-12-04 — 04 — Şemaya isteğe bağlı `verilen` alanı eklenir (çözüm biçiminde; başta yerinde duran, kaldırılamayan parçalar). Dünya 1'in 1–3. seviyeleri ve her yeni kuralın öğretici tahtaları bununla tek çözümlü yapılır. — 5×5 sayısız tahtada tek çözüm pratikte yok (200 000 denemede 0); şartname "önce temel kural, sonra kütük" diyor; verilen parçalar aynı zamanda yaparak öğretmeyi kolaylaştırır.
+- 2026-12-04 — 05 — His süreleri (ışık akışı, tepki, kutlama) için tek doğru kaynak `tasarim/kurallar.md` §7. — STIL.md ile çelişki çıktı.

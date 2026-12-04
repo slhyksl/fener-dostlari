@@ -1,0 +1,533 @@
+{
+  "sema": 1,
+  "surum": "2026-12-04",
+  "aciklama": "Ajan 07 ekonomi tablosu. Para birimi: isik (ışık tanesi). Bütün değerler uzaktan ayar dosyasıyla (uzak/ayar.json) ezilebilir; ezilmezse bu değerler geçerlidir. Ayrıntı: tasarim/ekonomi/ekonomi.md",
+  "baslangic": {
+    "isik": 50,
+    "ipucu": 3,
+    "seriDondurucu": 1
+  },
+  "yildiz": {
+    "kural": "1=bitir, 2=ipucusuz bitir, 3=ipucusuz ve kalp kaybetmeden bitir; birikimli",
+    "dunyaKapisi": {
+      "aciklama": "Dünya k (k>=2) açılır: dünya k-1'in 75. seviyesi bitmiş VE toplam yıldız >= (k-1)*kapiBasina",
+      "kapiBasina": 70
+    },
+    "sonsuzOrmanAcilis": {
+      "dunyaBitmis": 2
+    }
+  },
+  "kazanc": {
+    "seviyeIlk": {
+      "1": 3,
+      "2": 4,
+      "3": 5
+    },
+    "seviyeDunyaEki": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3
+    ],
+    "yildizIyilestirme": "Tekrar oynanan seviyede yalnızca yeni yıldızların farkı ödenir (ör. 1→3 yıldız = 5-3 = +2); yıldız artmazsa seviyeTekrar ödenir",
+    "seviyeTekrar": 1,
+    "seviyeSonuReklamCarpani": 2,
+    "dunyaBitis": 100,
+    "sonsuzOrman": {
+      "1": 2,
+      "2": 3,
+      "3": 4
+    },
+    "gunlukBulmaca": {
+      "kolay": 5,
+      "orta": 10,
+      "zor": 15,
+      "geriyeDonukCarpan": 0.5
+    },
+    "gunlukHediye": 10,
+    "gunlukHediyeReklamEk": 10,
+    "gorev": {
+      "kolay": 5,
+      "orta": 10,
+      "zor": 15,
+      "ucuBirdenEk": 10
+    },
+    "album": {
+      "yeniDost": 10,
+      "sayfaTamam": 100,
+      "tumAlbum": 500
+    },
+    "takvimKupasi": {
+      "bronz": 50,
+      "gumus": 100,
+      "altin": 200
+    },
+    "basarim": "tasarim/etkinlik/basarimlar.json içindeki odul.isik",
+    "festival": "festival.adimlar",
+    "lig": {
+      "Bronz": [
+        30,
+        20,
+        10
+      ],
+      "Gumus": [
+        45,
+        30,
+        15
+      ],
+      "Altin": [
+        60,
+        40,
+        20
+      ],
+      "Elmas": [
+        80,
+        55,
+        30
+      ],
+      "FenerUstasi": [
+        110,
+        75,
+        40
+      ],
+      "aciklama": "[yükselen, kalan, düşen] hafta sonu ödülü"
+    }
+  },
+  "harcama": {
+    "ipucu": 20,
+    "kalp": 30,
+    "seriKurtarma": {
+      "kademeBasina": 15,
+      "aciklama": "fiyat = 15 × kaybedilen serinin kademesi (K1=15 … K5=75); kademe 0 iken önerilmez"
+    },
+    "seriDondurucu": 80,
+    "seriDondurucuEnFazla": 2,
+    "kozmetik": [
+      {
+        "id": "tema-sonbahar",
+        "tur": "tahta-temasi",
+        "isik": 800
+      },
+      {
+        "id": "tema-gece-mavisi",
+        "tur": "tahta-temasi",
+        "isik": 800
+      },
+      {
+        "id": "tema-kiraz-cicegi",
+        "tur": "tahta-temasi",
+        "isik": 1200
+      },
+      {
+        "id": "tema-yildizli-gok",
+        "tur": "tahta-temasi",
+        "isik": 1600
+      },
+      {
+        "id": "isik-gul",
+        "tur": "isik-rengi",
+        "isik": 500
+      },
+      {
+        "id": "isik-nane",
+        "tur": "isik-rengi",
+        "isik": 500
+      },
+      {
+        "id": "isik-gumus",
+        "tur": "isik-rengi",
+        "isik": 900
+      },
+      {
+        "id": "fener-kagit",
+        "tur": "fener-bicimi",
+        "isik": 700
+      },
+      {
+        "id": "fener-cam",
+        "tur": "fener-bicimi",
+        "isik": 1000
+      },
+      {
+        "id": "fener-kabak",
+        "tur": "fener-bicimi",
+        "isik": 1400
+      },
+      {
+        "id": "isik-ay-isigi",
+        "tur": "isik-rengi",
+        "isik": null,
+        "kaynak": "giris-serisi-30"
+      },
+      {
+        "id": "tema-ates-bocegi-gecesi",
+        "tur": "tahta-temasi",
+        "isik": null,
+        "kaynak": "giris-serisi-100"
+      },
+      {
+        "id": "fener-yildiz",
+        "tur": "fener-bicimi",
+        "isik": null,
+        "kaynak": "giris-serisi-365"
+      },
+      {
+        "id": "tema-festival",
+        "tur": "tahta-temasi",
+        "isik": null,
+        "kaynak": "festival-odul-yolu"
+      },
+      {
+        "id": "isik-aurora",
+        "tur": "isik-rengi",
+        "isik": null,
+        "kaynak": "album-tamam"
+      },
+      {
+        "id": "sezon-01-ocak",
+        "tur": "tahta-temasi",
+        "isik": null,
+        "kaynak": "sezon-albumu-01"
+      },
+      {
+        "id": "sezon-02-subat",
+        "tur": "isik-rengi",
+        "isik": null,
+        "kaynak": "sezon-albumu-02"
+      },
+      {
+        "id": "sezon-03-mart",
+        "tur": "fener-bicimi",
+        "isik": null,
+        "kaynak": "sezon-albumu-03"
+      },
+      {
+        "id": "sezon-04-nisan",
+        "tur": "tahta-temasi",
+        "isik": null,
+        "kaynak": "sezon-albumu-04"
+      },
+      {
+        "id": "sezon-05-mayis",
+        "tur": "isik-rengi",
+        "isik": null,
+        "kaynak": "sezon-albumu-05"
+      },
+      {
+        "id": "sezon-06-haziran",
+        "tur": "fener-bicimi",
+        "isik": null,
+        "kaynak": "sezon-albumu-06"
+      },
+      {
+        "id": "sezon-07-temmuz",
+        "tur": "tahta-temasi",
+        "isik": null,
+        "kaynak": "sezon-albumu-07"
+      },
+      {
+        "id": "sezon-08-agustos",
+        "tur": "isik-rengi",
+        "isik": null,
+        "kaynak": "sezon-albumu-08"
+      },
+      {
+        "id": "sezon-09-eylul",
+        "tur": "fener-bicimi",
+        "isik": null,
+        "kaynak": "sezon-albumu-09"
+      },
+      {
+        "id": "sezon-10-ekim",
+        "tur": "tahta-temasi",
+        "isik": null,
+        "kaynak": "sezon-albumu-10"
+      },
+      {
+        "id": "sezon-11-kasim",
+        "tur": "isik-rengi",
+        "isik": null,
+        "kaynak": "sezon-albumu-11"
+      },
+      {
+        "id": "sezon-12-aralik",
+        "tur": "fener-bicimi",
+        "isik": null,
+        "kaynak": "sezon-albumu-12"
+      }
+    ],
+    "yardimEli": {
+      "gundeEnFazla": 1,
+      "kosul": "ipucu stoğu 0 ve ışık < harcama.ipucu",
+      "aciklama": "Oyuncu ipucuna ulaşamıyorsa günde 1 ipucu bedava verilir (tıkanma önleyici; reklam izletmez, sorgusuz)."
+    }
+  },
+  "kusursuzSeri": {
+    "aciklama": "Kalpleri bitirmeden geçilen her yolculuk / Sonsuz Orman seviyesi seriyi 1 artırır. Kalpler bitince +1 kalp alıp (reklam ya da ışık) sürdürülen seviye seriyi bozmaz ama büyütmez. 'Baştan başla' ya da seviyeden çıkış seriyi sıfırlar (kurtarma önerilir). Günlük bulmaca ve etkinlik seviyeleri seriyi etkilemez.",
+    "kademeler": [
+      {
+        "kademe": 1,
+        "esik": 3,
+        "isikCarpani": 1.1,
+        "kalkan": false,
+        "bedavaIpucu": false,
+        "gorunum": null
+      },
+      {
+        "kademe": 2,
+        "esik": 7,
+        "isikCarpani": 1.1,
+        "kalkan": true,
+        "bedavaIpucu": false,
+        "gorunum": null
+      },
+      {
+        "kademe": 3,
+        "esik": 12,
+        "isikCarpani": 1.2,
+        "kalkan": true,
+        "bedavaIpucu": false,
+        "gorunum": "fener-halesi"
+      },
+      {
+        "kademe": 4,
+        "esik": 20,
+        "isikCarpani": 1.2,
+        "kalkan": true,
+        "bedavaIpucu": true,
+        "gorunum": "fener-halesi"
+      },
+      {
+        "kademe": 5,
+        "esik": 30,
+        "isikCarpani": 1.3,
+        "kalkan": true,
+        "bedavaIpucu": true,
+        "gorunum": "altin-hale"
+      }
+    ],
+    "kalkan": "Seviyedeki ilk yanlış hamle kalp götürmez ve kalp kaybı sayılmaz (3 yıldız korunur). Seviye başına 1.",
+    "bedavaIpucu": "Seviye başında 1 ipucu hakkı; kullanılmazsa kaybolur, birikmez. Kullanılırsa normal ipucu gibi 2. yıldızı düşürür.",
+    "kurtarma": {
+      "reklam": true,
+      "isik": "harcama.seriKurtarma",
+      "gundeEnFazla": 3,
+      "zamanBaskisi": false
+    }
+  },
+  "girisSerisi": {
+    "aciklama": "Yerel takvim gününde en az 1 seviye ya da 1 günlük bulmaca bitirmek o günü sayar. 7 günlük döngü tekrar eder. Kaçan bir gün, elde dondurucu varsa kendiliğinden affedilir. Kazanılmış kilometre taşı ödülü geri alınmaz.",
+    "odul": [
+      {
+        "gun": 1,
+        "isik": 5
+      },
+      {
+        "gun": 2,
+        "isik": 8
+      },
+      {
+        "gun": 3,
+        "isik": 10
+      },
+      {
+        "gun": 4,
+        "isik": 12
+      },
+      {
+        "gun": 5,
+        "isik": 15,
+        "ipucu": 1
+      },
+      {
+        "gun": 6,
+        "isik": 20
+      },
+      {
+        "gun": 7,
+        "isik": 40,
+        "seriDondurucu": 1
+      }
+    ],
+    "kilometreTasi": [
+      {
+        "gun": 30,
+        "isik": 100,
+        "kozmetik": "isik-ay-isigi"
+      },
+      {
+        "gun": 100,
+        "isik": 300,
+        "kozmetik": "tema-ates-bocegi-gecesi"
+      },
+      {
+        "gun": 365,
+        "isik": 600,
+        "kozmetik": "fener-yildiz"
+      }
+    ]
+  },
+  "reklam": {
+    "gecis": {
+      "yalnizcaSeviyeBitisindenSonra": true,
+      "ilkOturumdaYok": true,
+      "ilkSeviyeSayisi": 15,
+      "enAzSaniye": 180,
+      "enAzSeviye": 3,
+      "gundeEnFazla": 8,
+      "gunlukBulmacadaYok": true,
+      "etkinlikteYok": true,
+      "seviyeOrtasindaYok": true,
+      "kalpBittiPenceresindeYok": true
+    },
+    "odullu": {
+      "gundeEnFazla": 20,
+      "kullanim": [
+        "ipucu",
+        "kalp",
+        "seriKurtarma",
+        "seviyeSonuIkiKat",
+        "gunlukHediye"
+      ],
+      "seviyeSonuIkiKatGundeEnFazla": 5
+    },
+    "serit": false
+  },
+  "satinAlma": {
+    "kural": "Her paketin içeriği satın almadan önce eksiksiz gösterilir. Rastgele içerik, çark, sandık yok. Fiyat mağazanın kademe tablosundan gelir; burada yalnızca kademe adı vardır.",
+    "paketler": [
+      {
+        "id": "reklamsiz",
+        "fiyatKademesi": "kademe-3",
+        "icerik": {
+          "gecisReklamiKapali": true
+        },
+        "not": "Yalnızca geçiş reklamlarını kaldırır; ödüllü reklamlar her zaman isteğe bağlıdır ve kalır."
+      },
+      {
+        "id": "ipucu-kucuk",
+        "fiyatKademesi": "kademe-1",
+        "icerik": {
+          "ipucu": 10
+        }
+      },
+      {
+        "id": "ipucu-orta",
+        "fiyatKademesi": "kademe-2",
+        "icerik": {
+          "ipucu": 30
+        }
+      },
+      {
+        "id": "ipucu-buyuk",
+        "fiyatKademesi": "kademe-4",
+        "icerik": {
+          "ipucu": 80
+        }
+      },
+      {
+        "id": "tema-paketi-mevsimler",
+        "fiyatKademesi": "kademe-2",
+        "icerik": {
+          "kozmetik": [
+            "tema-sonbahar",
+            "tema-kiraz-cicegi",
+            "isik-gul"
+          ]
+        }
+      },
+      {
+        "id": "fener-paketi-zanaat",
+        "fiyatKademesi": "kademe-2",
+        "icerik": {
+          "kozmetik": [
+            "fener-kagit",
+            "fener-cam",
+            "fener-kabak"
+          ]
+        }
+      },
+      {
+        "id": "destekci",
+        "fiyatKademesi": "kademe-5",
+        "icerik": {
+          "gecisReklamiKapali": true,
+          "ipucu": 30,
+          "kozmetik": [
+            "tema-yildizli-gok",
+            "isik-gumus"
+          ]
+        }
+      }
+    ],
+    "isikSatisi": false,
+    "geriYukleme": true
+  },
+  "festival": {
+    "aciklama": "Ateş Böceği Festivali ödül yolu; ayrıntı tasarim/etkinlik/etkinlik.md §3",
+    "bocek": {
+      "seviye": "yıldız sayısı kadar (1–3)",
+      "gunlukBulmaca": 3,
+      "sonsuzOrman": 2,
+      "aciklama": "Seviye böceği yolculuk ve Sonsuz Orman tekrarlarında da verilir."
+    },
+    "adimlar": [
+      {
+        "esik": 4,
+        "isik": 10
+      },
+      {
+        "esik": 9,
+        "ipucu": 1
+      },
+      {
+        "esik": 15,
+        "isik": 15
+      },
+      {
+        "esik": 22,
+        "seriDondurucu": 1
+      },
+      {
+        "esik": 30,
+        "isik": 20
+      },
+      {
+        "esik": 39,
+        "ipucu": 2
+      },
+      {
+        "esik": 49,
+        "isik": 25
+      },
+      {
+        "esik": 60,
+        "dost": "siradaki-festival-dostu",
+        "yedek": {
+          "isik": 60
+        }
+      },
+      {
+        "esik": 72,
+        "isik": 30
+      },
+      {
+        "esik": 85,
+        "kozmetik": "tema-festival",
+        "yedek": {
+          "isik": 40
+        }
+      }
+    ],
+    "sure": "Cuma 00:00 UTC – Pazartesi 00:00 UTC (72 saat), her hafta"
+  },
+  "sezonAlbumu": {
+    "aciklama": "Ayrıntı tasarim/etkinlik/etkinlik.md §4",
+    "pulIsik": 10,
+    "tamamIsik": 100
+  }
+}

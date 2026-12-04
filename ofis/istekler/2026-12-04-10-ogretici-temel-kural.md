@@ -22,3 +22,7 @@ kademe 1 tahtaya geri düşer ve uyarı yazar. Yani sayılı kütük oyuncuya se
 3. Öğretici seviyeler 5×5 yerine çok küçük tahta (ör. 3×3, 4×4) — şema 5–10 sınırı değişir; küçük tahtada tek çözüm olasılığı henüz ölçülmedi.
 
 Karar `tasarim/egri/egri.json` ve gerekirse SEMA.md'ye yazıldığında üretici buna göre ayarlanır.
+
+## Karar: seçenek 2, uygulandı
+
+Ajan 04 kararı (KARARLAR.md): SEMA `verilen` alanı. Çözücüler verilenleri baştan açık sayıyor; üretecin öğretici kipi d1-001…003 seviyelerini sayısız tahtada, kalan hamle 1–2 / 2–3 / 3–4 olacak şekilde üretiyor; `seviye:dogrula` verilenleri denetliyor. Sayılı kütük 4. seviyede başlıyor. (Ajan 10/11, 2026-12-04)

@@ -1,0 +1,444 @@
+{
+  "sema": 1,
+  "surum": "2026-12-04",
+  "aciklama": "Ajan 09: günlük görev havuzu. Ödüller ekonomi.json kazanc.gorev (zorluğa göre) + üçü birden ek. Metinlerdeki {adet} yer tutucudur; Ajan 34 dil dosyasına \"gorev.<id>\" anahtarıyla taşır.",
+  "gunluk": {
+    "adet": 3,
+    "dagilim": [
+      "kolay",
+      "orta",
+      "zor"
+    ],
+    "yenilenme": "Oyuncunun yerel gece yarısı (giriş serisiyle aynı gün tanımı).",
+    "secim": "Tohum = yerel tarih (YYYYAAGG) + cihazdaki rastgele kimliğin sayı özeti. Her zorluktan, gerek koşulu sağlanan görevler arasından tohumla 1 tane seçilir; aynı gün aynı kural görevi iki kez seçilmez. Değiştirme/yeniden çekme yok (para ya da reklamla da yok).",
+    "ilerleme": "Görev olayları görev görüldükten sonra değil, gün başından itibaren sayılır. Günlük bulmaca ve Sonsuz Orman seviyeleri seviyeBitir/yildizTopla sayımına dahildir; etkinlik böcekleri yalnızca festivalBocek sayar.",
+    "yasakTurler": "Reklam izlemeyi, satın almayı ya da ışık harcamayı isteyen görev yoktur."
+  },
+  "olaylar": {
+    "seviyeBitir": "yolculuk, Sonsuz Orman ya da günlük bulmaca bitişi",
+    "yildizTopla": "yeni kazanılan yıldız (günlük bulmaca: kolay 1, orta 2, zor 3; ipucusuzsa)",
+    "ucYildiz": "3★ bitiş",
+    "ipucusuzBitir": "ipucu kullanılmadan bitiş",
+    "kalpKaybetmedenBitir": "kalp kaybı olmadan bitiş (kalkan dahil)",
+    "gunlukBulmacaBitir": "bugünün bulmacası; zorluk verilmişse o zorluk",
+    "gunlukHatasiz": "0 hata ile günlük bulmaca",
+    "yildizIyilestir": "daha önce bitmiş seviyenin yıldızını artırmak",
+    "yaprakKoy": "not kipinde konan yaprak",
+    "kusursuzSeriUlas": "seri değeri adet değerine ulaşır ya da geçer",
+    "kuralliSeviyeBitir": "seviyenin kurallar listesinde kural varsa",
+    "zirveBitir": "egri.json evresi zirve olan seviye",
+    "sonsuzOrmanBitir": "Sonsuz Orman tahtası",
+    "festivalBocek": "festival süresince toplanan ateş böceği"
+  },
+  "gerekTurleri": {
+    "dunya": "oyuncu bu dünyayı açmış olmalı",
+    "bitmisSeviye": "en az bu kadar seviye bitmiş olmalı",
+    "sonsuzOrman": "Sonsuz Orman açık",
+    "festivalAcik": "festival şu anda sürüyor"
+  },
+  "gorevler": [
+    {
+      "id": "g-seviye-3",
+      "zorluk": "kolay",
+      "metin": {
+        "tr": "{adet} seviye bitir",
+        "en": "Finish {adet} levels"
+      },
+      "hedef": {
+        "olay": "seviyeBitir",
+        "adet": 3
+      }
+    },
+    {
+      "id": "g-seviye-6",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "{adet} seviye bitir",
+        "en": "Finish {adet} levels"
+      },
+      "hedef": {
+        "olay": "seviyeBitir",
+        "adet": 6
+      }
+    },
+    {
+      "id": "g-seviye-10",
+      "zorluk": "zor",
+      "metin": {
+        "tr": "{adet} seviye bitir",
+        "en": "Finish {adet} levels"
+      },
+      "hedef": {
+        "olay": "seviyeBitir",
+        "adet": 10
+      }
+    },
+    {
+      "id": "g-yildiz-6",
+      "zorluk": "kolay",
+      "metin": {
+        "tr": "{adet} yıldız topla",
+        "en": "Collect {adet} stars"
+      },
+      "hedef": {
+        "olay": "yildizTopla",
+        "adet": 6
+      }
+    },
+    {
+      "id": "g-yildiz-15",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "{adet} yıldız topla",
+        "en": "Collect {adet} stars"
+      },
+      "hedef": {
+        "olay": "yildizTopla",
+        "adet": 15
+      }
+    },
+    {
+      "id": "g-yildiz-30",
+      "zorluk": "zor",
+      "metin": {
+        "tr": "{adet} yıldız topla",
+        "en": "Collect {adet} stars"
+      },
+      "hedef": {
+        "olay": "yildizTopla",
+        "adet": 30
+      }
+    },
+    {
+      "id": "g-uc-yildiz-2",
+      "zorluk": "kolay",
+      "metin": {
+        "tr": "{adet} seviyeyi 3 yıldızla bitir",
+        "en": "Finish {adet} levels with 3 stars"
+      },
+      "hedef": {
+        "olay": "ucYildiz",
+        "adet": 2
+      }
+    },
+    {
+      "id": "g-uc-yildiz-5",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "{adet} seviyeyi 3 yıldızla bitir",
+        "en": "Finish {adet} levels with 3 stars"
+      },
+      "hedef": {
+        "olay": "ucYildiz",
+        "adet": 5
+      }
+    },
+    {
+      "id": "g-ipucusuz-4",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "{adet} seviyeyi ipucu kullanmadan bitir",
+        "en": "Finish {adet} levels without hints"
+      },
+      "hedef": {
+        "olay": "ipucusuzBitir",
+        "adet": 4
+      }
+    },
+    {
+      "id": "g-kalpsiz-3",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "{adet} seviyeyi hiç kalp kaybetmeden bitir",
+        "en": "Finish {adet} levels without losing a heart"
+      },
+      "hedef": {
+        "olay": "kalpKaybetmedenBitir",
+        "adet": 3
+      }
+    },
+    {
+      "id": "g-gunluk-1",
+      "zorluk": "kolay",
+      "metin": {
+        "tr": "Bugünün bir günlük bulmacasını çöz",
+        "en": "Solve one of today's daily puzzles"
+      },
+      "hedef": {
+        "olay": "gunlukBulmacaBitir",
+        "adet": 1
+      }
+    },
+    {
+      "id": "g-gunluk-orta",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "Bugünün Orta bulmacasını çöz",
+        "en": "Solve today's Medium puzzle"
+      },
+      "hedef": {
+        "olay": "gunlukBulmacaBitir",
+        "adet": 1,
+        "zorluk": "orta"
+      }
+    },
+    {
+      "id": "g-gunluk-zor",
+      "zorluk": "zor",
+      "metin": {
+        "tr": "Bugünün Zor bulmacasını çöz",
+        "en": "Solve today's Hard puzzle"
+      },
+      "hedef": {
+        "olay": "gunlukBulmacaBitir",
+        "adet": 1,
+        "zorluk": "zor"
+      }
+    },
+    {
+      "id": "g-gunluk-hatasiz",
+      "zorluk": "zor",
+      "metin": {
+        "tr": "Bir günlük bulmacayı hatasız çöz",
+        "en": "Solve a daily puzzle with no mistakes"
+      },
+      "hedef": {
+        "olay": "gunlukHatasiz",
+        "adet": 1
+      }
+    },
+    {
+      "id": "g-iyilestir-2",
+      "zorluk": "kolay",
+      "metin": {
+        "tr": "Eski {adet} seviyede yıldızını artır",
+        "en": "Improve your stars on {adet} earlier levels"
+      },
+      "hedef": {
+        "olay": "yildizIyilestir",
+        "adet": 2
+      },
+      "gerek": {
+        "bitmisSeviye": 10
+      }
+    },
+    {
+      "id": "g-yaprak-5",
+      "zorluk": "kolay",
+      "metin": {
+        "tr": "Not kipinde {adet} yaprak koy",
+        "en": "Place {adet} leaves in note mode"
+      },
+      "hedef": {
+        "olay": "yaprakKoy",
+        "adet": 5
+      }
+    },
+    {
+      "id": "g-seri-5",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "Kusursuz Seriyi {adet} seviyeye ulaştır",
+        "en": "Reach a Perfect Streak of {adet}"
+      },
+      "hedef": {
+        "olay": "kusursuzSeriUlas",
+        "adet": 5
+      }
+    },
+    {
+      "id": "g-seri-12",
+      "zorluk": "zor",
+      "metin": {
+        "tr": "Kusursuz Seriyi {adet} seviyeye ulaştır",
+        "en": "Reach a Perfect Streak of {adet}"
+      },
+      "hedef": {
+        "olay": "kusursuzSeriUlas",
+        "adet": 12
+      }
+    },
+    {
+      "id": "g-kutuk-3",
+      "zorluk": "kolay",
+      "metin": {
+        "tr": "Sayılı kütüklü {adet} seviye bitir",
+        "en": "Finish {adet} levels with numbered stumps"
+      },
+      "hedef": {
+        "olay": "kuralliSeviyeBitir",
+        "kural": "kutuk",
+        "adet": 3
+      }
+    },
+    {
+      "id": "g-su-3",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "Su birikintili {adet} seviye bitir",
+        "en": "Finish {adet} levels with puddles"
+      },
+      "hedef": {
+        "olay": "kuralliSeviyeBitir",
+        "kural": "su",
+        "adet": 3
+      },
+      "gerek": {
+        "dunya": 2
+      }
+    },
+    {
+      "id": "g-baykus-3",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "Uyuyan baykuşlu {adet} seviye bitir",
+        "en": "Finish {adet} levels with sleeping owls"
+      },
+      "hedef": {
+        "olay": "kuralliSeviyeBitir",
+        "kural": "baykus",
+        "adet": 3
+      },
+      "gerek": {
+        "dunya": 3
+      }
+    },
+    {
+      "id": "g-ayna-3",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "Ayna kristalli {adet} seviye bitir",
+        "en": "Finish {adet} levels with mirror crystals"
+      },
+      "hedef": {
+        "olay": "kuralliSeviyeBitir",
+        "kural": "ayna",
+        "adet": 3
+      },
+      "gerek": {
+        "dunya": 4
+      }
+    },
+    {
+      "id": "g-mum-3",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "Minik mumlu {adet} seviye bitir",
+        "en": "Finish {adet} levels with little candles"
+      },
+      "hedef": {
+        "olay": "kuralliSeviyeBitir",
+        "kural": "mum",
+        "adet": 3
+      },
+      "gerek": {
+        "dunya": 5
+      }
+    },
+    {
+      "id": "g-cit-3",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "Tek yön çitli {adet} seviye bitir",
+        "en": "Finish {adet} levels with one-way fences"
+      },
+      "hedef": {
+        "olay": "kuralliSeviyeBitir",
+        "kural": "cit",
+        "adet": 3
+      },
+      "gerek": {
+        "dunya": 6
+      }
+    },
+    {
+      "id": "g-kovuk-3",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "İkiz kovuklu {adet} seviye bitir",
+        "en": "Finish {adet} levels with twin hollows"
+      },
+      "hedef": {
+        "olay": "kuralliSeviyeBitir",
+        "kural": "kovuk",
+        "adet": 3
+      },
+      "gerek": {
+        "dunya": 7
+      }
+    },
+    {
+      "id": "g-renk-3",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "Renkli fenerli {adet} seviye bitir",
+        "en": "Finish {adet} levels with colored lanterns"
+      },
+      "hedef": {
+        "olay": "kuralliSeviyeBitir",
+        "kural": "renk",
+        "adet": 3
+      },
+      "gerek": {
+        "dunya": 8
+      }
+    },
+    {
+      "id": "g-zirve-1",
+      "zorluk": "zor",
+      "metin": {
+        "tr": "Bir zirve seviyesini bitir",
+        "en": "Finish a peak level"
+      },
+      "hedef": {
+        "olay": "zirveBitir",
+        "adet": 1
+      }
+    },
+    {
+      "id": "g-sonsuz-3",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "Sonsuz Orman'da {adet} tahta bitir",
+        "en": "Finish {adet} boards in the Endless Forest"
+      },
+      "hedef": {
+        "olay": "sonsuzOrmanBitir",
+        "adet": 3
+      },
+      "gerek": {
+        "sonsuzOrman": true
+      }
+    },
+    {
+      "id": "g-sonsuz-6",
+      "zorluk": "zor",
+      "metin": {
+        "tr": "Sonsuz Orman'da {adet} tahta bitir",
+        "en": "Finish {adet} boards in the Endless Forest"
+      },
+      "hedef": {
+        "olay": "sonsuzOrmanBitir",
+        "adet": 6
+      },
+      "gerek": {
+        "sonsuzOrman": true
+      }
+    },
+    {
+      "id": "g-festival-20",
+      "zorluk": "orta",
+      "metin": {
+        "tr": "Festivalde {adet} ateş böceği topla",
+        "en": "Collect {adet} fireflies in the festival"
+      },
+      "hedef": {
+        "olay": "festivalBocek",
+        "adet": 20
+      },
+      "gerek": {
+        "festivalAcik": true
+      }
+    }
+  ]
+}

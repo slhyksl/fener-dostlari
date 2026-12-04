@@ -6,7 +6,16 @@
   "hayvan": "🦔",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:20:10.404Z",
-  "teslimler": [],
+  "guncelleme": "2026-12-04T17:13:47.437Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:13:47.437Z",
+      "ozet": "kurallar.md v1.1: verilen parçalar, kalp-seri kuralı, renkli fener kodu STIL/palet ile eşitlendi"
+    },
+    {
+      "zaman": "2026-12-04T16:50:54.322Z",
+      "ozet": "tasarim/kurallar.md v1: çekirdek kural, 8 dünya kuralı, birleşim kararları, dokunuş ve his hedefleri"
+    }
+  ],
   "dinleniyor": false
 }

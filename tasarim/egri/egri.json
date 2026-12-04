@@ -1,0 +1,9742 @@
+{
+ "sema": 1,
+ "aciklama": "Ajan 06 eğri planı. Üreteç bu dosyayı okur. kademe=[alt,üst] dahil; kurallar=seviyede en az bir kez kullanılması gereken kurallar (temel her zaman). evre: tanit|pekistir|karistir|zirve|nefes. yeni=true: o bloğun yeni kuralı/kullanımı bu seviyede başlar.",
+ "dunyalar": [
+  {
+   "dunya": 1,
+   "ad": "Ateş Böceği Ormanı",
+   "kademeAraligi": [
+    1,
+    5
+   ],
+   "boyutAraligi": [
+    5,
+    7
+   ],
+   "bloklar": [
+    {
+     "bas": 1,
+     "son": 12,
+     "odak": "Temel kural (1–3), sayılı kütük (4–6)",
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 13,
+     "son": 24,
+     "odak": "Sıfırlı kütük ve dolu kütük (T1)",
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 25,
+     "son": 36,
+     "odak": "Sayısı dolan kütük, yasak komşular (T3)",
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 37,
+     "son": 48,
+     "odak": "Tek aydınlatıcısı kalan kare, uzun koridorlar (T2)",
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 49,
+     "son": 60,
+     "odak": "Köşe ve çift kısıt okuma (T4)",
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 61,
+     "son": 75,
+     "odak": "İlk \"olsaydı ne olurdu\" denemesi (T5), dünya zirvesi",
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ]
+    }
+   ],
+   "seviyeler": [
+    {
+     "no": 1,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 2,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 3,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 4,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 5,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 6,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 7,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 8,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 9,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 10,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 11,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 12,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 13,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 14,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 15,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 16,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 17,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 18,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 19,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 20,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 21,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 22,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 23,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 24,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 25,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 26,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 27,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 28,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 29,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 30,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 31,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 32,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 33,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 34,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 35,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 36,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 37,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 38,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 39,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 40,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 41,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 42,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 43,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 44,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 45,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 46,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 47,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 48,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 49,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 50,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 51,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 52,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 53,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 54,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 55,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 56,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 57,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 58,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 59,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 60,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 61,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 62,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 63,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 64,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 65,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 66,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 67,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 68,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 69,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 70,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 71,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 72,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 73,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 74,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 75,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    }
+   ]
+  },
+  {
+   "dunya": 2,
+   "ad": "Nilüfer Gölü",
+   "kademeAraligi": [
+    2,
+    6
+   ],
+   "boyutAraligi": [
+    5,
+    8
+   ],
+   "bloklar": [
+    {
+     "bas": 1,
+     "son": 12,
+     "odak": "Su birikintisi: fener konmaz, ışık geçer",
+     "kurallar": [
+      "temel",
+      "su"
+     ]
+    },
+    {
+     "bas": 13,
+     "son": 24,
+     "odak": "Su da aydınlanmalı: suyu tek yerden görmek",
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 25,
+     "son": 36,
+     "odak": "Su üstünden göz kamaşması (uzak görüş)",
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 37,
+     "son": 48,
+     "odak": "Geniş göl: su öbekleri, uzun hatlar",
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 49,
+     "son": 60,
+     "odak": "Kütük kıyısı: suya komşu sayılı kütükler",
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 61,
+     "son": 75,
+     "odak": "Göl zirvesi",
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ]
+    }
+   ],
+   "seviyeler": [
+    {
+     "no": 1,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "su"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 2,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "su"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 3,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 4,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 5,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 6,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 7,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 8,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 9,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 10,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 11,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 12,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 13,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 14,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 15,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 16,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 17,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 18,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 19,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 20,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 21,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 22,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 23,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 24,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 25,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 26,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 27,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 28,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 29,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 30,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 31,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 32,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 33,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 34,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 35,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 36,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 37,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 38,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 39,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 40,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 41,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 42,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 43,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 44,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 45,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 46,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 47,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 48,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 49,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 50,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 51,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 52,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 53,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 54,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 55,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 56,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 57,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 58,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 59,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 60,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 61,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 62,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 63,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 64,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 65,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 66,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 67,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 68,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 69,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 70,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 71,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 72,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 73,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 74,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 75,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    }
+   ]
+  },
+  {
+   "dunya": 3,
+   "ad": "Baykuş Korusu",
+   "kademeAraligi": [
+    2,
+    7
+   ],
+   "boyutAraligi": [
+    6,
+    8
+   ],
+   "bloklar": [
+    {
+     "bas": 1,
+     "son": 12,
+     "odak": "Uyuyan baykuş: karanlık kalmalı",
+     "kurallar": [
+      "temel",
+      "baykus"
+     ]
+    },
+    {
+     "bas": 13,
+     "son": 24,
+     "odak": "Baykuşu gören yer yasak (eleme)",
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 25,
+     "son": 36,
+     "odak": "Baykuş ve su",
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ]
+    },
+    {
+     "bas": 37,
+     "son": 48,
+     "odak": "Baykuş koridoru: iki baykuş arası hatlar",
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 49,
+     "son": 60,
+     "odak": "Baykuş, su ve kütük birlikte",
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 61,
+     "son": 75,
+     "odak": "Koru zirvesi",
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ]
+    }
+   ],
+   "seviyeler": [
+    {
+     "no": 1,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "baykus"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 2,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      1
+     ],
+     "kurallar": [
+      "temel",
+      "baykus"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 3,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 4,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 5,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 6,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "baykus"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 7,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 8,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 9,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 10,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 11,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 12,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "baykus"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 13,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 14,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 15,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 16,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 17,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 18,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 19,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 20,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 21,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 22,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 23,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk",
+      "su"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 24,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 25,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 26,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 27,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 28,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 29,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 30,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 31,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 32,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 33,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 34,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 35,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 36,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 37,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 38,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 39,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 40,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 41,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 42,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 43,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 44,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 45,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 46,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 47,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk",
+      "su"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 48,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 49,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 50,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 51,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 52,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 53,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 54,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 55,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 56,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 57,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 58,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 59,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 60,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 61,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 62,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 63,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 64,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 65,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      7,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 66,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 67,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 68,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      7,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 69,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      7,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 70,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 71,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      7,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 72,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 73,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 74,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 75,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    }
+   ]
+  },
+  {
+   "dunya": 4,
+   "ad": "Kristal Mağara",
+   "kademeAraligi": [
+    3,
+    7
+   ],
+   "boyutAraligi": [
+    6,
+    9
+   ],
+   "bloklar": [
+    {
+     "bas": 1,
+     "son": 12,
+     "odak": "Ayna kristali: ışık 90° döner",
+     "kurallar": [
+      "temel",
+      "ayna"
+     ]
+    },
+    {
+     "bas": 13,
+     "son": 24,
+     "odak": "Köşeden görme: aynalı göz kamaşması",
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 25,
+     "son": 36,
+     "odak": "Çift yansıma, ayna zincirleri",
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 37,
+     "son": 48,
+     "odak": "Ayna ve su",
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su"
+     ]
+    },
+    {
+     "bas": 49,
+     "son": 60,
+     "odak": "Ayna ve baykuş: yansıyan ışık da uyandırır",
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ]
+    },
+    {
+     "bas": 61,
+     "son": 75,
+     "odak": "Mağara zirvesi",
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su",
+      "kutuk"
+     ]
+    }
+   ],
+   "seviyeler": [
+    {
+     "no": 1,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "ayna"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 2,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "ayna"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 3,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 4,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 5,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 6,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "ayna"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 7,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 8,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 9,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 10,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 11,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 12,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "ayna"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 13,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 14,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 15,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 16,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 17,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 18,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 19,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 20,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 21,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 22,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 23,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk",
+      "baykus"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 24,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 25,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 26,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 27,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 28,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 29,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 30,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 31,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 32,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 33,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 34,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 35,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk",
+      "baykus"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 36,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 37,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 38,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 39,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 40,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 41,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 42,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 43,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 44,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 45,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 46,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 47,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su",
+      "baykus"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 48,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 49,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 50,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 51,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 52,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 53,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 54,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 55,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 56,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 57,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 58,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 59,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 60,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 61,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 62,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 63,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 64,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 65,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 66,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 67,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 68,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 69,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 70,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 71,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 72,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 73,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 74,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 75,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "ayna",
+      "baykus",
+      "su"
+     ],
+     "evre": "nefes"
+    }
+   ]
+  },
+  {
+   "dunya": 5,
+   "ad": "Kar Köyü",
+   "kademeAraligi": [
+    3,
+    8
+   ],
+   "boyutAraligi": [
+    6,
+    9
+   ],
+   "bloklar": [
+    {
+     "bas": 1,
+     "son": 12,
+     "odak": "Minik mum: 2 adım, dokunuşla tür döngüsü",
+     "kurallar": [
+      "temel",
+      "mum"
+     ]
+    },
+    {
+     "bas": 13,
+     "son": 24,
+     "odak": "Mum mu fener mi? Kütük mumu da sayar",
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 25,
+     "son": 36,
+     "odak": "Mum ve su (su adım sayar)",
+     "kurallar": [
+      "temel",
+      "mum",
+      "su"
+     ]
+    },
+    {
+     "bas": 37,
+     "son": 48,
+     "odak": "Baykuşun yanında mum",
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus"
+     ]
+    },
+    {
+     "bas": 49,
+     "son": 60,
+     "odak": "Mum ve ayna (ayna hücresi adım sayar)",
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna"
+     ]
+    },
+    {
+     "bas": 61,
+     "son": 75,
+     "odak": "Köy zirvesi",
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ]
+    }
+   ],
+   "seviyeler": [
+    {
+     "no": 1,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "mum"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 2,
+     "g": 5,
+     "y": 5,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "mum"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 3,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "mum"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 4,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "mum"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 5,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "mum"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 6,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "mum"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 7,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 8,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 9,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "mum"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 10,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 11,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 12,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "mum"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 13,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 14,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 15,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 16,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 17,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 18,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 19,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 20,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 21,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 22,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 23,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk",
+      "su"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 24,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 25,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 26,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 27,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 28,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 29,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 30,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 31,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 32,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 33,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 34,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 35,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 36,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 37,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 38,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 39,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 40,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 41,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 42,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 43,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 44,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 45,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 46,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 47,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus",
+      "su"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 48,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "baykus"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 49,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 50,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 51,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 52,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 53,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 54,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 55,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 56,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 57,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 58,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 59,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "su"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 60,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 61,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 62,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 63,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 64,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 65,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      8,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 66,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 67,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 68,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      8,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 69,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      8,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 70,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 71,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      8,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 72,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 73,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 74,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 75,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "mum",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "nefes"
+    }
+   ]
+  },
+  {
+   "dunya": 6,
+   "ad": "Rüzgârlı Tepe",
+   "kademeAraligi": [
+    3,
+    8
+   ],
+   "boyutAraligi": [
+    7,
+    9
+   ],
+   "bloklar": [
+    {
+     "bas": 1,
+     "son": 12,
+     "odak": "Tek yön çit: ışık yalnızca ok yönünde",
+     "kurallar": [
+      "temel",
+      "cit"
+     ]
+    },
+    {
+     "bas": 13,
+     "son": 24,
+     "odak": "Tek yönlü görüş, iki yönlü çakışma",
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 25,
+     "son": 36,
+     "odak": "Çit ve su",
+     "kurallar": [
+      "temel",
+      "cit",
+      "su"
+     ]
+    },
+    {
+     "bas": 37,
+     "son": 48,
+     "odak": "Çit ve mum",
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum"
+     ]
+    },
+    {
+     "bas": 49,
+     "son": 60,
+     "odak": "Çit ve ayna",
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna"
+     ]
+    },
+    {
+     "bas": 61,
+     "son": 75,
+     "odak": "Tepe zirvesi",
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ]
+    }
+   ],
+   "seviyeler": [
+    {
+     "no": 1,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "cit"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 2,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      1,
+      2
+     ],
+     "kurallar": [
+      "temel",
+      "cit"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 3,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "cit"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 4,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "cit"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 5,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "cit"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 6,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "cit"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 7,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 8,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 9,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "cit"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 10,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 11,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "baykus"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 12,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "cit"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 13,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 14,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 15,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 16,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 17,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 18,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 19,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk",
+      "ayna"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 20,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 21,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 22,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk",
+      "mum"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 23,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk",
+      "su"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 24,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 25,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "su"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 26,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "su"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 27,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 28,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 29,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 30,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 31,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "su",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 32,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "su",
+      "mum"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 33,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 34,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "su",
+      "ayna"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 35,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "su",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 36,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 37,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 38,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 39,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 40,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 41,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 42,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 43,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 44,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum",
+      "ayna"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 45,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 46,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 47,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 48,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "mum"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 49,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 50,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 51,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 52,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 53,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 54,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 55,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 56,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 57,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 58,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 59,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 60,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 61,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 62,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 63,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 64,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 65,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      8,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 66,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 67,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 68,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      8,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 69,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      8,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 70,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 71,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      8,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 72,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 73,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 74,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 75,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "cit",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "nefes"
+    }
+   ]
+  },
+  {
+   "dunya": 7,
+   "ad": "Kovuk Vadisi",
+   "kademeAraligi": [
+    4,
+    9
+   ],
+   "boyutAraligi": [
+    7,
+    10
+   ],
+   "bloklar": [
+    {
+     "bas": 1,
+     "son": 12,
+     "odak": "İkiz kovuk: girdiği yönde eşinden çıkar",
+     "kurallar": [
+      "temel",
+      "kovuk"
+     ]
+    },
+    {
+     "bas": 13,
+     "son": 24,
+     "odak": "Kovuktan görme ve kütük",
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 25,
+     "son": 36,
+     "odak": "Kovuk ve ayna",
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna"
+     ]
+    },
+    {
+     "bas": 37,
+     "son": 48,
+     "odak": "Kovuk ve çit",
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit"
+     ]
+    },
+    {
+     "bas": 49,
+     "son": 60,
+     "odak": "Kovuk ve mum",
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum"
+     ]
+    },
+    {
+     "bas": 61,
+     "son": 75,
+     "odak": "Vadi zirvesi",
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit",
+      "baykus",
+      "kutuk"
+     ]
+    }
+   ],
+   "seviyeler": [
+    {
+     "no": 1,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 2,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 3,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 4,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 5,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 6,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 7,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 8,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 9,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 10,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 11,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 12,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 13,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 14,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 15,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 16,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 17,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 18,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 19,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "kutuk",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 20,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "kutuk",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 21,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 22,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "kutuk",
+      "mum"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 23,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "kutuk",
+      "cit"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 24,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 25,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 26,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 27,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 28,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 29,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 30,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 31,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 32,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 33,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 34,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "mum"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 35,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 36,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 37,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 38,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 39,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 40,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 41,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 42,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 43,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 44,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 45,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 46,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit",
+      "mum"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 47,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 48,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "cit"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 49,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 50,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 51,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 52,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 53,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 54,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 55,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 56,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 57,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 58,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 59,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum",
+      "cit"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 60,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "mum"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 61,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 62,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 63,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 64,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 65,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 66,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 67,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 68,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 69,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 70,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 71,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 72,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 73,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 74,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 75,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "kovuk",
+      "ayna",
+      "cit"
+     ],
+     "evre": "nefes"
+    }
+   ]
+  },
+  {
+   "dunya": 8,
+   "ad": "Kuzey Işıkları Adası",
+   "kademeAraligi": [
+    4,
+    10
+   ],
+   "boyutAraligi": [
+    7,
+    10
+   ],
+   "bloklar": [
+    {
+     "bas": 1,
+     "son": 12,
+     "odak": "İki renk: yalnızca aynı renk çakışır (çiçeksiz)",
+     "kurallar": [
+      "temel",
+      "renk"
+     ],
+     "ayar": {
+      "cicek": false
+     }
+    },
+    {
+     "bas": 13,
+     "son": 24,
+     "odak": "Renkli çiçekler: kendi renginin ışığı",
+     "kurallar": [
+      "temel",
+      "renk",
+      "kutuk"
+     ]
+    },
+    {
+     "bas": 25,
+     "son": 36,
+     "odak": "Renk ve ayna",
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna"
+     ]
+    },
+    {
+     "bas": 37,
+     "son": 48,
+     "odak": "Renk ve kovuk",
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk"
+     ]
+    },
+    {
+     "bas": 49,
+     "son": 60,
+     "odak": "Renk, çit ve su",
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit",
+      "su"
+     ]
+    },
+    {
+     "bas": 61,
+     "son": 75,
+     "odak": "Büyük final",
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk",
+      "baykus",
+      "kutuk"
+     ]
+    }
+   ],
+   "seviyeler": [
+    {
+     "no": 1,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "renk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 2,
+     "g": 6,
+     "y": 6,
+     "kademe": [
+      2,
+      3
+     ],
+     "kurallar": [
+      "temel",
+      "renk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 3,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "renk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 4,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "renk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 5,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "renk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 6,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "renk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 7,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 8,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 9,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "renk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 10,
+     "g": 7,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 11,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 12,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "renk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 13,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kutuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 14,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      3,
+      4
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kutuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 15,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 16,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 17,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 18,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 19,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kutuk",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 20,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kutuk",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 21,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kutuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 22,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kutuk",
+      "cit"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 23,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kutuk",
+      "kovuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 24,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kutuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 25,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 26,
+     "g": 7,
+     "y": 7,
+     "kademe": [
+      4,
+      5
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 27,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 28,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 29,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 30,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 31,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 32,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 33,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 34,
+     "g": 8,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "cit"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 35,
+     "g": 9,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 36,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 37,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 38,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      5,
+      6
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 39,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 40,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 41,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 42,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 43,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 44,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk",
+      "baykus"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 45,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 46,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk",
+      "cit"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 47,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 48,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "kovuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 49,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 50,
+     "g": 8,
+     "y": 8,
+     "kademe": [
+      6,
+      7
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 51,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 52,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 53,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 54,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 55,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 56,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 57,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit",
+      "su"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 58,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit",
+      "su"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 59,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit",
+      "su"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 60,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "cit",
+      "su"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 61,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna"
+     ],
+     "evre": "tanit",
+     "yeni": true
+    },
+    {
+     "no": 62,
+     "g": 9,
+     "y": 9,
+     "kademe": [
+      7,
+      8
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna"
+     ],
+     "evre": "tanit"
+    },
+    {
+     "no": 63,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 64,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 65,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      10,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 66,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 67,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk"
+     ],
+     "evre": "pekistir"
+    },
+    {
+     "no": 68,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      10,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 69,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      10,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 70,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 71,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      10,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "karistir"
+    },
+    {
+     "no": 72,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 73,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk"
+     ],
+     "evre": "nefes"
+    },
+    {
+     "no": 74,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      9,
+      10
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk",
+      "baykus",
+      "kutuk"
+     ],
+     "evre": "zirve"
+    },
+    {
+     "no": 75,
+     "g": 10,
+     "y": 10,
+     "kademe": [
+      8,
+      9
+     ],
+     "kurallar": [
+      "temel",
+      "renk",
+      "ayna",
+      "kovuk"
+     ],
+     "evre": "nefes"
+    }
+   ]
+  }
+ ]
+}

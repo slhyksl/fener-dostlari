@@ -1,0 +1,1463 @@
+{
+  "sema": 1,
+  "surum": "2026-12-04",
+  "aciklama": "Ajan 08: 64 fener dostu. Dost yalnızca görünüştür, güç farkı yoktur. Oyuncu metinleri (ad, tür, kişilik) Ajan 34 tarafından oyun/src/dil/ dosyalarına \"dost.<id>.ad|tur|kisilik\" anahtarlarıyla taşınır; bu dosya kaynaktır.",
+  "acilmaTurleri": {
+    "dunyaGiris": "Dünya {dunya} açıldığında bedava verilir.",
+    "dunyaYildiz": "Dünya {dunya} seviyelerinden toplanan yıldız >= {esik} (dünya başına en fazla 225).",
+    "gunlukBulmaca": "Toplam çözülen günlük bulmaca (her zorluk ayrı sayılır, geriye dönük çözümler dahil) >= {adet}.",
+    "festival": "Ateş Böceği Festivali ödül yolunda 60 böcek adımı (ekonomi.json festival.adimlar, dost: siradaki-festival-dostu). Her festival, sırası (acilma.sira) en küçük olan henüz açılmamış festival dostunu verir; kaçırılan dost sonraki festivalde yeniden sunulur. Hepsi açıksa yedek ödül (60 ışık) verilir."
+  },
+  "aileler": [
+    {
+      "id": "bocek",
+      "dunya": 1,
+      "ad": {
+        "tr": "Böcekler",
+        "en": "Bugs"
+      }
+    },
+    {
+      "id": "gol",
+      "dunya": 2,
+      "ad": {
+        "tr": "Göl Canlıları",
+        "en": "Pond Folk"
+      }
+    },
+    {
+      "id": "kus",
+      "dunya": 3,
+      "ad": {
+        "tr": "Kuşlar",
+        "en": "Birds"
+      }
+    },
+    {
+      "id": "magara",
+      "dunya": 4,
+      "ad": {
+        "tr": "Mağara Canlıları",
+        "en": "Cave Dwellers"
+      }
+    },
+    {
+      "id": "kar",
+      "dunya": 5,
+      "ad": {
+        "tr": "Kar Hayvanları",
+        "en": "Snow Animals"
+      }
+    },
+    {
+      "id": "otlak",
+      "dunya": 6,
+      "ad": {
+        "tr": "Otlak Hayvanları",
+        "en": "Meadow Animals"
+      }
+    },
+    {
+      "id": "kemirgen",
+      "dunya": 7,
+      "ad": {
+        "tr": "Orman Kemirgenleri",
+        "en": "Woodland Rodents"
+      }
+    },
+    {
+      "id": "kutup",
+      "dunya": 8,
+      "ad": {
+        "tr": "Kutup Canlıları",
+        "en": "Polar Pals"
+      }
+    }
+  ],
+  "dostlar": [
+    {
+      "id": "bocek-1",
+      "aile": "bocek",
+      "tur": {
+        "tr": "ateş böceği",
+        "en": "firefly"
+      },
+      "ad": {
+        "tr": "Işıltı",
+        "en": "Glowen"
+      },
+      "kisilik": {
+        "tr": "Ormanın ilk feneri; karanlıktan korkanlara yol gösterir, kendisi biraz utangaçtır.",
+        "en": "The forest's first lantern; guides anyone afraid of the dark, though a little shy herself."
+      },
+      "acilma": {
+        "tur": "dunyaGiris",
+        "dunya": 1
+      },
+      "renk": "#ffd76a"
+    },
+    {
+      "id": "bocek-2",
+      "aile": "bocek",
+      "tur": {
+        "tr": "uğur böceği",
+        "en": "ladybug"
+      },
+      "ad": {
+        "tr": "Benek",
+        "en": "Dottie"
+      },
+      "kisilik": {
+        "tr": "Beneklerini sayarak şans dağıtır; her işe gülümseyerek başlar.",
+        "en": "Counts her spots to hand out luck; starts every task with a smile."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 1,
+        "esik": 30
+      },
+      "renk": "#e8594a"
+    },
+    {
+      "id": "bocek-3",
+      "aile": "bocek",
+      "tur": {
+        "tr": "arı",
+        "en": "bee"
+      },
+      "ad": {
+        "tr": "Vızvız",
+        "en": "Buzzle"
+      },
+      "kisilik": {
+        "tr": "Telaşlı ama düzenli; her çiçeğin yerini ezbere bilir.",
+        "en": "Busy but tidy; knows every flower by heart."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 1,
+        "esik": 70
+      },
+      "renk": "#f2b33d"
+    },
+    {
+      "id": "bocek-4",
+      "aile": "bocek",
+      "tur": {
+        "tr": "kelebek",
+        "en": "butterfly"
+      },
+      "ad": {
+        "tr": "Kanatçık",
+        "en": "Flutterby"
+      },
+      "kisilik": {
+        "tr": "Hayalperest; ışığın renklerini kanatlarında saklar.",
+        "en": "A daydreamer who keeps the colors of light on her wings."
+      },
+      "acilma": {
+        "tur": "gunlukBulmaca",
+        "adet": 3
+      },
+      "renk": "#b48be0"
+    },
+    {
+      "id": "bocek-5",
+      "aile": "bocek",
+      "tur": {
+        "tr": "çekirge",
+        "en": "grasshopper"
+      },
+      "ad": {
+        "tr": "Zıpzıp",
+        "en": "Hopscot"
+      },
+      "kisilik": {
+        "tr": "Yerinde duramaz; en uzun atlayışı her gün yeniden dener.",
+        "en": "Can't sit still; tries for a longer jump every single day."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 1,
+        "esik": 120
+      },
+      "renk": "#8fcf5a"
+    },
+    {
+      "id": "bocek-6",
+      "aile": "bocek",
+      "tur": {
+        "tr": "karınca",
+        "en": "ant"
+      },
+      "ad": {
+        "tr": "Kırıntı",
+        "en": "Crumb"
+      },
+      "kisilik": {
+        "tr": "Sabırlı ve yardımsever; en ağır yükü bile bir planla taşır.",
+        "en": "Patient and helpful; carries even the heaviest load with a plan."
+      },
+      "acilma": {
+        "tur": "festival",
+        "sira": 1
+      },
+      "renk": "#a35b3c"
+    },
+    {
+      "id": "bocek-7",
+      "aile": "bocek",
+      "tur": {
+        "tr": "yusufçuk",
+        "en": "dragonfly"
+      },
+      "ad": {
+        "tr": "Süzgün",
+        "en": "Skimmer"
+      },
+      "kisilik": {
+        "tr": "Hızlı ve meraklı; gölün üstünden ışık çizgileri çizer.",
+        "en": "Quick and curious; draws streaks of light over the pond."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 1,
+        "esik": 170
+      },
+      "renk": "#4fc3c9"
+    },
+    {
+      "id": "bocek-8",
+      "aile": "bocek",
+      "tur": {
+        "tr": "tırtıl",
+        "en": "caterpillar"
+      },
+      "ad": {
+        "tr": "Tombik",
+        "en": "Leafnib"
+      },
+      "kisilik": {
+        "tr": "Uykucu bir gurme; bir gün uçacağını herkese anlatır.",
+        "en": "A sleepy gourmet who tells everyone he'll fly one day."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 1,
+        "esik": 210
+      },
+      "renk": "#9bd65b"
+    },
+    {
+      "id": "gol-1",
+      "aile": "gol",
+      "tur": {
+        "tr": "kurbağa",
+        "en": "frog"
+      },
+      "ad": {
+        "tr": "Vırak",
+        "en": "Croaky"
+      },
+      "kisilik": {
+        "tr": "Şarkıcı; gece konserini nilüfer yaprağında verir.",
+        "en": "A singer who gives night concerts on a lily pad."
+      },
+      "acilma": {
+        "tur": "dunyaGiris",
+        "dunya": 2
+      },
+      "renk": "#5fbf6a"
+    },
+    {
+      "id": "gol-2",
+      "aile": "gol",
+      "tur": {
+        "tr": "ördek yavrusu",
+        "en": "duckling"
+      },
+      "ad": {
+        "tr": "Paytak",
+        "en": "Puddle"
+      },
+      "kisilik": {
+        "tr": "Her su birikintisine atlar, sonra şaşkınca silkelenir.",
+        "en": "Jumps into every puddle, then shakes off in surprise."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 2,
+        "esik": 30
+      },
+      "renk": "#ffe27a"
+    },
+    {
+      "id": "gol-3",
+      "aile": "gol",
+      "tur": {
+        "tr": "su samuru",
+        "en": "otter"
+      },
+      "ad": {
+        "tr": "Kaygan",
+        "en": "Ripple"
+      },
+      "kisilik": {
+        "tr": "Oyunbaz; taşları kaydırıp halkalar yapmaya bayılır.",
+        "en": "Playful; loves skipping stones to make ripples."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 2,
+        "esik": 70
+      },
+      "renk": "#9a6a4f"
+    },
+    {
+      "id": "gol-4",
+      "aile": "gol",
+      "tur": {
+        "tr": "kaplumbağa",
+        "en": "turtle"
+      },
+      "ad": {
+        "tr": "Yavaşça",
+        "en": "Steady"
+      },
+      "kisilik": {
+        "tr": "Acele etmez ama hiç yanılmaz; herkesin danıştığı bilge.",
+        "en": "Never rushes, never errs; the sage everyone asks."
+      },
+      "acilma": {
+        "tur": "gunlukBulmaca",
+        "adet": 7
+      },
+      "renk": "#6f9e5a"
+    },
+    {
+      "id": "gol-5",
+      "aile": "gol",
+      "tur": {
+        "tr": "koi balığı",
+        "en": "koi"
+      },
+      "ad": {
+        "tr": "Pulcuk",
+        "en": "Scalla"
+      },
+      "kisilik": {
+        "tr": "Zarif ve gösterişli; pullarında ay ışığını taşır.",
+        "en": "Graceful and showy; carries moonlight on its scales."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 2,
+        "esik": 120
+      },
+      "renk": "#f28a4b"
+    },
+    {
+      "id": "gol-6",
+      "aile": "gol",
+      "tur": {
+        "tr": "kunduz",
+        "en": "beaver"
+      },
+      "ad": {
+        "tr": "Dişlek",
+        "en": "Dambert"
+      },
+      "kisilik": {
+        "tr": "Usta yapıcı; her soruna bir köprü önerir.",
+        "en": "A master builder who suggests a bridge for every problem."
+      },
+      "acilma": {
+        "tur": "festival",
+        "sira": 2
+      },
+      "renk": "#8a5a3b"
+    },
+    {
+      "id": "gol-7",
+      "aile": "gol",
+      "tur": {
+        "tr": "semender",
+        "en": "newt"
+      },
+      "ad": {
+        "tr": "Islak",
+        "en": "Salby"
+      },
+      "kisilik": {
+        "tr": "Sessiz bir kaşif; taşların altındaki sırları bilir.",
+        "en": "A quiet explorer who knows the secrets under stones."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 2,
+        "esik": 170
+      },
+      "renk": "#e2774a"
+    },
+    {
+      "id": "gol-8",
+      "aile": "gol",
+      "tur": {
+        "tr": "kuğu yavrusu",
+        "en": "cygnet"
+      },
+      "ad": {
+        "tr": "Pamuk",
+        "en": "Downy"
+      },
+      "kisilik": {
+        "tr": "Nazik ve biraz sakar; büyüyünce dans edeceğine inanır.",
+        "en": "Gentle and a bit clumsy; sure she'll dance when she grows up."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 2,
+        "esik": 210
+      },
+      "renk": "#d9dde6"
+    },
+    {
+      "id": "kus-1",
+      "aile": "kus",
+      "tur": {
+        "tr": "baykuş yavrusu",
+        "en": "owlet"
+      },
+      "ad": {
+        "tr": "Gece",
+        "en": "Hootle"
+      },
+      "kisilik": {
+        "tr": "Gündüz uyur, gece her şeyi bilir; uyandırılmaktan hoşlanmaz.",
+        "en": "Sleeps by day, knows everything by night; dislikes being woken."
+      },
+      "acilma": {
+        "tur": "dunyaGiris",
+        "dunya": 3
+      },
+      "renk": "#b08a6a"
+    },
+    {
+      "id": "kus-2",
+      "aile": "kus",
+      "tur": {
+        "tr": "serçe",
+        "en": "sparrow"
+      },
+      "ad": {
+        "tr": "Cıvıl",
+        "en": "Chirpin"
+      },
+      "kisilik": {
+        "tr": "Geveze ve neşeli; ormanın bütün haberlerini taşır.",
+        "en": "Chatty and cheerful; carries all the forest news."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 3,
+        "esik": 30
+      },
+      "renk": "#b9956b"
+    },
+    {
+      "id": "kus-3",
+      "aile": "kus",
+      "tur": {
+        "tr": "kızılgerdan",
+        "en": "robin"
+      },
+      "ad": {
+        "tr": "Kızıl",
+        "en": "Ember"
+      },
+      "kisilik": {
+        "tr": "Sıcakkanlı; soğuk gecelerde herkese şarkıyla moral verir.",
+        "en": "Warm-hearted; cheers everyone with song on cold nights."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 3,
+        "esik": 70
+      },
+      "renk": "#e0703f"
+    },
+    {
+      "id": "kus-4",
+      "aile": "kus",
+      "tur": {
+        "tr": "ağaçkakan",
+        "en": "woodpecker"
+      },
+      "ad": {
+        "tr": "Tıktık",
+        "en": "Tapper"
+      },
+      "kisilik": {
+        "tr": "Ritim tutkunu; her ağacın sesini ayrı tanır.",
+        "en": "A rhythm lover who knows the sound of every tree."
+      },
+      "acilma": {
+        "tur": "gunlukBulmaca",
+        "adet": 12
+      },
+      "renk": "#d6453d"
+    },
+    {
+      "id": "kus-5",
+      "aile": "kus",
+      "tur": {
+        "tr": "alakarga",
+        "en": "jay"
+      },
+      "ad": {
+        "tr": "Alacık",
+        "en": "Jaspen"
+      },
+      "kisilik": {
+        "tr": "Parlak şeyler toplayıcısı; kayıp düğmeleri hep o bulur.",
+        "en": "Collector of shiny things; always finds the lost buttons."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 3,
+        "esik": 120
+      },
+      "renk": "#5b8fd6"
+    },
+    {
+      "id": "kus-6",
+      "aile": "kus",
+      "tur": {
+        "tr": "guguk kuşu",
+        "en": "cuckoo"
+      },
+      "ad": {
+        "tr": "Guguş",
+        "en": "Cuckle"
+      },
+      "kisilik": {
+        "tr": "Dakik ve şakacı; saatleri herkesten iyi tutar.",
+        "en": "Punctual and playful; keeps time better than anyone."
+      },
+      "acilma": {
+        "tur": "festival",
+        "sira": 3
+      },
+      "renk": "#8f9aa8"
+    },
+    {
+      "id": "kus-7",
+      "aile": "kus",
+      "tur": {
+        "tr": "kumru",
+        "en": "turtle dove"
+      },
+      "ad": {
+        "tr": "Yumuş",
+        "en": "Coosie"
+      },
+      "kisilik": {
+        "tr": "Barışçı ve yumuşak sesli; kavgaları tatlıya bağlar.",
+        "en": "Peaceful and soft-voiced; settles every quarrel kindly."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 3,
+        "esik": 170
+      },
+      "renk": "#c9a99a"
+    },
+    {
+      "id": "kus-8",
+      "aile": "kus",
+      "tur": {
+        "tr": "ispinoz",
+        "en": "finch"
+      },
+      "ad": {
+        "tr": "Ötkü",
+        "en": "Finchley"
+      },
+      "kisilik": {
+        "tr": "Meraklı bir besteci; her sabaha yeni bir ezgi yazar.",
+        "en": "A curious composer who writes a new tune each morning."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 3,
+        "esik": 210
+      },
+      "renk": "#e6b84a"
+    },
+    {
+      "id": "magara-1",
+      "aile": "magara",
+      "tur": {
+        "tr": "yarasa",
+        "en": "bat"
+      },
+      "ad": {
+        "tr": "Yankı",
+        "en": "Echo"
+      },
+      "kisilik": {
+        "tr": "Karanlıkta en rahat olan; sesle yol bulmayı öğretir.",
+        "en": "Most at home in the dark; teaches finding the way by sound."
+      },
+      "acilma": {
+        "tur": "dunyaGiris",
+        "dunya": 4
+      },
+      "renk": "#7a6a9e"
+    },
+    {
+      "id": "magara-2",
+      "aile": "magara",
+      "tur": {
+        "tr": "köstebek",
+        "en": "mole"
+      },
+      "ad": {
+        "tr": "Toprak",
+        "en": "Burrow"
+      },
+      "kisilik": {
+        "tr": "Gözlüğünü hep kaybeder ama tünelleri asla.",
+        "en": "Always loses his glasses, never his tunnels."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 4,
+        "esik": 30
+      },
+      "renk": "#5e4a5a"
+    },
+    {
+      "id": "magara-3",
+      "aile": "magara",
+      "tur": {
+        "tr": "porsuk",
+        "en": "badger"
+      },
+      "ad": {
+        "tr": "Alaca",
+        "en": "Brindle"
+      },
+      "kisilik": {
+        "tr": "Huysuz görünür, aslında en cömert komşudur.",
+        "en": "Looks grumpy, but is the most generous neighbor."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 4,
+        "esik": 70
+      },
+      "renk": "#9aa0a8"
+    },
+    {
+      "id": "magara-4",
+      "aile": "magara",
+      "tur": {
+        "tr": "aksolotl",
+        "en": "axolotl"
+      },
+      "ad": {
+        "tr": "Gülümser",
+        "en": "Gilly"
+      },
+      "kisilik": {
+        "tr": "Hep gülümser; kristallerin ışığında parlar.",
+        "en": "Always smiling; glows in the light of the crystals."
+      },
+      "acilma": {
+        "tur": "gunlukBulmaca",
+        "adet": 18
+      },
+      "renk": "#f2a6c0"
+    },
+    {
+      "id": "magara-5",
+      "aile": "magara",
+      "tur": {
+        "tr": "salyangoz",
+        "en": "snail"
+      },
+      "ad": {
+        "tr": "Sarmal",
+        "en": "Swirl"
+      },
+      "kisilik": {
+        "tr": "Evini sırtında taşır, acelesi hiç yoktur.",
+        "en": "Carries her home on her back and is never in a hurry."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 4,
+        "esik": 120
+      },
+      "renk": "#c9a36a"
+    },
+    {
+      "id": "magara-6",
+      "aile": "magara",
+      "tur": {
+        "tr": "örümcek",
+        "en": "spider"
+      },
+      "ad": {
+        "tr": "Dokumacı",
+        "en": "Weaver"
+      },
+      "kisilik": {
+        "tr": "Sakin bir sanatçı; ağlarına çiy damlası işler.",
+        "en": "A calm artist who stitches dewdrops into her webs."
+      },
+      "acilma": {
+        "tur": "festival",
+        "sira": 4
+      },
+      "renk": "#6a5f8c"
+    },
+    {
+      "id": "magara-7",
+      "aile": "magara",
+      "tur": {
+        "tr": "kertenkele",
+        "en": "lizard"
+      },
+      "ad": {
+        "tr": "Çevik",
+        "en": "Dart"
+      },
+      "kisilik": {
+        "tr": "Hızlı ve atak; sıcak taşları herkesten önce bulur.",
+        "en": "Fast and bold; finds the warm stones before anyone."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 4,
+        "esik": 170
+      },
+      "renk": "#62b38a"
+    },
+    {
+      "id": "magara-8",
+      "aile": "magara",
+      "tur": {
+        "tr": "mağara balığı",
+        "en": "cave fish"
+      },
+      "ad": {
+        "tr": "Damla",
+        "en": "Pearl"
+      },
+      "kisilik": {
+        "tr": "Hiç gün ışığı görmemiş; fenerlere hayran.",
+        "en": "Has never seen daylight; adores lanterns."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 4,
+        "esik": 210
+      },
+      "renk": "#e8dfe8"
+    },
+    {
+      "id": "kar-1",
+      "aile": "kar",
+      "tur": {
+        "tr": "kar tavşanı",
+        "en": "snowshoe hare"
+      },
+      "ad": {
+        "tr": "Kartopu",
+        "en": "Flurry"
+      },
+      "kisilik": {
+        "tr": "Karda iz bırakmadan koşar; saklambaçta yenilmez.",
+        "en": "Runs through snow without a trace; unbeatable at hide-and-seek."
+      },
+      "acilma": {
+        "tur": "dunyaGiris",
+        "dunya": 5
+      },
+      "renk": "#eef2f7"
+    },
+    {
+      "id": "kar-2",
+      "aile": "kar",
+      "tur": {
+        "tr": "kar leoparı yavrusu",
+        "en": "snow leopard cub"
+      },
+      "ad": {
+        "tr": "Sis",
+        "en": "Haze"
+      },
+      "kisilik": {
+        "tr": "Ağırbaşlı görünmeye çalışır ama kuyruğuyla oynamadan duramaz.",
+        "en": "Tries to look serious but can't stop playing with its tail."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 5,
+        "esik": 30
+      },
+      "renk": "#c8ccd6"
+    },
+    {
+      "id": "kar-3",
+      "aile": "kar",
+      "tur": {
+        "tr": "geyik yavrusu",
+        "en": "fawn"
+      },
+      "ad": {
+        "tr": "Ladin",
+        "en": "Spruce"
+      },
+      "kisilik": {
+        "tr": "Ürkek ve zarif; karda ilk adımı hep o atar.",
+        "en": "Timid and graceful; always takes the first step in fresh snow."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 5,
+        "esik": 70
+      },
+      "renk": "#c08a5a"
+    },
+    {
+      "id": "kar-4",
+      "aile": "kar",
+      "tur": {
+        "tr": "boz ayı yavrusu",
+        "en": "brown bear cub"
+      },
+      "ad": {
+        "tr": "Tonton",
+        "en": "Bramble"
+      },
+      "kisilik": {
+        "tr": "Kocaman sarılmalar ve bal kokulu bir gülüş.",
+        "en": "Huge hugs and a honey-scented grin."
+      },
+      "acilma": {
+        "tur": "gunlukBulmaca",
+        "adet": 25
+      },
+      "renk": "#8a5f3f"
+    },
+    {
+      "id": "kar-5",
+      "aile": "kar",
+      "tur": {
+        "tr": "kurt yavrusu",
+        "en": "wolf pup"
+      },
+      "ad": {
+        "tr": "Ayaz",
+        "en": "Howlie"
+      },
+      "kisilik": {
+        "tr": "Sadık ve cesur; ay doğunca küçük bir uluma dener.",
+        "en": "Loyal and brave; tries a tiny howl when the moon rises."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 5,
+        "esik": 120
+      },
+      "renk": "#8c96a6"
+    },
+    {
+      "id": "kar-6",
+      "aile": "kar",
+      "tur": {
+        "tr": "vaşak",
+        "en": "lynx"
+      },
+      "ad": {
+        "tr": "Püskül",
+        "en": "Tuft"
+      },
+      "kisilik": {
+        "tr": "Kulak püskülleriyle her fısıltıyı duyar; sır tutmayı bilir.",
+        "en": "Hears every whisper with her ear tufts and keeps secrets well."
+      },
+      "acilma": {
+        "tur": "festival",
+        "sira": 5
+      },
+      "renk": "#c9a26f"
+    },
+    {
+      "id": "kar-7",
+      "aile": "kar",
+      "tur": {
+        "tr": "kar kuşu",
+        "en": "snow bunting"
+      },
+      "ad": {
+        "tr": "Kırağı",
+        "en": "Rime"
+      },
+      "kisilik": {
+        "tr": "Soğukta bile şarkı söyler; kış sabahlarının müjdecisi.",
+        "en": "Sings even in the cold; the herald of winter mornings."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 5,
+        "esik": 170
+      },
+      "renk": "#f0ece2"
+    },
+    {
+      "id": "kar-8",
+      "aile": "kar",
+      "tur": {
+        "tr": "dağ keçisi",
+        "en": "ibex"
+      },
+      "ad": {
+        "tr": "Doruk",
+        "en": "Summit"
+      },
+      "kisilik": {
+        "tr": "Zirve meraklısı; en dik kayaya gülerek tırmanır.",
+        "en": "A peak lover who climbs the steepest rock with a laugh."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 5,
+        "esik": 210
+      },
+      "renk": "#a88a6a"
+    },
+    {
+      "id": "otlak-1",
+      "aile": "otlak",
+      "tur": {
+        "tr": "kuzu",
+        "en": "lamb"
+      },
+      "ad": {
+        "tr": "Yumak",
+        "en": "Woolly"
+      },
+      "kisilik": {
+        "tr": "Yumuşacık ve uysal; rüzgârda bulut taklidi yapar.",
+        "en": "Soft and gentle; pretends to be a cloud in the wind."
+      },
+      "acilma": {
+        "tur": "dunyaGiris",
+        "dunya": 6
+      },
+      "renk": "#f3efe6"
+    },
+    {
+      "id": "otlak-2",
+      "aile": "otlak",
+      "tur": {
+        "tr": "oğlak",
+        "en": "kid goat"
+      },
+      "ad": {
+        "tr": "Meleş",
+        "en": "Nibbler"
+      },
+      "kisilik": {
+        "tr": "İnatçı ve şakacı; her çiti bir kez dener.",
+        "en": "Stubborn and playful; tests every fence at least once."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 6,
+        "esik": 30
+      },
+      "renk": "#d8c3a5"
+    },
+    {
+      "id": "otlak-3",
+      "aile": "otlak",
+      "tur": {
+        "tr": "buzağı",
+        "en": "calf"
+      },
+      "ad": {
+        "tr": "Sütlaç",
+        "en": "Clover"
+      },
+      "kisilik": {
+        "tr": "Sakin bir gözlemci; yonca tarlasında hayal kurar.",
+        "en": "A calm watcher who daydreams in the clover field."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 6,
+        "esik": 70
+      },
+      "renk": "#e9d9c8"
+    },
+    {
+      "id": "otlak-4",
+      "aile": "otlak",
+      "tur": {
+        "tr": "tay",
+        "en": "foal"
+      },
+      "ad": {
+        "tr": "Rüzgâr",
+        "en": "Gale"
+      },
+      "kisilik": {
+        "tr": "Koşmaya doyamaz; tepeden aşağı hep ilk o iner.",
+        "en": "Never tired of running; always first down the hill."
+      },
+      "acilma": {
+        "tur": "gunlukBulmaca",
+        "adet": 35
+      },
+      "renk": "#b9784f"
+    },
+    {
+      "id": "otlak-5",
+      "aile": "otlak",
+      "tur": {
+        "tr": "domuz yavrusu",
+        "en": "piglet"
+      },
+      "ad": {
+        "tr": "Pembiş",
+        "en": "Truffle"
+      },
+      "kisilik": {
+        "tr": "Çamur sever, çiçek koklar; en iyi burun onda.",
+        "en": "Loves mud, sniffs flowers; has the best nose around."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 6,
+        "esik": 120
+      },
+      "renk": "#f2a7a0"
+    },
+    {
+      "id": "otlak-6",
+      "aile": "otlak",
+      "tur": {
+        "tr": "civciv",
+        "en": "chick"
+      },
+      "ad": {
+        "tr": "Cik",
+        "en": "Peep"
+      },
+      "kisilik": {
+        "tr": "Minicik ama sesi kocaman; her şeyi ilk o fark eder.",
+        "en": "Tiny with a huge voice; notices everything first."
+      },
+      "acilma": {
+        "tur": "festival",
+        "sira": 6
+      },
+      "renk": "#ffe066"
+    },
+    {
+      "id": "otlak-7",
+      "aile": "otlak",
+      "tur": {
+        "tr": "sıpa",
+        "en": "donkey foal"
+      },
+      "ad": {
+        "tr": "Uzunkulak",
+        "en": "Longears"
+      },
+      "kisilik": {
+        "tr": "Sabırlı ve şaşırtıcı derecede komik; esprileri geç anlaşılır.",
+        "en": "Patient and surprisingly funny; his jokes land a bit late."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 6,
+        "esik": 170
+      },
+      "renk": "#a69a8f"
+    },
+    {
+      "id": "otlak-8",
+      "aile": "otlak",
+      "tur": {
+        "tr": "tavşan",
+        "en": "rabbit"
+      },
+      "ad": {
+        "tr": "Havuç",
+        "en": "Thistle"
+      },
+      "kisilik": {
+        "tr": "Çevik ve tedbirli; tepenin bütün yollarını bilir.",
+        "en": "Nimble and careful; knows every path on the hill."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 6,
+        "esik": 210
+      },
+      "renk": "#c7b29a"
+    },
+    {
+      "id": "kemirgen-1",
+      "aile": "kemirgen",
+      "tur": {
+        "tr": "çizgili sincap",
+        "en": "chipmunk"
+      },
+      "ad": {
+        "tr": "Çizgi",
+        "en": "Stripes"
+      },
+      "kisilik": {
+        "tr": "Yanakları hep dolu; kış hazırlığına yazdan başlar.",
+        "en": "Cheeks always full; starts winter prep in summer."
+      },
+      "acilma": {
+        "tur": "dunyaGiris",
+        "dunya": 7
+      },
+      "renk": "#c98a4f"
+    },
+    {
+      "id": "kemirgen-2",
+      "aile": "kemirgen",
+      "tur": {
+        "tr": "kızıl sincap",
+        "en": "red squirrel"
+      },
+      "ad": {
+        "tr": "Fındık",
+        "en": "Hazel"
+      },
+      "kisilik": {
+        "tr": "Ağaçtan ağaca uçar gibi atlar; gizli zula ustası.",
+        "en": "Leaps tree to tree; a master of secret stashes."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 7,
+        "esik": 30
+      },
+      "renk": "#d9653b"
+    },
+    {
+      "id": "kemirgen-3",
+      "aile": "kemirgen",
+      "tur": {
+        "tr": "fındık faresi",
+        "en": "dormouse"
+      },
+      "ad": {
+        "tr": "Uykuluk",
+        "en": "Dozy"
+      },
+      "kisilik": {
+        "tr": "Uzun uykuların şampiyonu; uyanınca dünyanın en tatlı esnemesi.",
+        "en": "Champion of long naps; wakes with the sweetest yawn."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 7,
+        "esik": 70
+      },
+      "renk": "#e0a96a"
+    },
+    {
+      "id": "kemirgen-4",
+      "aile": "kemirgen",
+      "tur": {
+        "tr": "hamster",
+        "en": "hamster"
+      },
+      "ad": {
+        "tr": "Yanak",
+        "en": "Cheeks"
+      },
+      "kisilik": {
+        "tr": "Çarkta koşarken plan yapar; planları hep yiyecekle ilgilidir.",
+        "en": "Plans while running on his wheel; every plan involves snacks."
+      },
+      "acilma": {
+        "tur": "gunlukBulmaca",
+        "adet": 45
+      },
+      "renk": "#e8b07a"
+    },
+    {
+      "id": "kemirgen-5",
+      "aile": "kemirgen",
+      "tur": {
+        "tr": "gerbil",
+        "en": "gerbil"
+      },
+      "ad": {
+        "tr": "Kumcu",
+        "en": "Dune"
+      },
+      "kisilik": {
+        "tr": "Tünel mimarı; kovukların kısa yollarını bilir.",
+        "en": "A tunnel architect who knows the shortcuts through hollows."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 7,
+        "esik": 120
+      },
+      "renk": "#d7b98a"
+    },
+    {
+      "id": "kemirgen-6",
+      "aile": "kemirgen",
+      "tur": {
+        "tr": "kobay",
+        "en": "guinea pig"
+      },
+      "ad": {
+        "tr": "Pofuduk",
+        "en": "Fluff"
+      },
+      "kisilik": {
+        "tr": "Sevinince zıplayan sosyal bir kelebek.",
+        "en": "A social butterfly who hops when happy."
+      },
+      "acilma": {
+        "tur": "festival",
+        "sira": 7
+      },
+      "renk": "#c99566"
+    },
+    {
+      "id": "kemirgen-7",
+      "aile": "kemirgen",
+      "tur": {
+        "tr": "uçan sincap",
+        "en": "flying squirrel"
+      },
+      "ad": {
+        "tr": "Planör",
+        "en": "Glider"
+      },
+      "kisilik": {
+        "tr": "Gece süzülür; yıldızlara en yakın kemirgen.",
+        "en": "Glides at night; the rodent closest to the stars."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 7,
+        "esik": 170
+      },
+      "renk": "#9c8fa6"
+    },
+    {
+      "id": "kemirgen-8",
+      "aile": "kemirgen",
+      "tur": {
+        "tr": "dağ sıçanı",
+        "en": "marmot"
+      },
+      "ad": {
+        "tr": "Islık",
+        "en": "Whistle"
+      },
+      "kisilik": {
+        "tr": "Nöbetçi; tehlikeyi bir ıslıkla haber verir.",
+        "en": "The lookout who warns of danger with a whistle."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 7,
+        "esik": 210
+      },
+      "renk": "#a07a55"
+    },
+    {
+      "id": "kutup-1",
+      "aile": "kutup",
+      "tur": {
+        "tr": "penguen",
+        "en": "penguin"
+      },
+      "ad": {
+        "tr": "Frak",
+        "en": "Waddle"
+      },
+      "kisilik": {
+        "tr": "Resmi görünür ama buzda kaymaya bayılır.",
+        "en": "Looks formal but loves sliding on ice."
+      },
+      "acilma": {
+        "tur": "dunyaGiris",
+        "dunya": 8
+      },
+      "renk": "#3a4a66"
+    },
+    {
+      "id": "kutup-2",
+      "aile": "kutup",
+      "tur": {
+        "tr": "fok yavrusu",
+        "en": "seal pup"
+      },
+      "ad": {
+        "tr": "Buzcuk",
+        "en": "Floe"
+      },
+      "kisilik": {
+        "tr": "Kocaman gözlerle her şeye hayret eder.",
+        "en": "Marvels at everything with huge eyes."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 8,
+        "esik": 30
+      },
+      "renk": "#e7ecf2"
+    },
+    {
+      "id": "kutup-3",
+      "aile": "kutup",
+      "tur": {
+        "tr": "kutup tilkisi",
+        "en": "arctic fox"
+      },
+      "ad": {
+        "tr": "Kırçıl",
+        "en": "Sleet"
+      },
+      "kisilik": {
+        "tr": "Kurnaz değil, sadece çok zeki; karda dans eder.",
+        "en": "Not sly, just very clever; dances in the snow."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 8,
+        "esik": 70
+      },
+      "renk": "#f4f6fa"
+    },
+    {
+      "id": "kutup-4",
+      "aile": "kutup",
+      "tur": {
+        "tr": "kutup ayısı yavrusu",
+        "en": "polar bear cub"
+      },
+      "ad": {
+        "tr": "Aybeyaz",
+        "en": "Glacier"
+      },
+      "kisilik": {
+        "tr": "Sakin ve koruyucu; küçükleri sırtında taşır.",
+        "en": "Calm and protective; carries the little ones on his back."
+      },
+      "acilma": {
+        "tur": "gunlukBulmaca",
+        "adet": 60
+      },
+      "renk": "#f1efe8"
+    },
+    {
+      "id": "kutup-5",
+      "aile": "kutup",
+      "tur": {
+        "tr": "mors yavrusu",
+        "en": "walrus calf"
+      },
+      "ad": {
+        "tr": "Bıyık",
+        "en": "Whiskers"
+      },
+      "kisilik": {
+        "tr": "Bıyıklarıyla gurur duyar; hikâye anlatmayı sever.",
+        "en": "Proud of his whiskers; loves telling stories."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 8,
+        "esik": 120
+      },
+      "renk": "#b08f7a"
+    },
+    {
+      "id": "kutup-6",
+      "aile": "kutup",
+      "tur": {
+        "tr": "deniz papağanı",
+        "en": "puffin"
+      },
+      "ad": {
+        "tr": "Gaga",
+        "en": "Pebble"
+      },
+      "kisilik": {
+        "tr": "Renkli gagasıyla adanın neşesi; balık yakalamada usta.",
+        "en": "The island's joy with a colorful beak; a skilled fisher."
+      },
+      "acilma": {
+        "tur": "festival",
+        "sira": 8
+      },
+      "renk": "#f0813a"
+    },
+    {
+      "id": "kutup-7",
+      "aile": "kutup",
+      "tur": {
+        "tr": "kar baykuşu",
+        "en": "snowy owl"
+      },
+      "ad": {
+        "tr": "Sessiz",
+        "en": "Hush"
+      },
+      "kisilik": {
+        "tr": "Kuzey ışıklarını izlemeyi sever; az konuşur, çok bilir.",
+        "en": "Loves watching the northern lights; says little, knows much."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 8,
+        "esik": 170
+      },
+      "renk": "#f5f3ea"
+    },
+    {
+      "id": "kutup-8",
+      "aile": "kutup",
+      "tur": {
+        "tr": "ren geyiği yavrusu",
+        "en": "reindeer calf"
+      },
+      "ad": {
+        "tr": "Kuzey",
+        "en": "Nordie"
+      },
+      "kisilik": {
+        "tr": "Boynuzlarında ışık taşır; yolculuğun son rehberi.",
+        "en": "Carries light on its antlers; the journey's final guide."
+      },
+      "acilma": {
+        "tur": "dunyaYildiz",
+        "dunya": 8,
+        "esik": 210
+      },
+      "renk": "#a5785a"
+    }
+  ]
+}

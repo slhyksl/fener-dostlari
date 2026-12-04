@@ -6,7 +6,12 @@
   "hayvan": "🐹",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:20:10.409Z",
-  "teslimler": [],
+  "guncelleme": "2026-12-04T17:05:26.310Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:05:26.310Z",
+      "ozet": "tasarim/ekonomi/ekonomi.md + ekonomi.json v1: 4 tip × reklam var/yok 30 günlük benzetim, tıkanma yok; görev/günlük ödülleri düşürüldü, yardım eli eklendi"
+    }
+  ],
   "dinleniyor": false
 }

@@ -28,6 +28,7 @@ Herkes bu şemayı kullanır. Değişiklik yalnızca Ajan 04 onayıyla ve `surum
 - `kademe` 1–10 zorluk (insan çözücüsünden).
 - `teknikler`: çözüm için kullanılan teknik → kaç kez.
 - `cozum`: `tahta` ile aynı boyutta tek satırlık dize (satırlar art arda); parça yoksa `.`, fener `F`, mum `m`, renkli fener `A` / `B`.
+- İsteğe bağlı `verilen`: `cozum` biçiminde dize; başta tahtada yerinde duran, oyuncunun kaldıramadığı parçalar (öğretici tahtalar). Verilen parçalar çözümün parçasıdır ve çözücüde baştan açık sayılır; `teknikler` ve `kademe` verilenler konmuş hâlde hesaplanır.
 - İsteğe bağlı: `kovuk` eşleşmesi harf ile verilir (aynı harf iki kez = bir çift).
 
 ## Hücre karakterleri

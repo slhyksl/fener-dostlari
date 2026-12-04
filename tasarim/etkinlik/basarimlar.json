@@ -1,0 +1,1223 @@
+{
+  "sema": 1,
+  "surum": "2026-12-04",
+  "aciklama": "Ajan 09: başarımlar. Hiçbiri reklam izlemeyi, satın almayı ya da ışık harcamayı istemez; hepsi kalıcıdır ve geriye dönük sayılır (kayıtta olay geçmişi varsa). Ödüller ekonomiye dahildir (ekonomi.json kazanc.basarim). Metinler Ajan 34 tarafından \"basarim.<id>.ad|aciklama\" anahtarlarına taşınır.",
+  "kategoriler": [
+    "ilerleme",
+    "yildiz",
+    "seri",
+    "gunluk",
+    "album",
+    "sonsuz",
+    "usta",
+    "teknik",
+    "lig",
+    "festival"
+  ],
+  "basarimlar": [
+    {
+      "id": "ilk-fener",
+      "kategori": "ilerleme",
+      "ad": {
+        "tr": "İlk Işık",
+        "en": "First Light"
+      },
+      "aciklama": {
+        "tr": "İlk seviyeni bitir.",
+        "en": "Finish your first level."
+      },
+      "kosul": {
+        "olay": "seviyeBitir",
+        "adet": 1
+      },
+      "odul": {
+        "isik": 10
+      }
+    },
+    {
+      "id": "dunya-1",
+      "kategori": "ilerleme",
+      "ad": {
+        "tr": "Ateş Böceği Ormanı Aydınlandı",
+        "en": "Firefly Forest Alight"
+      },
+      "aciklama": {
+        "tr": "Ateş Böceği Ormanı'nın 75 seviyesini bitir.",
+        "en": "Finish all 75 levels of Firefly Forest."
+      },
+      "kosul": {
+        "olay": "dunyaBitir",
+        "dunya": 1
+      },
+      "odul": {
+        "isik": 50
+      }
+    },
+    {
+      "id": "dunya-2",
+      "kategori": "ilerleme",
+      "ad": {
+        "tr": "Nilüfer Gölü Aydınlandı",
+        "en": "Lily Pond Alight"
+      },
+      "aciklama": {
+        "tr": "Nilüfer Gölü'nün 75 seviyesini bitir.",
+        "en": "Finish all 75 levels of Lily Pond."
+      },
+      "kosul": {
+        "olay": "dunyaBitir",
+        "dunya": 2
+      },
+      "odul": {
+        "isik": 60
+      }
+    },
+    {
+      "id": "dunya-3",
+      "kategori": "ilerleme",
+      "ad": {
+        "tr": "Baykuş Korusu Aydınlandı",
+        "en": "Owl Grove Alight"
+      },
+      "aciklama": {
+        "tr": "Baykuş Korusu'nun 75 seviyesini bitir.",
+        "en": "Finish all 75 levels of Owl Grove."
+      },
+      "kosul": {
+        "olay": "dunyaBitir",
+        "dunya": 3
+      },
+      "odul": {
+        "isik": 70
+      }
+    },
+    {
+      "id": "dunya-4",
+      "kategori": "ilerleme",
+      "ad": {
+        "tr": "Kristal Mağara Aydınlandı",
+        "en": "Crystal Cave Alight"
+      },
+      "aciklama": {
+        "tr": "Kristal Mağara'nın 75 seviyesini bitir.",
+        "en": "Finish all 75 levels of Crystal Cave."
+      },
+      "kosul": {
+        "olay": "dunyaBitir",
+        "dunya": 4
+      },
+      "odul": {
+        "isik": 80
+      }
+    },
+    {
+      "id": "dunya-5",
+      "kategori": "ilerleme",
+      "ad": {
+        "tr": "Kar Köyü Aydınlandı",
+        "en": "Snow Village Alight"
+      },
+      "aciklama": {
+        "tr": "Kar Köyü'nün 75 seviyesini bitir.",
+        "en": "Finish all 75 levels of Snow Village."
+      },
+      "kosul": {
+        "olay": "dunyaBitir",
+        "dunya": 5
+      },
+      "odul": {
+        "isik": 90
+      }
+    },
+    {
+      "id": "dunya-6",
+      "kategori": "ilerleme",
+      "ad": {
+        "tr": "Rüzgârlı Tepe Aydınlandı",
+        "en": "Windy Hill Alight"
+      },
+      "aciklama": {
+        "tr": "Rüzgârlı Tepe'nin 75 seviyesini bitir.",
+        "en": "Finish all 75 levels of Windy Hill."
+      },
+      "kosul": {
+        "olay": "dunyaBitir",
+        "dunya": 6
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "dunya-7",
+      "kategori": "ilerleme",
+      "ad": {
+        "tr": "Kovuk Vadisi Aydınlandı",
+        "en": "Hollow Valley Alight"
+      },
+      "aciklama": {
+        "tr": "Kovuk Vadisi'nin 75 seviyesini bitir.",
+        "en": "Finish all 75 levels of Hollow Valley."
+      },
+      "kosul": {
+        "olay": "dunyaBitir",
+        "dunya": 7
+      },
+      "odul": {
+        "isik": 110
+      }
+    },
+    {
+      "id": "dunya-8",
+      "kategori": "ilerleme",
+      "ad": {
+        "tr": "Kuzey Işıkları Adası Aydınlandı",
+        "en": "Aurora Isle Alight"
+      },
+      "aciklama": {
+        "tr": "Kuzey Işıkları Adası'nın 75 seviyesini bitir.",
+        "en": "Finish all 75 levels of Aurora Isle."
+      },
+      "kosul": {
+        "olay": "dunyaBitir",
+        "dunya": 8
+      },
+      "odul": {
+        "isik": 120
+      }
+    },
+    {
+      "id": "yildiz-100",
+      "kategori": "yildiz",
+      "ad": {
+        "tr": "100 Yıldız",
+        "en": "100 Stars"
+      },
+      "aciklama": {
+        "tr": "Yolculukta toplam 100 yıldız topla.",
+        "en": "Collect 100 stars on the journey."
+      },
+      "kosul": {
+        "olay": "toplamYildiz",
+        "adet": 100
+      },
+      "odul": {
+        "isik": 20
+      }
+    },
+    {
+      "id": "yildiz-500",
+      "kategori": "yildiz",
+      "ad": {
+        "tr": "500 Yıldız",
+        "en": "500 Stars"
+      },
+      "aciklama": {
+        "tr": "Yolculukta toplam 500 yıldız topla.",
+        "en": "Collect 500 stars on the journey."
+      },
+      "kosul": {
+        "olay": "toplamYildiz",
+        "adet": 500
+      },
+      "odul": {
+        "isik": 50
+      }
+    },
+    {
+      "id": "yildiz-1000",
+      "kategori": "yildiz",
+      "ad": {
+        "tr": "1000 Yıldız",
+        "en": "1000 Stars"
+      },
+      "aciklama": {
+        "tr": "Yolculukta toplam 1000 yıldız topla.",
+        "en": "Collect 1000 stars on the journey."
+      },
+      "kosul": {
+        "olay": "toplamYildiz",
+        "adet": 1000
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "yildiz-1500",
+      "kategori": "yildiz",
+      "ad": {
+        "tr": "1500 Yıldız",
+        "en": "1500 Stars"
+      },
+      "aciklama": {
+        "tr": "Yolculukta toplam 1500 yıldız topla.",
+        "en": "Collect 1500 stars on the journey."
+      },
+      "kosul": {
+        "olay": "toplamYildiz",
+        "adet": 1500
+      },
+      "odul": {
+        "isik": 150
+      }
+    },
+    {
+      "id": "yildiz-1800",
+      "kategori": "yildiz",
+      "ad": {
+        "tr": "1800 Yıldız",
+        "en": "1800 Stars"
+      },
+      "aciklama": {
+        "tr": "Yolculukta toplam 1800 yıldız topla.",
+        "en": "Collect 1800 stars on the journey."
+      },
+      "kosul": {
+        "olay": "toplamYildiz",
+        "adet": 1800
+      },
+      "odul": {
+        "isik": 250
+      }
+    },
+    {
+      "id": "kusursuz-dunya-1",
+      "kategori": "yildiz",
+      "ad": {
+        "tr": "Parlayan Ateş Böceği Ormanı",
+        "en": "Radiant Firefly Forest"
+      },
+      "aciklama": {
+        "tr": "Ateş Böceği Ormanı'nın bütün seviyelerini 3 yıldızla bitir.",
+        "en": "Earn 3 stars on every level of Firefly Forest."
+      },
+      "kosul": {
+        "olay": "dunyaTumUcYildiz",
+        "dunya": 1
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "kusursuz-dunya-2",
+      "kategori": "yildiz",
+      "ad": {
+        "tr": "Parlayan Nilüfer Gölü",
+        "en": "Radiant Lily Pond"
+      },
+      "aciklama": {
+        "tr": "Nilüfer Gölü'nün bütün seviyelerini 3 yıldızla bitir.",
+        "en": "Earn 3 stars on every level of Lily Pond."
+      },
+      "kosul": {
+        "olay": "dunyaTumUcYildiz",
+        "dunya": 2
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "kusursuz-dunya-3",
+      "kategori": "yildiz",
+      "ad": {
+        "tr": "Parlayan Baykuş Korusu",
+        "en": "Radiant Owl Grove"
+      },
+      "aciklama": {
+        "tr": "Baykuş Korusu'nun bütün seviyelerini 3 yıldızla bitir.",
+        "en": "Earn 3 stars on every level of Owl Grove."
+      },
+      "kosul": {
+        "olay": "dunyaTumUcYildiz",
+        "dunya": 3
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "kusursuz-dunya-4",
+      "kategori": "yildiz",
+      "ad": {
+        "tr": "Parlayan Kristal Mağara",
+        "en": "Radiant Crystal Cave"
+      },
+      "aciklama": {
+        "tr": "Kristal Mağara'nın bütün seviyelerini 3 yıldızla bitir.",
+        "en": "Earn 3 stars on every level of Crystal Cave."
+      },
+      "kosul": {
+        "olay": "dunyaTumUcYildiz",
+        "dunya": 4
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "kusursuz-dunya-5",
+      "kategori": "yildiz",
+      "ad": {
+        "tr": "Parlayan Kar Köyü",
+        "en": "Radiant Snow Village"
+      },
+      "aciklama": {
+        "tr": "Kar Köyü'nün bütün seviyelerini 3 yıldızla bitir.",
+        "en": "Earn 3 stars on every level of Snow Village."
+      },
+      "kosul": {
+        "olay": "dunyaTumUcYildiz",
+        "dunya": 5
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "kusursuz-dunya-6",
+      "kategori": "yildiz",
+      "ad": {
+        "tr": "Parlayan Rüzgârlı Tepe",
+        "en": "Radiant Windy Hill"
+      },
+      "aciklama": {
+        "tr": "Rüzgârlı Tepe'nin bütün seviyelerini 3 yıldızla bitir.",
+        "en": "Earn 3 stars on every level of Windy Hill."
+      },
+      "kosul": {
+        "olay": "dunyaTumUcYildiz",
+        "dunya": 6
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "kusursuz-dunya-7",
+      "kategori": "yildiz",
+      "ad": {
+        "tr": "Parlayan Kovuk Vadisi",
+        "en": "Radiant Hollow Valley"
+      },
+      "aciklama": {
+        "tr": "Kovuk Vadisi'nin bütün seviyelerini 3 yıldızla bitir.",
+        "en": "Earn 3 stars on every level of Hollow Valley."
+      },
+      "kosul": {
+        "olay": "dunyaTumUcYildiz",
+        "dunya": 7
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "kusursuz-dunya-8",
+      "kategori": "yildiz",
+      "ad": {
+        "tr": "Parlayan Kuzey Işıkları Adası",
+        "en": "Radiant Aurora Isle"
+      },
+      "aciklama": {
+        "tr": "Kuzey Işıkları Adası'nın bütün seviyelerini 3 yıldızla bitir.",
+        "en": "Earn 3 stars on every level of Aurora Isle."
+      },
+      "kosul": {
+        "olay": "dunyaTumUcYildiz",
+        "dunya": 8
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "seri-kademe-1",
+      "kategori": "seri",
+      "ad": {
+        "tr": "Kusursuz Seri 1",
+        "en": "Perfect Streak 1"
+      },
+      "aciklama": {
+        "tr": "Kusursuz Seride 1. kademeye ulaş.",
+        "en": "Reach tier 1 of the Perfect Streak."
+      },
+      "kosul": {
+        "olay": "kusursuzKademe",
+        "adet": 1
+      },
+      "odul": {
+        "isik": 10
+      }
+    },
+    {
+      "id": "seri-kademe-2",
+      "kategori": "seri",
+      "ad": {
+        "tr": "Kusursuz Seri 2",
+        "en": "Perfect Streak 2"
+      },
+      "aciklama": {
+        "tr": "Kusursuz Seride 2. kademeye ulaş.",
+        "en": "Reach tier 2 of the Perfect Streak."
+      },
+      "kosul": {
+        "olay": "kusursuzKademe",
+        "adet": 2
+      },
+      "odul": {
+        "isik": 15
+      }
+    },
+    {
+      "id": "seri-kademe-3",
+      "kategori": "seri",
+      "ad": {
+        "tr": "Kusursuz Seri 3",
+        "en": "Perfect Streak 3"
+      },
+      "aciklama": {
+        "tr": "Kusursuz Seride 3. kademeye ulaş.",
+        "en": "Reach tier 3 of the Perfect Streak."
+      },
+      "kosul": {
+        "olay": "kusursuzKademe",
+        "adet": 3
+      },
+      "odul": {
+        "isik": 25
+      }
+    },
+    {
+      "id": "seri-kademe-4",
+      "kategori": "seri",
+      "ad": {
+        "tr": "Kusursuz Seri 4",
+        "en": "Perfect Streak 4"
+      },
+      "aciklama": {
+        "tr": "Kusursuz Seride 4. kademeye ulaş.",
+        "en": "Reach tier 4 of the Perfect Streak."
+      },
+      "kosul": {
+        "olay": "kusursuzKademe",
+        "adet": 4
+      },
+      "odul": {
+        "isik": 40
+      }
+    },
+    {
+      "id": "seri-kademe-5",
+      "kategori": "seri",
+      "ad": {
+        "tr": "Kusursuz Seri 5",
+        "en": "Perfect Streak 5"
+      },
+      "aciklama": {
+        "tr": "Kusursuz Seride 5. kademeye ulaş.",
+        "en": "Reach tier 5 of the Perfect Streak."
+      },
+      "kosul": {
+        "olay": "kusursuzKademe",
+        "adet": 5
+      },
+      "odul": {
+        "isik": 60
+      }
+    },
+    {
+      "id": "giris-7",
+      "kategori": "seri",
+      "ad": {
+        "tr": "7 Gün",
+        "en": "7 Days"
+      },
+      "aciklama": {
+        "tr": "7 gün üst üste oyna.",
+        "en": "Play 7 days in a row."
+      },
+      "kosul": {
+        "olay": "girisSerisi",
+        "adet": 7
+      },
+      "odul": {
+        "isik": 20
+      }
+    },
+    {
+      "id": "giris-30",
+      "kategori": "seri",
+      "ad": {
+        "tr": "30 Gün",
+        "en": "30 Days"
+      },
+      "aciklama": {
+        "tr": "30 gün üst üste oyna.",
+        "en": "Play 30 days in a row."
+      },
+      "kosul": {
+        "olay": "girisSerisi",
+        "adet": 30
+      },
+      "odul": {
+        "isik": 50
+      }
+    },
+    {
+      "id": "giris-100",
+      "kategori": "seri",
+      "ad": {
+        "tr": "100 Gün",
+        "en": "100 Days"
+      },
+      "aciklama": {
+        "tr": "100 gün üst üste oyna.",
+        "en": "Play 100 days in a row."
+      },
+      "kosul": {
+        "olay": "girisSerisi",
+        "adet": 100
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "giris-365",
+      "kategori": "seri",
+      "ad": {
+        "tr": "365 Gün",
+        "en": "365 Days"
+      },
+      "aciklama": {
+        "tr": "365 gün üst üste oyna.",
+        "en": "Play 365 days in a row."
+      },
+      "kosul": {
+        "olay": "girisSerisi",
+        "adet": 365
+      },
+      "odul": {
+        "isik": 300
+      }
+    },
+    {
+      "id": "gunluk-1",
+      "kategori": "gunluk",
+      "ad": {
+        "tr": "Günün Bulmacası",
+        "en": "Puzzle of the Day"
+      },
+      "aciklama": {
+        "tr": "İlk günlük bulmacanı çöz.",
+        "en": "Solve your first daily puzzle."
+      },
+      "kosul": {
+        "olay": "gunlukBulmacaBitir",
+        "adet": 1
+      },
+      "odul": {
+        "isik": 10
+      }
+    },
+    {
+      "id": "gunluk-10",
+      "kategori": "gunluk",
+      "ad": {
+        "tr": "10 Günlük Bulmaca",
+        "en": "10 Daily Puzzles"
+      },
+      "aciklama": {
+        "tr": "Toplam 10 günlük bulmaca çöz.",
+        "en": "Solve 10 daily puzzles in total."
+      },
+      "kosul": {
+        "olay": "gunlukBulmacaBitir",
+        "adet": 10
+      },
+      "odul": {
+        "isik": 20
+      }
+    },
+    {
+      "id": "gunluk-50",
+      "kategori": "gunluk",
+      "ad": {
+        "tr": "50 Günlük Bulmaca",
+        "en": "50 Daily Puzzles"
+      },
+      "aciklama": {
+        "tr": "Toplam 50 günlük bulmaca çöz.",
+        "en": "Solve 50 daily puzzles in total."
+      },
+      "kosul": {
+        "olay": "gunlukBulmacaBitir",
+        "adet": 50
+      },
+      "odul": {
+        "isik": 50
+      }
+    },
+    {
+      "id": "gunluk-100",
+      "kategori": "gunluk",
+      "ad": {
+        "tr": "100 Günlük Bulmaca",
+        "en": "100 Daily Puzzles"
+      },
+      "aciklama": {
+        "tr": "Toplam 100 günlük bulmaca çöz.",
+        "en": "Solve 100 daily puzzles in total."
+      },
+      "kosul": {
+        "olay": "gunlukBulmacaBitir",
+        "adet": 100
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "gunluk-365",
+      "kategori": "gunluk",
+      "ad": {
+        "tr": "365 Günlük Bulmaca",
+        "en": "365 Daily Puzzles"
+      },
+      "aciklama": {
+        "tr": "Toplam 365 günlük bulmaca çöz.",
+        "en": "Solve 365 daily puzzles in total."
+      },
+      "kosul": {
+        "olay": "gunlukBulmacaBitir",
+        "adet": 365
+      },
+      "odul": {
+        "isik": 300
+      }
+    },
+    {
+      "id": "gunluk-hatasiz-zor",
+      "kategori": "gunluk",
+      "ad": {
+        "tr": "Kusursuz Zor",
+        "en": "Flawless Hard"
+      },
+      "aciklama": {
+        "tr": "Bir Zor günlük bulmacayı hatasız ve ipucusuz çöz.",
+        "en": "Solve a Hard daily puzzle with no mistakes and no hints."
+      },
+      "kosul": {
+        "olay": "gunlukHatasiz",
+        "zorluk": "zor",
+        "ipucusuz": true,
+        "adet": 1
+      },
+      "odul": {
+        "isik": 50
+      }
+    },
+    {
+      "id": "gunluk-hizli-kolay",
+      "kategori": "gunluk",
+      "ad": {
+        "tr": "Şimşek",
+        "en": "Lightning"
+      },
+      "aciklama": {
+        "tr": "Bir Kolay günlük bulmacayı 60 saniyenin altında çöz.",
+        "en": "Solve an Easy daily puzzle in under 60 seconds."
+      },
+      "kosul": {
+        "olay": "gunlukSure",
+        "zorluk": "kolay",
+        "enFazlaSaniye": 60,
+        "adet": 1
+      },
+      "odul": {
+        "isik": 30
+      }
+    },
+    {
+      "id": "gunluk-ucu-bir-gun",
+      "kategori": "gunluk",
+      "ad": {
+        "tr": "Üçlü Gün",
+        "en": "Triple Day"
+      },
+      "aciklama": {
+        "tr": "Aynı gün üç günlük bulmacanın üçünü de çöz.",
+        "en": "Solve all three daily puzzles on the same day."
+      },
+      "kosul": {
+        "olay": "gunlukUcuBirden",
+        "adet": 1
+      },
+      "odul": {
+        "isik": 20
+      }
+    },
+    {
+      "id": "takvim-bronz",
+      "kategori": "gunluk",
+      "ad": {
+        "tr": "Bronz Ay",
+        "en": "Bronze Month"
+      },
+      "aciklama": {
+        "tr": "Bir ayın takviminde bronz kupayı kazan.",
+        "en": "Win the bronze cup for a calendar month."
+      },
+      "kosul": {
+        "olay": "takvimKupasi",
+        "kupa": "bronz",
+        "adet": 1
+      },
+      "odul": {
+        "isik": 30
+      }
+    },
+    {
+      "id": "takvim-gumus",
+      "kategori": "gunluk",
+      "ad": {
+        "tr": "Gümüş Ay",
+        "en": "Silver Month"
+      },
+      "aciklama": {
+        "tr": "Bir ayın takviminde gümüş kupayı kazan.",
+        "en": "Win the silver cup for a calendar month."
+      },
+      "kosul": {
+        "olay": "takvimKupasi",
+        "kupa": "gumus",
+        "adet": 1
+      },
+      "odul": {
+        "isik": 50
+      }
+    },
+    {
+      "id": "takvim-altin",
+      "kategori": "gunluk",
+      "ad": {
+        "tr": "Altın Ay",
+        "en": "Gold Month"
+      },
+      "aciklama": {
+        "tr": "Bir ayın takviminde altın kupayı kazan.",
+        "en": "Win the gold cup for a calendar month."
+      },
+      "kosul": {
+        "olay": "takvimKupasi",
+        "kupa": "altin",
+        "adet": 1
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "album-1",
+      "kategori": "album",
+      "ad": {
+        "tr": "İlk Dost",
+        "en": "First Pal"
+      },
+      "aciklama": {
+        "tr": "Albüme ilk dostunu ekle.",
+        "en": "Add your first pal to the album."
+      },
+      "kosul": {
+        "olay": "albumDost",
+        "adet": 1
+      },
+      "odul": {
+        "isik": 10
+      }
+    },
+    {
+      "id": "album-16",
+      "kategori": "album",
+      "ad": {
+        "tr": "16 Dost",
+        "en": "16 Pals"
+      },
+      "aciklama": {
+        "tr": "Albümde 16 dost topla.",
+        "en": "Collect 16 pals in the album."
+      },
+      "kosul": {
+        "olay": "albumDost",
+        "adet": 16
+      },
+      "odul": {
+        "isik": 50
+      }
+    },
+    {
+      "id": "album-32",
+      "kategori": "album",
+      "ad": {
+        "tr": "32 Dost",
+        "en": "32 Pals"
+      },
+      "aciklama": {
+        "tr": "Albümde 32 dost topla.",
+        "en": "Collect 32 pals in the album."
+      },
+      "kosul": {
+        "olay": "albumDost",
+        "adet": 32
+      },
+      "odul": {
+        "isik": 100
+      }
+    },
+    {
+      "id": "album-64",
+      "kategori": "album",
+      "ad": {
+        "tr": "Bütün Dostlar",
+        "en": "All the Pals"
+      },
+      "aciklama": {
+        "tr": "Albümde 64 dost topla.",
+        "en": "Collect 64 pals in the album."
+      },
+      "kosul": {
+        "olay": "albumDost",
+        "adet": 64
+      },
+      "odul": {
+        "isik": 300
+      }
+    },
+    {
+      "id": "album-sayfa",
+      "kategori": "album",
+      "ad": {
+        "tr": "Tam Sayfa",
+        "en": "Full Page"
+      },
+      "aciklama": {
+        "tr": "Albümde bir aile sayfasını tamamla.",
+        "en": "Complete a family page in the album."
+      },
+      "kosul": {
+        "olay": "albumSayfa",
+        "adet": 1
+      },
+      "odul": {
+        "isik": 30
+      }
+    },
+    {
+      "id": "dost-sec",
+      "kategori": "album",
+      "ad": {
+        "tr": "Yeni Taşıyıcı",
+        "en": "New Bearer"
+      },
+      "aciklama": {
+        "tr": "Tahtada feneri taşıyacak dostu değiştir.",
+        "en": "Change the pal who carries your lantern."
+      },
+      "kosul": {
+        "olay": "dostSec",
+        "adet": 1
+      },
+      "odul": {
+        "isik": 10
+      }
+    },
+    {
+      "id": "sonsuz-10",
+      "kategori": "sonsuz",
+      "ad": {
+        "tr": "Sonsuz Orman 10",
+        "en": "Endless Forest 10"
+      },
+      "aciklama": {
+        "tr": "Sonsuz Orman'da 10 tahta bitir.",
+        "en": "Finish 10 boards in the Endless Forest."
+      },
+      "kosul": {
+        "olay": "sonsuzOrmanBitir",
+        "adet": 10
+      },
+      "odul": {
+        "isik": 20
+      }
+    },
+    {
+      "id": "sonsuz-100",
+      "kategori": "sonsuz",
+      "ad": {
+        "tr": "Sonsuz Orman 100",
+        "en": "Endless Forest 100"
+      },
+      "aciklama": {
+        "tr": "Sonsuz Orman'da 100 tahta bitir.",
+        "en": "Finish 100 boards in the Endless Forest."
+      },
+      "kosul": {
+        "olay": "sonsuzOrmanBitir",
+        "adet": 100
+      },
+      "odul": {
+        "isik": 60
+      }
+    },
+    {
+      "id": "sonsuz-500",
+      "kategori": "sonsuz",
+      "ad": {
+        "tr": "Sonsuz Orman 500",
+        "en": "Endless Forest 500"
+      },
+      "aciklama": {
+        "tr": "Sonsuz Orman'da 500 tahta bitir.",
+        "en": "Finish 500 boards in the Endless Forest."
+      },
+      "kosul": {
+        "olay": "sonsuzOrmanBitir",
+        "adet": 500
+      },
+      "odul": {
+        "isik": 150
+      }
+    },
+    {
+      "id": "usta-ilk",
+      "kategori": "usta",
+      "ad": {
+        "tr": "Ustanın Gözü",
+        "en": "Master's Eye"
+      },
+      "aciklama": {
+        "tr": "Usta kipinde bir seviyeyi tek denetimde bitir.",
+        "en": "Finish a level in Master mode with a single check."
+      },
+      "kosul": {
+        "olay": "ustaTekDenetim",
+        "adet": 1
+      },
+      "odul": {
+        "isik": 30
+      }
+    },
+    {
+      "id": "usta-25",
+      "kategori": "usta",
+      "ad": {
+        "tr": "Kendi Denetçisi",
+        "en": "Self-Checker"
+      },
+      "aciklama": {
+        "tr": "Usta kipinde 25 seviye bitir.",
+        "en": "Finish 25 levels in Master mode."
+      },
+      "kosul": {
+        "olay": "ustaBitir",
+        "adet": 25
+      },
+      "odul": {
+        "isik": 60
+      }
+    },
+    {
+      "id": "yaprak-100",
+      "kategori": "teknik",
+      "ad": {
+        "tr": "Yaprak Dökümü",
+        "en": "Leaf Fall"
+      },
+      "aciklama": {
+        "tr": "Not kipinde toplam 100 yaprak koy.",
+        "en": "Place 100 leaves in note mode."
+      },
+      "kosul": {
+        "olay": "yaprakKoy",
+        "adet": 100
+      },
+      "odul": {
+        "isik": 20
+      }
+    },
+    {
+      "id": "ipucusuz-50",
+      "kategori": "teknik",
+      "ad": {
+        "tr": "Kendi Yolum",
+        "en": "My Own Way"
+      },
+      "aciklama": {
+        "tr": "Arka arkaya 50 seviyeyi ipucusuz bitir.",
+        "en": "Finish 50 levels in a row without hints."
+      },
+      "kosul": {
+        "olay": "ipucusuzArdisik",
+        "adet": 50
+      },
+      "odul": {
+        "isik": 60
+      }
+    },
+    {
+      "id": "zirve-10",
+      "kategori": "teknik",
+      "ad": {
+        "tr": "Zirveci",
+        "en": "Peak Climber"
+      },
+      "aciklama": {
+        "tr": "10 zirve seviyesi bitir.",
+        "en": "Finish 10 peak levels."
+      },
+      "kosul": {
+        "olay": "zirveBitir",
+        "adet": 10
+      },
+      "odul": {
+        "isik": 40
+      }
+    },
+    {
+      "id": "lig-gumus",
+      "kategori": "lig",
+      "ad": {
+        "tr": "Gümüş Lig",
+        "en": "Silver League"
+      },
+      "aciklama": {
+        "tr": "Haftalık ligde Gümüş ligine yüksel.",
+        "en": "Get promoted to the Silver league."
+      },
+      "kosul": {
+        "olay": "ligeUlas",
+        "lig": "gumus"
+      },
+      "odul": {
+        "isik": 20
+      }
+    },
+    {
+      "id": "lig-altin",
+      "kategori": "lig",
+      "ad": {
+        "tr": "Altın Lig",
+        "en": "Gold League"
+      },
+      "aciklama": {
+        "tr": "Haftalık ligde Altın ligine yüksel.",
+        "en": "Get promoted to the Gold league."
+      },
+      "kosul": {
+        "olay": "ligeUlas",
+        "lig": "altin"
+      },
+      "odul": {
+        "isik": 40
+      }
+    },
+    {
+      "id": "lig-elmas",
+      "kategori": "lig",
+      "ad": {
+        "tr": "Elmas Lig",
+        "en": "Diamond League"
+      },
+      "aciklama": {
+        "tr": "Haftalık ligde Elmas ligine yüksel.",
+        "en": "Get promoted to the Diamond league."
+      },
+      "kosul": {
+        "olay": "ligeUlas",
+        "lig": "elmas"
+      },
+      "odul": {
+        "isik": 70
+      }
+    },
+    {
+      "id": "lig-fener-ustasi",
+      "kategori": "lig",
+      "ad": {
+        "tr": "Fener Ustası Lig",
+        "en": "Lantern Master League"
+      },
+      "aciklama": {
+        "tr": "Haftalık ligde Fener Ustası ligine yüksel.",
+        "en": "Get promoted to the Lantern Master league."
+      },
+      "kosul": {
+        "olay": "ligeUlas",
+        "lig": "fener-ustasi"
+      },
+      "odul": {
+        "isik": 120
+      }
+    },
+    {
+      "id": "festival-1",
+      "kategori": "festival",
+      "ad": {
+        "tr": "Festival Işığı",
+        "en": "Festival Light"
+      },
+      "aciklama": {
+        "tr": "Bir Ateş Böceği Festivalinin ödül yolunu tamamla.",
+        "en": "Complete the reward path of a Firefly Festival."
+      },
+      "kosul": {
+        "olay": "festivalTamam",
+        "adet": 1
+      },
+      "odul": {
+        "isik": 30
+      }
+    },
+    {
+      "id": "festival-5",
+      "kategori": "festival",
+      "ad": {
+        "tr": "Festival Müdavimi",
+        "en": "Festival Regular"
+      },
+      "aciklama": {
+        "tr": "5 Ateş Böceği Festivalinin ödül yolunu tamamla.",
+        "en": "Complete the reward path of 5 Firefly Festivals."
+      },
+      "kosul": {
+        "olay": "festivalTamam",
+        "adet": 5
+      },
+      "odul": {
+        "isik": 80
+      }
+    },
+    {
+      "id": "sezon-1",
+      "kategori": "festival",
+      "ad": {
+        "tr": "Sezon Albümü",
+        "en": "Season Album"
+      },
+      "aciklama": {
+        "tr": "Bir aylık sezon albümünü tamamla.",
+        "en": "Complete a monthly season album."
+      },
+      "kosul": {
+        "olay": "sezonTamam",
+        "adet": 1
+      },
+      "odul": {
+        "isik": 50
+      }
+    }
+  ]
+}

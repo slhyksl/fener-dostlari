@@ -6,7 +6,16 @@
   "hayvan": "🦎",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:20:10.407Z",
-  "teslimler": [],
+  "guncelleme": "2026-12-04T17:04:27.243Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:04:27.243Z",
+      "ozet": "egri v1.1: dünya başlıkları gerçek aralıklarla eşitlendi; denetim 600 seviye 0 ihlal"
+    },
+    {
+      "zaman": "2026-12-04T16:52:58.339Z",
+      "ozet": "tasarim/egri/: genel.md + dunya-1..8.md (600 seviye planı) + egri.json; betik denetimi temiz"
+    }
+  ],
   "dinleniyor": false
 }
