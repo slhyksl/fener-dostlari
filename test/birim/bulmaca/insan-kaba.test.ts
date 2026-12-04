@@ -52,6 +52,8 @@ describe('insan çözücüsü — kaba kuvvet karşılaştırması (B10)', () =>
     const kar = '.......##0123~o/\\<>^v'.split('');
     let cozulen = 0;
     let tekCozumlu = 0;
+    // B2: çok türlü (mum / renkli) tek çözümlü tahtalarda da tahmin yok; hücre düzeyi adımlar gerçekten çalışıyor
+    const cokTurlu = { mum: 0, renkli: 0, hucreAdimi: 0 };
     for (let t = 0; t < 1500; t++) {
       const g = rng.aralik(2, 4);
       const y = rng.aralik(2, 4);
@@ -65,8 +67,11 @@ describe('insan çözücüsü — kaba kuvvet karşılaştırması (B10)', () =>
       const ad = `${tahta.join('/')} ${JSON.stringify(ek)}`;
       if (kaba.length === 1) {
         tekCozumlu++;
+        if (ek.mumlar) cokTurlu.mum++;
+        if (ek.renkli) cokTurlu.renkli++;
         const tek = kaba[0]!;
         for (const a of insan.adimlar) {
+          if (a.ozel?.some((o) => o.tur === 'dolu-tur-belirsiz' || o.tur === 'dolu-renk-belirsiz')) cokTurlu.hucreAdimi++;
           for (const x of a.acilan) expect(tek[x.secenek], `${ad} ${a.teknik} açtı`).toBe(1);
           for (const x of a.kapanan) expect(tek[x.secenek], `${ad} ${a.teknik} kapattı`).toBe(0);
         }
@@ -81,6 +86,46 @@ describe('insan çözücüsü — kaba kuvvet karşılaştırması (B10)', () =>
     // örneklem anlamlı olsun
     expect(tekCozumlu).toBeGreaterThan(80);
     expect(cozulen).toBeGreaterThan(40);
+    expect(cokTurlu.mum + cokTurlu.renkli).toBeGreaterThan(3);
+  });
+
+  it('B2: mumlu ve renkli tek çözümlü tahtalarda hücre düzeyi adımlar tahmin yapmaz, çözümle tutarlı', () => {
+    const rng = rastgeleKur(52);
+    const kar = ['.', '.', '.', '#', '#', '1', '1', '2', '2', '3', '~', 'o', '/', '\\'];
+    const say = { mum: 0, renkli: 0, cozulen: 0, hucreAdimi: 0 };
+    for (let t = 0; t < 20000; t++) {
+      const g = rng.aralik(2, 4);
+      const y = rng.aralik(2, 4);
+      const renkli = t % 2 === 1;
+      const ek = renkli ? { renkli: true } : { mumlar: true };
+      const kume = renkli ? [...kar, 'A', 'B'] : kar;
+      const tahta = Array.from({ length: y }, () => Array.from({ length: g }, () => kume[rng.tam(kume.length)]!).join(''));
+      const km = modelKur(tahta, ek);
+      if (km.hucreSecenek.filter((l) => l.length > 0).length > 8) continue;
+      const kaba = kabaCozumler(km, 2);
+      const insan = insanCoz(km);
+      const ad = `${tahta.join('/')} ${JSON.stringify(ek)}`;
+      if (kaba.length !== 1) {
+        expect(insan.cozuldu, ad).toBe(false);
+        continue;
+      }
+      if (renkli) say.renkli++;
+      else say.mum++;
+      const tek = kaba[0]!;
+      for (const a of insan.adimlar) {
+        if (a.ozel?.some((o) => o.tur === 'dolu-tur-belirsiz' || o.tur === 'dolu-renk-belirsiz')) say.hucreAdimi++;
+        for (const x of a.acilan) expect(tek[x.secenek], `${ad} ${a.teknik} açtı`).toBe(1);
+        for (const x of a.kapanan) expect(tek[x.secenek], `${ad} ${a.teknik} kapattı`).toBe(0);
+      }
+      if (insan.cozuldu) {
+        say.cozulen++;
+        for (let s = 0; s < km.m; s++) expect(insan.durum[s], ad).toBe(tek[s] ? ACIK : KAPALI);
+      }
+    }
+    expect(say.mum).toBeGreaterThan(20);
+    expect(say.renkli).toBeGreaterThan(30);
+    expect(say.hucreAdimi).toBeGreaterThan(2);
+    expect(say.cozulen).toBe(say.mum + say.renkli);
   });
 
   it(`T5 varsayımı yalnızca T1–T3 ile en fazla ${T5_TUR} tur yayar (KARARLAR.md, Ajan 05)`, () => {

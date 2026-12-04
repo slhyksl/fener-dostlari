@@ -21,7 +21,7 @@ Kademe aralığı 1–8 (blok çekirdeği `kademeAraligi` 3–8; tanıt ve nefes
 |---|---|---|---|---|
 | 1 ★ | 5×5 | 1–2 | temel, mum | tanıt |
 | 2 | 5×5 | 1–2 | temel, mum | tanıt |
-| 3 | 6×6 | 3–4 | temel, mum | pekiştir |
+| 3 | 6×6 | 1–3 | temel, mum | pekiştir |
 | 4 | 6×6 | 3–4 | temel, mum | pekiştir |
 | 5 | 6×6 | 3–4 | temel, mum | pekiştir |
 | 6 | 6×6 | 2–3 | temel, mum | nefes |
@@ -45,7 +45,7 @@ Kademe aralığı 1–8 (blok çekirdeği `kademeAraligi` 3–8; tanıt ve nefes
 | 24 | 7×7 | 3–4 | temel, mum, kutuk | nefes |
 | 25 ★ | 6×6 | 3–4 | temel, mum, su | tanıt |
 | 26 | 6×6 | 3–4 | temel, mum, su | tanıt |
-| 27 | 7×7 | 5–6 | temel, mum, su | pekiştir |
+| 27 | 7×7 | 3–5 | temel, mum, su | pekiştir |
 | 28 | 7×7 | 5–6 | temel, mum, su | pekiştir |
 | 29 | 7×7 | 5–6 | temel, mum, su | pekiştir |
 | 30 | 7×7 | 4–5 | temel, mum, su | nefes |
@@ -61,7 +61,7 @@ Kademe aralığı 1–8 (blok çekirdeği `kademeAraligi` 3–8; tanıt ve nefes
 | 40 | 8×8 | 5–6 | temel, mum, baykus | pekiştir |
 | 41 | 8×8 | 5–6 | temel, mum, baykus | pekiştir |
 | 42 | 8×8 | 4–5 | temel, mum, baykus | nefes |
-| 43 | 9×10 | 6–7 | temel, mum, baykus, su | karıştır |
+| 43 | 9×10 | 5–7 | temel, mum, baykus, su | karıştır |
 | 44 | 9×10 | 6–7 | temel, mum, baykus, kutuk | karıştır |
 | 45 | 8×8 | 5–6 | temel, mum, baykus | pekiştir |
 | 46 | 9×10 | 6–7 | temel, mum, baykus | karıştır |
@@ -69,11 +69,11 @@ Kademe aralığı 1–8 (blok çekirdeği `kademeAraligi` 3–8; tanıt ve nefes
 | 48 | 8×8 | 4–5 | temel, mum, baykus | nefes |
 | 49 ★ | 7×7 | 4–5 | temel, mum, ayna | tanıt |
 | 50 | 7×7 | 4–5 | temel, mum, ayna | tanıt |
-| 51 | 8×8 | 6–7 | temel, mum, ayna | pekiştir |
+| 51 | 8×8 | 4–6 | temel, mum, ayna | pekiştir |
 | 52 | 8×8 | 6–7 | temel, mum, ayna | pekiştir |
 | 53 | 8×8 | 6–7 | temel, mum, ayna | pekiştir |
 | 54 | 8×8 | 5–6 | temel, mum, ayna | nefes |
-| 55 | 9×10 | 7–8 | temel, mum, ayna, su | karıştır |
+| 55 | 9×10 | 6–8 | temel, mum, ayna, su | karıştır |
 | 56 | 9×10 | 7–8 | temel, mum, ayna, kutuk | karıştır |
 | 57 | 8×8 | 6–7 | temel, mum, ayna | pekiştir |
 | 58 | 9×10 | 7–8 | temel, mum, ayna, baykus | karıştır |
@@ -81,12 +81,12 @@ Kademe aralığı 1–8 (blok çekirdeği `kademeAraligi` 3–8; tanıt ve nefes
 | 60 | 8×8 | 5–6 | temel, mum, ayna | nefes |
 | 61 ★ | 8×8 | 5–6 | temel, mum, ayna | tanıt |
 | 62 | 8×8 | 5–6 | temel, mum, ayna | tanıt |
-| 63 | 9×9 | 7–8 | temel, mum, ayna, baykus | pekiştir |
-| 64 | 9×9 | 7–8 | temel, mum, ayna, baykus | pekiştir |
+| 63 | 9×9 | 6–8 | temel, mum, ayna, baykus | pekiştir |
+| 64 | 9×9 | 5–6 | temel, mum, ayna, baykus | pekiştir |
 | 65 | 9×10 | 8 | temel, mum, ayna, baykus, kutuk | karıştır |
 | 66 | 9×9 | 6–7 | temel, mum, ayna, baykus | nefes |
 | 67 | 9×9 | 7–8 | temel, mum, ayna, baykus | pekiştir |
-| 68 | 9×10 | 8 | temel, mum, ayna, baykus, kutuk | karıştır |
+| 68 | 9×10 | 6–7 | temel, mum, ayna, baykus, kutuk | karıştır |
 | 69 | 9×10 | 8 | temel, mum, ayna, baykus, kutuk | karıştır |
 | 70 | 9×9 | 6–7 | temel, mum, ayna, baykus | nefes |
 | 71 | 9×10 | 8 | temel, mum, ayna, baykus, kutuk | karıştır |

@@ -4,10 +4,14 @@
   "kisa": "cozucu-muhendisi",
   "oda": "Bulmaca Laboratuvarı",
   "hayvan": "🐜",
-  "durum": "calisiyor",
-  "is": "K2: B2 mum/renk hücre düzeyi, kural özgü gerekçeler, B8 imza",
-  "guncelleme": "2026-12-04T17:38:31.923Z",
+  "durum": "bekliyor",
+  "is": "K2 teslim edildi; Ajan 12 özel gerekçe isteği bekliyor",
+  "guncelleme": "2026-12-04T18:53:51.380Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T18:53:51.380Z",
+      "is": "K2: mum/renkli seviyede hücre düzeyi T1–T4 (B2, \"dolu, tür belirsiz\"); 11 kurala özgü gerekçe Adim.ozel alanında (ozel.ts) + Ajan 12 isteği; kanonik imza verilen/mum/renk kapsar, kimlik/kopya tekrarı bütün paketlerde (B8)"
+    },
     {
       "zaman": "2026-12-04T17:14:20.484Z",
       "is": "verilen desteği: model/kısıt/kesin/insan çözücü verilen parçaları baştan açık sayıyor"

@@ -4,10 +4,14 @@
   "kisa": "uretec-muhendisi",
   "oda": "Bulmaca Laboratuvarı",
   "hayvan": "🕷️",
-  "durum": "calisiyor",
-  "is": "K2: 600 seviye üretim hattı + günlük paketler",
-  "guncelleme": "2026-12-04T17:38:31.923Z",
+  "durum": "bekliyor",
+  "is": "K2 teslim edildi; kalan bot bulguları Ajan 06 isteğinde",
+  "guncelleme": "2026-12-04T18:53:51.380Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T18:53:51.380Z",
+      "is": "K2: 8×75=600 seviye (D2–D8 özel hücreler, her dünyada 2–3 verilenli öğretici, D1 1–30 aynı), seviye düzeyinde paralel üretim 2 dk 05 sn, iki kez aynı; günlük 2026-12…2028-01 (427 gün, 1281 bulmaca, 5 sn, gunluk:uret); seviye:dogrula 1881 seviye 1.6 sn; bot 2 tur: sıçrama 49→38, üç zor 36→17"
+    },
     {
       "zaman": "2026-12-04T17:36:33.844Z",
       "is": "uret.ts kabul ölçütlerini okuyor (kabulUyar), D1 30 seviye yeniden üretildi (1–3 aynı), seviye:dogrula 30/30; ayrıca Ajan 10 rolünde T5 = T1–T3 iki tur, B3/B9/B10"

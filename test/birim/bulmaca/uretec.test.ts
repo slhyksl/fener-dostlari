@@ -3,7 +3,10 @@ import { describe, expect, it } from 'vitest';
 import type { Seviye } from '../../../bulmaca/model.ts';
 import { seviyeDenetle } from '../../../bulmaca/uretec/denetim.ts';
 import { altTohum, rastgeleKur } from '../../../bulmaca/uretec/rastgele.ts';
-import { kabulUyar, kanonikImza, seviyeUret, type KabulOlcutu } from '../../../bulmaca/uretec/uretec.ts';
+import { kabulUyar, kanonikImza, kuralKullanildi, seviyeUret, type KabulOlcutu, type UretecKurallari } from '../../../bulmaca/uretec/uretec.ts';
+import { seviyeInsanCoz } from '../../../bulmaca/cozucu/insan.ts';
+import { kisitModeliKur } from '../../../bulmaca/kisit.ts';
+import { seviyeAyristir } from '../../../bulmaca/model.ts';
 
 describe('rastgele sayı üreteci', () => {
   it('platformdan bağımsız sabit dizi (mulberry32)', () => {
@@ -150,5 +153,91 @@ describe('eğri planı ve Dünya 1 paketi uyumu', () => {
       expect(h[2], l).toBe(`${p.g}×${p.y}`);
       expect(h[3], l).toBe(p.kademe[0] === p.kademe[1] ? `${p.kademe[0]}` : `${p.kademe[0]}–${p.kademe[1]}`);
     });
+  });
+});
+
+describe('K2: 8 dünya paketi eğri planıyla uyumlu', () => {
+  const egri = JSON.parse(readFileSync(new URL('../../../tasarim/egri/egri.json', import.meta.url), 'utf8')) as {
+    dunyalar: { dunya: number; seviyeler: { no: number; g: number; y: number; kademe: [number, number] }[] }[];
+  };
+  for (const d of egri.dunyalar) {
+    it(`Dünya ${d.dunya}: 75 seviye, boyut ve kademe plandaki gibi, md tablosu egri.json ile aynı`, () => {
+      const paket = JSON.parse(readFileSync(new URL(`../../../tasarim/seviyeler/dunya-${d.dunya}.json`, import.meta.url), 'utf8')) as { seviyeler: Seviye[] };
+      expect(paket.seviyeler.length).toBe(75);
+      expect(d.seviyeler.length).toBe(75);
+      paket.seviyeler.forEach((s, i) => {
+        const p = d.seviyeler[i]!;
+        expect(s.id).toBe(`d${d.dunya}-${String(p.no).padStart(3, '0')}`);
+        expect([s.g, s.y], s.id).toEqual([p.g, p.y]);
+        expect(s.kademe, s.id).toBeGreaterThanOrEqual(p.kademe[0]);
+        expect(s.kademe, s.id).toBeLessThanOrEqual(p.kademe[1]);
+      });
+      const md = readFileSync(new URL(`../../../tasarim/egri/dunya-${d.dunya}.md`, import.meta.url), 'utf8');
+      const satirlar = md.split(/\r?\n/).filter((l) => /^\| \d+( ★)? \| \d+×\d+ \|/.test(l));
+      expect(satirlar.length).toBe(75);
+      satirlar.forEach((l, i) => {
+        const h = l.split('|').map((x) => x.trim());
+        const p = d.seviyeler[i]!;
+        expect(h[3], l).toBe(p.kademe[0] === p.kademe[1] ? `${p.kademe[0]}` : `${p.kademe[0]}–${p.kademe[1]}`);
+      });
+    });
+  }
+});
+
+describe('K2: dünya kuralları üreteci (D2–D8)', () => {
+  const say = (s: Seviye, re: RegExp): number => (s.tahta.join('').match(re) ?? []).length;
+  it('özel hücreleri yerleştirir, seviye denetimden geçer ve kural çözüme girer', () => {
+    const durumlar: [UretecKurallari, RegExp][] = [
+      [{ ozel: { su: [2, 3] }, gerekli: ['su'], engelOrani: [0.08, 0.22] }, /~/g],
+      [{ ozel: { baykus: [1, 2] }, gerekli: ['baykus'], engelOrani: [0.08, 0.22] }, /o/g],
+      [{ ozel: { ayna: [2, 3] }, gerekli: ['ayna'], engelOrani: [0.08, 0.22] }, /[/\\]/g],
+      [{ ozel: { cit: [2, 3] }, gerekli: ['cit'], engelOrani: [0.08, 0.22] }, /[<>^v]/g],
+      [{ ozel: { kovuk: [1, 1] }, gerekli: ['kovuk'], engelOrani: [0.08, 0.22] }, /[a-h]/g],
+    ];
+    for (const [k, re] of durumlar) {
+      const s = seviyeUret({ tohum: 11, g: 7, y: 7, hedefKademe: [1, 10], kurallar: k, enFazlaDeneme: 3000, id: 'k2' });
+      expect(s, JSON.stringify(k)).not.toBeNull();
+      expect(seviyeDenetle(s!), JSON.stringify(k)).toEqual([]);
+      expect(say(s!, re)).toBeGreaterThanOrEqual(k.ozel![Object.keys(k.ozel!)[0] as 'su']![0]);
+      const km = kisitModeliKur(seviyeAyristir(s!));
+      expect(kuralKullanildi(km, seviyeInsanCoz(s!).adimlar, s!.cozum, k.gerekli![0]!), JSON.stringify(k)).toBe(true);
+    }
+  });
+  it('mumlu seviye: çözümde mum var, her parçanın türü zorunlu (tek çözüm)', () => {
+    const s = seviyeUret({ tohum: 3, g: 6, y: 6, hedefKademe: [1, 10], kurallar: { mumlar: true, gerekli: ['mum'] }, enFazlaDeneme: 3000, id: 'm' })!;
+    expect(s).not.toBeNull();
+    expect(s.mumlar).toBe(true);
+    expect(s.cozum).toContain('m');
+    expect(seviyeDenetle(s)).toEqual([]);
+  });
+  it('renkli seviye: iki renk de var, çiçekler kendi rengini alır, tek çözüm', () => {
+    const s = seviyeUret({ tohum: 3, g: 7, y: 7, hedefKademe: [1, 10], kurallar: { renkli: true, ozel: { cicek: [2, 4] }, gerekli: ['renk'] }, enFazlaDeneme: 3000, id: 'r' })!;
+    expect(s).not.toBeNull();
+    expect(s.renkli).toBe(true);
+    expect(s.cozum).toMatch(/A/);
+    expect(s.cozum).toMatch(/B/);
+    expect(say(s, /[AB]/g)).toBeGreaterThan(0);
+    expect(seviyeDenetle(s)).toEqual([]);
+  });
+  it('çiçeksiz renkli seviye renk simetrisini verilen parçayla kırar', () => {
+    const s = seviyeUret({ tohum: 4, g: 6, y: 6, hedefKademe: [1, 10], kurallar: { renkli: true, gerekli: ['renk'] }, enFazlaDeneme: 3000, id: 'r0' })!;
+    expect(s).not.toBeNull();
+    expect(s.verilen).toMatch(/[AB]/);
+    expect(seviyeDenetle(s)).toEqual([]);
+  });
+  it('aynı tohum aynı özel kurallı seviye', () => {
+    const k: UretecKurallari = { ozel: { ayna: [2, 3], su: [2, 2] }, engelOrani: [0.08, 0.22] };
+    expect(seviyeUret({ tohum: 8, g: 7, y: 7, hedefKademe: [1, 10], kurallar: k })).toEqual(seviyeUret({ tohum: 8, g: 7, y: 7, hedefKademe: [1, 10], kurallar: k }));
+  });
+});
+
+describe('B8: kanonik imza parça türlerini ve verilenleri kapsar', () => {
+  it('mumlu/renkli bayrak ve verilen farkı imzayı değiştirir; döndürmede verilen de döner', () => {
+    const t = ['..#', '...', '#..'];
+    expect(kanonikImza(3, 3, t)).not.toBe(kanonikImza(3, 3, t, { mumlar: true }));
+    expect(kanonikImza(3, 3, t, { renkli: true })).not.toBe(kanonikImza(3, 3, t, { mumlar: true }));
+    expect(kanonikImza(3, 3, t, { verilen: 'F........' })).not.toBe(kanonikImza(3, 3, t, { verilen: '.F.......' }));
+    // 180° döndürme: tahta aynı kalır, verilen köşesi karşı köşeye geçer
+    expect(kanonikImza(3, 3, t, { verilen: 'F........' })).toBe(kanonikImza(3, 3, t, { verilen: '........F' }));
   });
 });

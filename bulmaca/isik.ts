@@ -15,7 +15,7 @@ export interface IsikAdimi {
   aydinlanir: boolean;
 }
 
-type Ziyaretci = (hucre: number, adim: number, yon: number, aydinlanir: boolean) => void;
+type Ziyaretci = (hucre: number, adim: number, yon: number, aydinlanir: boolean, isin: number) => void;
 
 /**
  * Işını parçanın hücresinden dört yöne yürütür ve geçtiği her hücre için `ziyaret` çağırır.
@@ -26,7 +26,7 @@ type Ziyaretci = (hucre: number, adim: number, yon: number, aydinlanir: boolean)
 function yuru(t: Tahta, bas: number, tur: ParcaTuru, ziyaret: Ziyaretci): void {
   const { g, y, tur: hTur, citYon, kovukEs } = t;
   const menzil = PARCA_MENZIL[tur];
-  ziyaret(bas, 0, -1, true);
+  ziyaret(bas, 0, -1, true, -1);
   const gorulen = new Uint8Array(t.n * 4);
   for (let d0 = 0; d0 < 4; d0++) {
     let pos = bas;
@@ -45,37 +45,37 @@ function yuru(t: Tahta, bas: number, tur: ParcaTuru, ziyaret: Ziyaretci): void {
       const k = hTur[ni];
       if (k === ENGEL || k === SAYI) break;
       if (k === BAYKUS) {
-        ziyaret(ni, adim, yon, true);
+        ziyaret(ni, adim, yon, true, d0);
         break;
       }
       if (k === AYNA_EGIK) {
-        ziyaret(ni, adim, yon, false);
+        ziyaret(ni, adim, yon, false, d0);
         yon ^= 1; // yukarı<->sağ, aşağı<->sol
         pos = ni;
         continue;
       }
       if (k === AYNA_TERS) {
-        ziyaret(ni, adim, yon, false);
+        ziyaret(ni, adim, yon, false, d0);
         yon = 3 - yon; // yukarı<->sol, sağ<->aşağı
         pos = ni;
         continue;
       }
       if (k === CIT) {
         if (citYon[ni] !== yon) break;
-        ziyaret(ni, adim, yon, false);
+        ziyaret(ni, adim, yon, false, d0);
         pos = ni;
         continue;
       }
       if (k === KOVUK) {
         const es = kovukEs[ni]!;
-        ziyaret(ni, adim, yon, false);
+        ziyaret(ni, adim, yon, false, d0);
         if (es < 0) break;
-        ziyaret(es, adim, yon, false);
+        ziyaret(es, adim, yon, false, d0);
         pos = es;
         continue;
       }
       // boş, su, çiçek: aydınlanır, ışık sürer
-      ziyaret(ni, adim, yon, true);
+      ziyaret(ni, adim, yon, true, d0);
       pos = ni;
     }
   }
@@ -119,4 +119,25 @@ export function isikYollari(t: Tahta, hucre: number, tur: ParcaTuru): IsikAdimi[
     }
   });
   return liste.sort((a, b) => a.adim - b.adim || a.hucre - b.hucre);
+}
+
+/**
+ * Parçanın ışığının `hedef` hücresine ilk vardığı yol: geçilen hücreler sırayla (parçanın hücresi hariç,
+ * hedef dahil). Kovukta giriş ve eş hücresi ikisi de yolda yer alır. Işık hedefe hiç varmıyorsa null.
+ * İpucu gerekçesi için (ayna, çit, kovuk, su üstünden görüş); çözücünün sıcak döngüsünde kullanılmaz.
+ */
+export function isikYolu(t: Tahta, hucre: number, tur: ParcaTuru, hedef: number): number[] | null {
+  let isin = -2;
+  let yol: number[] = [];
+  let bulunan: number[] | null = null;
+  yuru(t, hucre, tur, (h, _a, _y, _ayd, d0) => {
+    if (bulunan || d0 < 0) return;
+    if (d0 !== isin) {
+      isin = d0;
+      yol = [];
+    }
+    yol.push(h);
+    if (h === hedef) bulunan = yol.slice();
+  });
+  return bulunan;
 }

@@ -21,9 +21,9 @@ Kademe aralığı 1–7 (blok çekirdeği `kademeAraligi` 3–7; tanıt ve nefes
 |---|---|---|---|---|
 | 1 ★ | 5×5 | 1–2 | temel, ayna | tanıt |
 | 2 | 5×5 | 1–2 | temel, ayna | tanıt |
-| 3 | 6×6 | 3–4 | temel, ayna | pekiştir |
-| 4 | 6×6 | 3–4 | temel, ayna | pekiştir |
-| 5 | 6×6 | 3–4 | temel, ayna | pekiştir |
+| 3 | 6×6 | 1–3 | temel, ayna | pekiştir |
+| 4 | 6×6 | 1–2 | temel, ayna | pekiştir |
+| 5 | 6×6 | 2–4 | temel, ayna | pekiştir |
 | 6 | 6×6 | 2–3 | temel, ayna | nefes |
 | 7 | 6×6 | 4–5 | temel, ayna, su | karıştır |
 | 8 | 6×6 | 4–5 | temel, ayna, baykus | karıştır |
@@ -37,8 +37,8 @@ Kademe aralığı 1–7 (blok çekirdeği `kademeAraligi` 3–7; tanıt ve nefes
 | 16 | 7×7 | 4–5 | temel, ayna, kutuk | pekiştir |
 | 17 | 7×7 | 4–5 | temel, ayna, kutuk | pekiştir |
 | 18 | 7×7 | 3–4 | temel, ayna, kutuk | nefes |
-| 19 | 7×8 | 5–6 | temel, ayna, kutuk, su | karıştır |
-| 20 | 7×8 | 5–6 | temel, ayna, kutuk, baykus | karıştır |
+| 19 | 7×8 | 3–5 | temel, ayna, kutuk, su | karıştır |
+| 20 | 7×8 | 3–4 | temel, ayna, kutuk, baykus | karıştır |
 | 21 | 7×7 | 4–5 | temel, ayna, kutuk | pekiştir |
 | 22 | 7×8 | 5–6 | temel, ayna, kutuk, su | karıştır |
 | 23 | 8×9 | 6–7 | temel, ayna, kutuk, baykus | **zirve** |
@@ -49,34 +49,34 @@ Kademe aralığı 1–7 (blok çekirdeği `kademeAraligi` 3–7; tanıt ve nefes
 | 28 | 7×7 | 4–5 | temel, ayna, kutuk | pekiştir |
 | 29 | 7×7 | 4–5 | temel, ayna, kutuk | pekiştir |
 | 30 | 7×7 | 3–4 | temel, ayna, kutuk | nefes |
-| 31 | 7×8 | 5–6 | temel, ayna, kutuk, su | karıştır |
+| 31 | 7×8 | 3–4 | temel, ayna, kutuk, su | karıştır |
 | 32 | 7×8 | 5–6 | temel, ayna, kutuk, baykus | karıştır |
 | 33 | 7×7 | 4–5 | temel, ayna, kutuk | pekiştir |
-| 34 | 7×8 | 5–6 | temel, ayna, kutuk, su | karıştır |
+| 34 | 7×8 | 3–4 | temel, ayna, kutuk, su | karıştır |
 | 35 | 8×9 | 6–7 | temel, ayna, kutuk, baykus | **zirve** |
-| 36 | 7×7 | 3–4 | temel, ayna, kutuk | nefes |
+| 36 | 7×7 | 1–3 | temel, ayna, kutuk | nefes |
 | 37 ★ | 7×7 | 3–4 | temel, ayna, su | tanıt |
 | 38 | 7×7 | 3–4 | temel, ayna, su | tanıt |
-| 39 | 8×8 | 5–6 | temel, ayna, su | pekiştir |
-| 40 | 8×8 | 5–6 | temel, ayna, su | pekiştir |
+| 39 | 8×8 | 4–6 | temel, ayna, su | pekiştir |
+| 40 | 8×8 | 3–4 | temel, ayna, su | pekiştir |
 | 41 | 8×8 | 5–6 | temel, ayna, su | pekiştir |
 | 42 | 8×8 | 4–5 | temel, ayna, su | nefes |
-| 43 | 9×10 | 6–7 | temel, ayna, su | karıştır |
-| 44 | 9×10 | 6–7 | temel, ayna, su, baykus | karıştır |
+| 43 | 9×10 | 4–6 | temel, ayna, su | karıştır |
+| 44 | 9×10 | 2–5 | temel, ayna, su, baykus | karıştır |
 | 45 | 8×8 | 5–6 | temel, ayna, su | pekiştir |
-| 46 | 9×10 | 6–7 | temel, ayna, su | karıştır |
+| 46 | 9×10 | 2–5 | temel, ayna, su | karıştır |
 | 47 | 9×10 | 6–7 | temel, ayna, su, baykus | **zirve** |
 | 48 | 8×8 | 4–5 | temel, ayna, su | nefes |
 | 49 ★ | 7×7 | 3–4 | temel, ayna, baykus | tanıt |
 | 50 | 7×7 | 3–4 | temel, ayna, baykus | tanıt |
-| 51 | 8×8 | 5–6 | temel, ayna, baykus | pekiştir |
+| 51 | 8×8 | 4–6 | temel, ayna, baykus | pekiştir |
 | 52 | 8×8 | 5–6 | temel, ayna, baykus | pekiştir |
 | 53 | 8×8 | 5–6 | temel, ayna, baykus | pekiştir |
-| 54 | 8×8 | 4–5 | temel, ayna, baykus | nefes |
-| 55 | 9×10 | 6–7 | temel, ayna, baykus, su | karıştır |
+| 54 | 8×8 | 2–4 | temel, ayna, baykus | nefes |
+| 55 | 9×10 | 4–6 | temel, ayna, baykus, su | karıştır |
 | 56 | 9×10 | 6–7 | temel, ayna, baykus | karıştır |
-| 57 | 8×8 | 5–6 | temel, ayna, baykus | pekiştir |
-| 58 | 9×10 | 6–7 | temel, ayna, baykus, su | karıştır |
+| 57 | 8×8 | 3–4 | temel, ayna, baykus | pekiştir |
+| 58 | 9×10 | 4–6 | temel, ayna, baykus, su | karıştır |
 | 59 | 9×10 | 6–7 | temel, ayna, baykus | **zirve** |
 | 60 | 8×8 | 4–5 | temel, ayna, baykus | nefes |
 | 61 ★ | 8×8 | 4–5 | temel, ayna, baykus | tanıt |
@@ -86,7 +86,7 @@ Kademe aralığı 1–7 (blok çekirdeği `kademeAraligi` 3–7; tanıt ve nefes
 | 65 | 9×10 | 7 | temel, ayna, baykus, su, kutuk | karıştır |
 | 66 | 9×9 | 5–6 | temel, ayna, baykus, su | nefes |
 | 67 | 9×9 | 6–7 | temel, ayna, baykus, su | pekiştir |
-| 68 | 9×10 | 7 | temel, ayna, baykus, su, kutuk | karıştır |
+| 68 | 9×10 | 3–5 | temel, ayna, baykus, su, kutuk | karıştır |
 | 69 | 9×10 | 7 | temel, ayna, baykus, su, kutuk | karıştır |
 | 70 | 9×9 | 5–6 | temel, ayna, baykus, su | nefes |
 | 71 | 9×10 | 7 | temel, ayna, baykus, su, kutuk | karıştır |

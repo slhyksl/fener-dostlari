@@ -45,12 +45,12 @@ Kademe aralığı 2–10 (blok çekirdeği `kademeAraligi` 4–10; tanıt ve nef
 | 24 | 8×8 | 4–5 | temel, renk, kutuk | nefes |
 | 25 ★ | 7×7 | 4–5 | temel, renk, ayna | tanıt |
 | 26 | 7×7 | 4–5 | temel, renk, ayna | tanıt |
-| 27 | 8×8 | 6–7 | temel, renk, ayna | pekiştir |
+| 27 | 8×8 | 4–6 | temel, renk, ayna | pekiştir |
 | 28 | 8×8 | 6–7 | temel, renk, ayna | pekiştir |
 | 29 | 8×8 | 6–7 | temel, renk, ayna | pekiştir |
 | 30 | 8×8 | 5–6 | temel, renk, ayna | nefes |
 | 31 | 8×9 | 7–8 | temel, renk, ayna, su | karıştır |
-| 32 | 8×9 | 7–8 | temel, renk, ayna, baykus | karıştır |
+| 32 | 8×9 | 7–9 | temel, renk, ayna, baykus | karıştır |
 | 33 | 8×8 | 6–7 | temel, renk, ayna | pekiştir |
 | 34 | 8×9 | 7–8 | temel, renk, ayna, cit | karıştır |
 | 35 | 9×10 | 8–9 | temel, renk, ayna, kovuk | **zirve** |
@@ -68,32 +68,32 @@ Kademe aralığı 2–10 (blok çekirdeği `kademeAraligi` 4–10; tanıt ve nef
 | 47 | 10×10 | 9–10 | temel, renk, kovuk | **zirve** |
 | 48 | 9×9 | 6–7 | temel, renk, kovuk | nefes |
 | 49 ★ | 8×8 | 6–7 | temel, renk, cit | tanıt |
-| 50 | 8×8 | 6–7 | temel, renk, cit | tanıt |
+| 50 | 8×8 | 5–7 | temel, renk, cit | tanıt |
 | 51 | 9×9 | 8–9 | temel, renk, cit, su | pekiştir |
 | 52 | 9×9 | 8–9 | temel, renk, cit, su | pekiştir |
 | 53 | 9×9 | 8–9 | temel, renk, cit, su | pekiştir |
-| 54 | 9×9 | 7–8 | temel, renk, cit, su | nefes |
+| 54 | 9×9 | 7–9 | temel, renk, cit, su | nefes |
 | 55 | 10×10 | 9–10 | temel, renk, cit, su | karıştır |
 | 56 | 10×10 | 9–10 | temel, renk, cit, su | karıştır |
-| 57 | 9×9 | 8–9 | temel, renk, cit, su | pekiştir |
+| 57 | 9×9 | 8–10 | temel, renk, cit, su | pekiştir |
 | 58 | 10×10 | 9–10 | temel, renk, cit, su | karıştır |
 | 59 | 10×10 | 9–10 | temel, renk, cit, su | **zirve** |
 | 60 | 9×9 | 7–8 | temel, renk, cit, su | nefes |
 | 61 ★ | 9×9 | 7–8 | temel, renk, ayna | tanıt |
-| 62 | 9×9 | 7–8 | temel, renk, ayna | tanıt |
+| 62 | 9×9 | 6–8 | temel, renk, ayna | tanıt |
 | 63 | 10×10 | 9–10 | temel, renk, ayna, kovuk | pekiştir |
-| 64 | 10×10 | 9–10 | temel, renk, ayna, kovuk | pekiştir |
-| 65 | 10×10 | 10 | temel, renk, ayna, kovuk, baykus, kutuk | karıştır |
+| 64 | 10×10 | 5–10 | temel, renk, ayna, kovuk | pekiştir |
+| 65 | 10×10 | 8–10 | temel, renk, ayna, kovuk, baykus, kutuk | karıştır |
 | 66 | 10×10 | 8–9 | temel, renk, ayna, kovuk | nefes |
 | 67 | 10×10 | 9–10 | temel, renk, ayna, kovuk | pekiştir |
 | 68 | 10×10 | 10 | temel, renk, ayna, kovuk, baykus, kutuk | karıştır |
 | 69 | 10×10 | 10 | temel, renk, ayna, kovuk, baykus, kutuk | karıştır |
 | 70 | 10×10 | 8–9 | temel, renk, ayna, kovuk | nefes |
-| 71 | 10×10 | 10 | temel, renk, ayna, kovuk, baykus, kutuk | karıştır |
+| 71 | 10×10 | 5–10 | temel, renk, ayna, kovuk, baykus, kutuk | karıştır |
 | 72 | 10×10 | 9–10 | temel, renk, ayna, kovuk, baykus, kutuk | **zirve** |
 | 73 | 10×10 | 8–9 | temel, renk, ayna, kovuk | nefes |
 | 74 | 10×10 | 9–10 | temel, renk, ayna, kovuk, baykus, kutuk | **zirve** |
-| 75 | 10×10 | 8–9 | temel, renk, ayna, kovuk | nefes |
+| 75 | 10×10 | 5–9 | temel, renk, ayna, kovuk | nefes |
 
 ★ = bloğun ilk seviyesi (yeni kural ya da yeni kullanım; öğretici 2–3 küçük tahtada gösterilir).
 

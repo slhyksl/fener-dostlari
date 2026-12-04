@@ -7,6 +7,9 @@ import {
   cozumuAyristir, seviyeAyristir, type ParcaTuru, type Seviye,
 } from '../model.ts';
 import { ACIK, BILINMIYOR, KAPALI, coz } from './kesin.ts';
+import { ozelGerekceler, type OzelGerekce } from './ozel.ts';
+
+export type { OzelGerekce } from './ozel.ts';
 
 export type Teknik = 'T1' | 'T2' | 'T3' | 'T4' | 'T5';
 export const TEKNIKLER: readonly Teknik[] = ['T1', 'T2', 'T3', 'T4', 'T5'];
@@ -44,6 +47,11 @@ export interface Adim {
   acilan: SecenekRef[];
   kapanan: SecenekRef[];
   gerekce: Gerekce;
+  /**
+   * Kurala özgü ek gerekçeler (su, baykuş, ayna, çit, kovuk, mum, renk; bkz. ozel.ts). İsteğe bağlı:
+   * hücre düzeyindeki adımlar (B2) bunu her zaman taşır; `sonrakiAdim` ipucu için bütün adımlara ekler.
+   */
+  ozel?: OzelGerekce[];
 }
 
 export interface InsanSonuc {
@@ -121,6 +129,103 @@ function uygula(d: Int8Array, a: Adim): boolean {
   return tamam;
 }
 
+// ---------------------------------------------------------------- hücre düzeyi (B2)
+// Mumlu (fener/mum) ve renkli (A/B) seviyelerde bir hücrenin birden çok seçeneği vardır. İnsan
+// "burada bir parça olmalı, türü henüz belli değil" diye düşünür; seçenek modeli bunu tek seçenekle
+// ifade edemez. Bu bilgi durumdan her seferinde yeniden türetilir (durum dizisi seçenek başına kalır,
+// oyun ve bot aynı diziyi kullanır). Tek türlü seviyelerde bu kurallar hiç çalışmaz: sonuçlar eskisiyle aynı.
+
+/** Seviyede hücre başına birden çok parça türü var mı? */
+function cokTurlu(km: KisitModeli): boolean {
+  return km.tahta.parcalar.length > 1;
+}
+
+const kutukHucreOnbellek = new WeakMap<KisitModeli, Int32Array[]>();
+/** Kısıt k sayılı kütükse parça konabilen komşu hücreleri (seçenek sırasıyla, tekrarsız). */
+function kutukHucreleri(km: KisitModeli, k: number): Int32Array {
+  let l = kutukHucreOnbellek.get(km);
+  if (!l) {
+    l = km.kisitlar.map((ks) => {
+      if (ks.tur !== 'sayi') return new Int32Array(0);
+      const h: number[] = [];
+      for (const s of ks.secenekler) if (!h.includes(km.secHucre[s]!)) h.push(km.secHucre[s]!);
+      return Int32Array.from(h);
+    });
+    kutukHucreOnbellek.set(km, l);
+  }
+  return l[k]!;
+}
+
+/** Hücrede açık seçenek var mı; kapalı olmayan seçenek sayısı. */
+function hucreDurum(km: KisitModeli, d: Int8Array, h: number): { acik: boolean; olasi: number } {
+  let acik = false;
+  let olasi = 0;
+  for (const s of km.hucreSecenek[h]!) {
+    if (d[s] === ACIK) acik = true;
+    if (d[s] !== KAPALI) olasi++;
+  }
+  return { acik, olasi };
+}
+
+/**
+ * Türü belirsiz dolu hücreler: açık seçeneği olmayan, en az iki seçeneği kapalı olmayan ve
+ * (a) sayısı, kapalı olmayan komşu hücre sayısına eşit bir kütüğün komşusu olan, ya da
+ * (b) aydınlanması gereken bir hücreyi aydınlatabilecek tek hücre olan hücreler.
+ * `neden[h]`: dolu olmayı gerektiren kısıtın indeksi, değilse -1. Tek türlü seviyede hepsi -1.
+ */
+export function doluHucreler(km: KisitModeli, d: Int8Array): Int32Array {
+  const neden = new Int32Array(km.tahta.n).fill(-1);
+  if (!cokTurlu(km)) return neden;
+  const belirsiz = (h: number): boolean => {
+    const x = hucreDurum(km, d, h);
+    return !x.acik && x.olasi >= 2;
+  };
+  for (let k = 0; k < km.kisitlar.length; k++) {
+    const ks = km.kisitlar[k]!;
+    if (ks.tur === 'sayi') {
+      const hs = kutukHucreleri(km, k);
+      let c = 0;
+      for (const h of hs) if (hucreDurum(km, d, h).olasi > 0) c++;
+      if (c !== ks.min) continue;
+      for (const h of hs) if (neden[h] < 0 && belirsiz(h)) neden[h] = k;
+    } else {
+      let hucre = -1;
+      let tek = true;
+      let acik = false;
+      for (const s of ks.secenekler) {
+        if (d[s] === ACIK) acik = true;
+        if (d[s] !== BILINMIYOR) continue;
+        const h = km.secHucre[s]!;
+        if (hucre < 0) hucre = h;
+        else if (hucre !== h) tek = false;
+      }
+      if (acik || !tek || hucre < 0) continue;
+      if (neden[hucre] < 0 && belirsiz(hucre)) neden[hucre] = k;
+    }
+  }
+  return neden;
+}
+
+/**
+ * Dolu olduğu bilinen (türü belirsiz) hücre h, hangi türde olursa olsun bu seçenekleri görür:
+ * h'nin kapalı olmayan bütün seçeneklerinin çakışma kümelerinin kesişimi (h'nin kendi seçenekleri hariç), bilinmeyenler.
+ * `turler` verilirse yalnızca o seçenekler üzerinden kesişim alınır.
+ */
+function doluGordukleri(km: KisitModeli, d: Int8Array, h: number, turler?: readonly number[]): number[] {
+  const l = turler ?? Array.from(km.hucreSecenek[h]!).filter((s) => d[s] !== KAPALI);
+  if (l.length === 0) return [];
+  let kume = Array.from(km.cakisma[l[0]!]!).filter((x) => d[x] === BILINMIYOR && km.secHucre[x] !== h);
+  for (let i = 1; i < l.length && kume.length; i++) {
+    const c = km.cakisma[l[i]!]!;
+    kume = kume.filter((x) => c.includes(x));
+  }
+  return kume;
+}
+
+function doluOzel(km: KisitModeli, h: number): OzelGerekce {
+  return km.tahta.parcalar.includes('mum') ? { kural: 'mum', tur: 'dolu-tur-belirsiz', hucre: h } : { kural: 'renk', tur: 'dolu-renk-belirsiz', hucre: h };
+}
+
 // ---------------------------------------------------------------- teknikler
 // Her teknik `hepsi` false ise bulduğu ilk adımı, true ise bütün adımları döndürür.
 
@@ -151,6 +256,39 @@ function t1(km: KisitModeli, d: Int8Array, hepsi: boolean): Adim[] {
     } else continue;
     if (!hepsi) return r;
   }
+  if (!cokTurlu(km)) return r;
+  // B2, hücre düzeyi: kütüğün sayısı, parça konabilecek komşu hücre sayısına eşit → hepsi dolu (tür belirsiz olabilir).
+  // Tek seçeneği kalan hücre açılır; türü belirsiz hücrenin her türde gördüğü yerler kapanır.
+  for (let k = 0; k < km.kisitlar.length; k++) {
+    const ks = km.kisitlar[k]!;
+    if (ks.tur !== 'sayi' || ks.min === 0) continue;
+    const hs = kutukHucreleri(km, k);
+    const olasiHucre: number[] = [];
+    for (const h of hs) if (hucreDurum(km, d, h).olasi > 0) olasiHucre.push(h);
+    if (olasiHucre.length !== ks.min) continue;
+    const acilan: SecenekRef[] = [];
+    const kapanan = new Set<number>();
+    const ozel: OzelGerekce[] = [];
+    let bos = 0;
+    for (const h of olasiHucre) {
+      const x = hucreDurum(km, d, h);
+      if (x.acik) continue;
+      bos++;
+      const l = Array.from(km.hucreSecenek[h]!).filter((s) => d[s] !== KAPALI);
+      if (l.length === 1) acilan.push(ref(km, l[0]!));
+      else {
+        const gor = doluGordukleri(km, d, h);
+        for (const s of gor) kapanan.add(s);
+        if (gor.length) ozel.push(doluOzel(km, h));
+      }
+    }
+    if (acilan.length === 0 && kapanan.size === 0) continue;
+    // Tek seçenekli hücre zaten eski kurala düşmediyse (karışık durum) burada açılır.
+    const a: Adim = { teknik: 'T1', acilan, kapanan: [...kapanan].sort((x, y) => x - y).map((s) => ref(km, s)), gerekce: { tur: 'kutuk-tam', kutuk: ks.hucre, sayi: ks.min, bos } };
+    if (ozel.length) a.ozel = ozel;
+    r.push(a);
+    if (!hepsi) return r;
+  }
   return r;
 }
 
@@ -164,6 +302,26 @@ function t2(km: KisitModeli, d: Int8Array, hepsi: boolean): Adim[] {
     if (n.ac !== 0 || n.bil !== 1) continue;
     const s = bilinmeyenler(km, d, ks.secenekler)[0]!;
     r.push({ teknik: 'T2', acilan: [ref(km, s)], kapanan: [], gerekce: { tur: 'tek-isik', hucre: ks.hucre } });
+    if (!hepsi) return r;
+  }
+  if (!cokTurlu(km)) return r;
+  // B2, hücre düzeyi: hücreyi aydınlatabilecek tek bir hücre kaldı (orada birden çok tür olabilir) →
+  // o hücre dolu; hangi türde olursa olsun gördüğü yerler kapanır.
+  const islenen = new Set<number>();
+  for (let k = 0; k < km.kisitlar.length; k++) {
+    const ks = km.kisitlar[k]!;
+    if (ks.tur !== 'kapsama') continue;
+    const n = say(km, d, k);
+    if (n.ac !== 0 || n.bil < 2) continue;
+    const bil = bilinmeyenler(km, d, ks.secenekler);
+    const h = km.secHucre[bil[0]!]!;
+    if (islenen.has(h) || bil.some((s) => km.secHucre[s] !== h)) continue;
+    islenen.add(h);
+    const x = hucreDurum(km, d, h);
+    if (x.acik || x.olasi < 2) continue;
+    const gor = doluGordukleri(km, d, h);
+    if (gor.length === 0) continue;
+    r.push({ teknik: 'T2', acilan: [], kapanan: gor.map((s) => ref(km, s)), gerekce: { tur: 'tek-isik', hucre: ks.hucre }, ozel: [doluOzel(km, h)] });
     if (!hepsi) return r;
   }
   return r;
@@ -180,6 +338,29 @@ function t3(km: KisitModeli, d: Int8Array, hepsi: boolean): Adim[] {
     const bil = bilinmeyenler(km, d, ks.secenekler);
     r.push({ teknik: 'T3', acilan: [], kapanan: bil.map((s) => ref(km, s)), gerekce: { tur: 'kutuk-doldu', kutuk: ks.hucre, sayi: ks.max } });
     if (!hepsi) return r;
+  }
+  if (cokTurlu(km)) {
+    // B2, hücre düzeyi: açık parçalar + türü belirsiz dolu hücreler kütüğün sayısını doldurdu → kalan komşular boş.
+    const dolu = doluHucreler(km, d);
+    for (let k = 0; k < km.kisitlar.length; k++) {
+      const ks = km.kisitlar[k]!;
+      if (ks.tur !== 'sayi' || ks.max === 0) continue;
+      const hs = kutukHucreleri(km, k);
+      let bilinen = 0;
+      let belirsizVar = false;
+      const kalan: number[] = [];
+      for (const h of hs) {
+        if (hucreDurum(km, d, h).acik) bilinen++;
+        else if (dolu[h]! >= 0) {
+          bilinen++;
+          belirsizVar = true;
+        } else for (const s of km.hucreSecenek[h]!) if (d[s] === BILINMIYOR) kalan.push(s);
+      }
+      if (!belirsizVar || bilinen !== ks.max || kalan.length === 0) continue;
+      const ozel = Array.from(hs).filter((h) => dolu[h]! >= 0).map((h) => doluOzel(km, h));
+      r.push({ teknik: 'T3', acilan: [], kapanan: kalan.map((s) => ref(km, s)), gerekce: { tur: 'kutuk-doldu', kutuk: ks.hucre, sayi: ks.max }, ozel });
+      if (!hepsi) return r;
+    }
   }
   for (let s = 0; s < km.m; s++) {
     if (d[s] !== ACIK) continue;
@@ -272,6 +453,8 @@ function t4(km: KisitModeli, d: Int8Array, hepsi: boolean): Adim[] | 'celiski' {
     const bil = bilinmeyenler(km, d, ks.secenekler);
     if (gerek < 0 || gerek > bil.length) return 'celiski';
     const hepsindeSay = new Int32Array(bil.length);
+    // B2: hücre başına, hücrenin (herhangi bir türle) dolu olduğu dizilim sayısı
+    const hucreSay = new Map<number, number>();
     let gecerli = 0;
     const secim: number[] = [];
     const dene = (bas: number): void => {
@@ -280,7 +463,11 @@ function t4(km: KisitModeli, d: Int8Array, hepsi: boolean): Adim[] | 'celiski' {
         const kapa = bil.filter((_, i) => !secim.includes(i));
         if (varsayimDenetle(km, d, ac, kapa)) return;
         gecerli++;
-        for (const i of secim) hepsindeSay[i]!++;
+        for (const i of secim) {
+          hepsindeSay[i]!++;
+          const h = km.secHucre[bil[i]!]!;
+          hucreSay.set(h, (hucreSay.get(h) ?? 0) + 1);
+        }
         return;
       }
       for (let i = bas; i <= bil.length - (gerek - secim.length); i++) {
@@ -297,8 +484,26 @@ function t4(km: KisitModeli, d: Int8Array, hepsi: boolean): Adim[] | 'celiski' {
       if (hepsindeSay[i] === gecerli) acilan.push(ref(km, bil[i]!));
       else if (hepsindeSay[i] === 0) kapanan.push(ref(km, bil[i]!));
     }
+    let ozel: OzelGerekce[] | undefined;
+    if (cokTurlu(km)) {
+      // Her dizilimde dolu olan ama türü değişen hücre: hangi türde olursa olsun gördüğü yerler kapanır.
+      const kapali = new Set([...kapanan.map((x) => x.secenek), ...bil]);
+      for (const [h, say_] of hucreSay) {
+        if (say_ !== gecerli) continue;
+        const turler = bil.filter((s, i) => km.secHucre[s] === h && hepsindeSay[i]! > 0);
+        if (turler.length < 2) continue;
+        const gor = doluGordukleri(km, d, h, turler).filter((s) => !kapali.has(s));
+        for (const s of gor) {
+          kapali.add(s);
+          kapanan.push(ref(km, s));
+        }
+        if (gor.length) (ozel ??= []).push(doluOzel(km, h));
+      }
+    }
     if (acilan.length === 0 && kapanan.length === 0) continue;
-    r.push({ teknik: 'T4', acilan, kapanan, gerekce: { tur: 'kutuk-sayim', kutuk: ks.hucre, sayi: ks.min } });
+    const a4: Adim = { teknik: 'T4', acilan, kapanan, gerekce: { tur: 'kutuk-sayim', kutuk: ks.hucre, sayi: ks.min } };
+    if (ozel) a4.ozel = ozel;
+    r.push(a4);
     if (!hepsi) return r;
   }
   return r;
@@ -454,6 +659,13 @@ export function seviyeInsanCoz(seviye: Pick<Seviye, 'g' | 'y' | 'tahta' | 'mumla
   return insanCoz(kisitModeliKur(seviyeAyristir(seviye)));
 }
 
+/** Adıma kurala özgü gerekçeleri ekler (varsa olanlarla birleştirir). */
+function ozelEkle(km: KisitModeli, a: Adim): Adim {
+  const ek = ozelGerekceler(km, a);
+  if (!ek.length) return a;
+  return { ...a, ozel: [...(a.ozel ?? []), ...ek] };
+}
+
 export type SonrakiAdimSonucu =
   | { durum: 'adim'; adim: Adim; hazirlik: Adim[] }
   | { durum: 'yanlis'; yanlislar: SecenekRef[] }
@@ -499,11 +711,11 @@ export function sonrakiAdim(
   while (bilinmeyenVar(d)) {
     const a = sonrakiTeknikAdimi(km, d);
     if (!a) break;
-    if (a.acilan.length) return { durum: 'adim', adim: a, hazirlik };
+    if (a.acilan.length) return { durum: 'adim', adim: ozelEkle(km, a), hazirlik };
     uygula(d, a);
     hazirlik.push(a);
   }
   // Koyma adımı bulunamadı: ilk eleme adımını öner.
-  if (hazirlik.length) return { durum: 'adim', adim: hazirlik[0]!, hazirlik: [] };
+  if (hazirlik.length) return { durum: 'adim', adim: ozelEkle(km, hazirlik[0]!), hazirlik: [] };
   return { durum: 'takildi' };
 }
