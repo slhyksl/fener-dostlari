@@ -54,4 +54,6 @@ Biçimi kanıtlayan yazıcılar (`ilerlemeKaydet`, `ayarlarKaydet`) yalnızca ge
 - Ödüllü reklam yalnızca düğmeyle: ipucu ödeme, kalp bitti, seri kurtarma pencerelerinde `kalan(k) > 0` iken "Reklam izle: …" düğmesi ve altında "Bugün N reklam hakkın kaldı". Ödülü düğmenin bıraktığı iş verir (`odulVer` → tam bir kez); yarıda kapatma sessiz; yok/hata → `gelir.videoYok`.
 - Menü (ayarlar): "Satın almaları geri yükle" yalnızca `satinAlmaGorunur()` (üretim web'de gizli); "Uygunsuz reklamı bildir" `bildirmeYolu() === 'oyunIci'` iken, son reklam yoksa pasif + açıklama; neden penceresi → `reklamBildir`.
 - Seri kalkanı: `yeniOturum(veri, { kalkan: meta.avantajlar().kalkan })`; hazırken kalplerin yanında kalkan simgesi; kalkanlı yanlışta `oyun.kalkanKarsiladi` bildirimi, kalp kaybı sesi/duyurusu yok, dost şaşırır.
-- Seviye sonu ×2 ve günlük hediye düğmeleri meta API'si gelince (istek: `ofis/istekler/2026-12-04-17-15-odul-api.md`).
+- Seviye sonu ×2: sonuç penceresinde `meta.ikiKatTeklifi(id) > 0` ve `kalan('seviyeSonuIkiKat') > 0` iken "Reklam izle: ışığı ikiye katla (+N)" + kalan hak; ödül `meta.isikIkiKat(id)` (bağlam `${id}#${deneme}`), sonra sonuçtaki toplam büyür. Basmamak hiçbir şey kaybettirmez.
+- Günlük hediye: haritanın üst şeridinde hediye düğmesi (bugün alınacak bir şey yoksa gizli) → pencere: sabit miktar önceden yazılı, "Al: +10 ışık" ve isteğe bağlı "Reklam izle: +10 ışık daha" (`gunlukHediyeSecenekleri`). Çark/kutu yok.
+- Satın alma teslimi ipucuyu `meta ipucuEkle` ile ekler.

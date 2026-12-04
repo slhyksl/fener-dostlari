@@ -5,6 +5,7 @@
 
 import type { GelirYoneticisi, OdulluKullanim, OdulluSonuc, Teslimat } from '../gelir/index.ts';
 import { kozmetikEkle, type Kayit } from '../kayit/index.ts';
+import { ipucuEkle, type GunlukHediyeDurumu } from '../meta/index.ts';
 
 export type OdulluDurum = OdulluSonuc['durum'];
 
@@ -90,10 +91,18 @@ export function odulluSonucAnahtari(d: OdulluDurum): string | null {
   return 'gelir.videoYok';
 }
 
-/** Satın alma / geri yükleme teslimi (eşgüçlü kozmetik; ipucu geri yüklemede 0 gelir). */
+/** Satın alma / geri yükleme teslimi (ipucu meta `ipucuEkle`; eşgüçlü kozmetik; ipucu geri yüklemede 0 gelir). */
 export function teslimUygula(k: Kayit, t: Teslimat): void {
-  if (t.ipucu > 0) k.ekonomi.ipucu += t.ipucu;
+  ipucuEkle(k, t.ipucu);
   kozmetikEkle(k, t.kozmetik);
+}
+
+/**
+ * Günlük hediye penceresinin seçenekleri: bedava hediye (bugün alınmadıysa) ve reklamla ek hediye (bugün alınmadıysa
+ * ve ödüllü reklam hakkı varsa). İkisi de yoksa haritada hediye düğmesi görünmez.
+ */
+export function gunlukHediyeSecenekleri(d: GunlukHediyeDurumu, reklamKalan: number): { bedava: boolean; reklam: boolean } {
+  return { bedava: !d.bedavaAlindi, reklam: !d.reklamEkAlindi && reklamKalan > 0 };
 }
 
 /** Geçiş reklamı kuralının "çözülen yolculuk seviyesi" sayısı (az önce biten dahil). */

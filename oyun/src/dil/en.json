@@ -407,5 +407,13 @@
   "gelir.satin.alindi": "Purchased",
   "gelir.satin.bekliyor": "Waiting for approval",
   "gelir.satin.vazgecildi": "Cancelled",
-  "gelir.satin.hata": "Something went wrong; you were not charged."
+  "gelir.satin.hata": "Something went wrong; you were not charged.",
+  "odullu.ikiKat": "Watch an ad: double your light (+{sayi})",
+  "odullu.hediye": "Watch an ad: +{sayi} more light",
+  "sonuc.ikiKatAlindi": "Light doubled: +{sayi}",
+  "hediye.baslik": "Daily gift",
+  "hediye.metin": "Today's gift: {sayi} light. Same every day, new every day.",
+  "hediye.al": "Take: +{sayi} light",
+  "hediye.alindi": "You took today's gift. Come back tomorrow!",
+  "hediye.verildi": "+{sayi} light!"
 }

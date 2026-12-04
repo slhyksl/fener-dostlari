@@ -20,6 +20,9 @@ export interface EkonomiTablosu {
     seviyeDunyaEki: number[];
     seviyeTekrar: number;
     dunyaBitis: number;
+    seviyeSonuReklamCarpani: number;
+    gunlukHediye: number;
+    gunlukHediyeReklamEk: number;
     album: { yeniDost: number; sayfaTamam: number; tumAlbum: number };
   };
   harcama: {

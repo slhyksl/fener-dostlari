@@ -5,9 +5,13 @@
   "oda": "Mühendislik Odası",
   "hayvan": "🦝",
   "durum": "inceleniyor",
-  "is": "K3 meta mantığı teslim edildi; ekranlar Ajan 17de",
-  "guncelleme": "2026-12-04T17:47:51.432Z",
+  "is": "Ödül API'si teslim edildi (×2, günlük hediye, ipucuEkle); şema alanları Ajan 16'da",
+  "guncelleme": "2026-12-04T18:35:36.442Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T18:35:36.442Z",
+      "ozet": "oyun/src/meta/odul.ts: seviye sonu ×2 (yalnızca isikSeviye, bitiş başına bir kez), günlük hediye + reklamla ek (UTC günü, günde bir), ipucuEkle; Meta yöntemleri; 13 test; Ajan 16'ya hediye alanları isteği"
+    },
     {
       "zaman": "2026-12-04T17:47:51.432Z",
       "ozet": "oyun/src/meta: ilerleme + dünya kapısı, ışık ekonomisi (ekonomi.json), Kusursuz Seri + kurtarma, yardım eli, albüm + festival dostu, Meta sınıfı; 32 test"

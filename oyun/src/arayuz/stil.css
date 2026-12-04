@@ -347,3 +347,7 @@ button { font: inherit; color: inherit; }
 /* ---- yenilikler */
 .yenilikler-surum { color: var(--fener) !important; font-weight: 700; }
 .yenilikler-liste { margin: 0 0 8px; padding-left: 20px; text-align: left; line-height: 1.45; }
+/* Günlük hediye (haritada) ve seviye sonu ×2 */
+.d-hediye[hidden] { display: none; }
+.d-hediye { color: #df9f4d; }
+.pencere-hediye .dugme, .pencere-sonuc .d-iki-kat { width: 100%; }

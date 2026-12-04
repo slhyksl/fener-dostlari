@@ -5,9 +5,13 @@
   "oda": "Mühendislik Odası",
   "hayvan": "🦡",
   "durum": "inceleniyor",
-  "is": "Gelir, kayıt V2 gelir deposu ve seri kalkanı arayüze bağlandı",
-  "guncelleme": "2026-12-04T18:23:06.661Z",
+  "is": "Seviye sonu ×2 ve günlük hediye arayüze bağlandı",
+  "guncelleme": "2026-12-04T18:35:36.523Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T18:35:36.523Z",
+      "ozet": "Sonuç penceresinde isteğe bağlı ×2 düğmesi (kalan hak görünür, toplam büyür), haritada günlük hediye düğmesi + pencere (sabit miktar önceden yazılı, Al + isteğe bağlı reklam), teslimUygula → meta ipucuEkle; 6 test; başsız Chrome doğrulaması"
+    },
     {
       "zaman": "2026-12-04T18:23:06.661Z",
       "ozet": "Gelir bağlama: tarayiciGeliri + kayitGelirDeposu + teslimEt→kozmetikEkle; seviye bitişinde seviyeBitti/gecisDene sırası; ödüllü reklam düğmeleri (ipucu, kalp, seri; kalan hak görünür; odulVer köprüsü); menüde Satın almaları geri yükle (üretimde gizli) ve Uygunsuz reklamı bildir; seri kalkanı (simge + kalkan metni); 11 test; başsız Chrome doğrulaması"

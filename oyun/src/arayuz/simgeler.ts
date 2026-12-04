@@ -16,6 +16,7 @@ export const SIMGE = {
   sol: sar('<path d="m15 5-7 7 7 7"/>'),
   sag: sar('<path d="m9 5 7 7-7 7"/>'),
   kalkan: sar('<path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 9.5 4.1-1.3 7-5.1 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/>'),
+  hediye: sar('<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-1.5-3-5-4-5-1.5S10 9 12 9Zm0 0c1.5-3 5-4 5-1.5S14 9 12 9Z"/>'),
   izgara: sar('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'),
 } as const;
 

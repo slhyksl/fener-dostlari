@@ -407,5 +407,13 @@
   "gelir.satin.alindi": "Alındı",
   "gelir.satin.bekliyor": "Onay bekliyor",
   "gelir.satin.vazgecildi": "Vazgeçildi",
-  "gelir.satin.hata": "Bir sorun oldu, ödeme alınmadı."
+  "gelir.satin.hata": "Bir sorun oldu, ödeme alınmadı.",
+  "odullu.ikiKat": "Reklam izle: ışığı ikiye katla (+{sayi})",
+  "odullu.hediye": "Reklam izle: +{sayi} ışık daha",
+  "sonuc.ikiKatAlindi": "Işık ikiye katlandı: +{sayi}",
+  "hediye.baslik": "Günlük hediye",
+  "hediye.metin": "Bugünün hediyesi: {sayi} ışık tanesi. Her gün aynı, her gün yeni.",
+  "hediye.al": "Al: +{sayi} ışık",
+  "hediye.alindi": "Bugünün hediyesini aldın. Yarın yine gel!",
+  "hediye.verildi": "+{sayi} ışık tanesi!"
 }

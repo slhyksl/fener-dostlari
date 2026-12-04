@@ -343,13 +343,15 @@ describe('para avantaj sağlamaz', () => {
     for (const d of ALBUM) expect(kosulDurumu(zengin, d)).toEqual(kosulDurumu(yoksul, d));
     expect(toplamYildiz(zengin)).toBe(toplamYildiz(yoksul));
   });
-  it('Meta’da ışıkla dost, seviye ya da yıldız alınamaz (yalnızca ipucu, kalp, seri kurtarma)', () => {
+  it('Meta’da ışıkla dost, seviye ya da yıldız alınamaz (yalnızca ipucu, kalp, seri kurtarma; ödüller ışık/ipucu verir)', () => {
     const harcayanlar = Object.getOwnPropertyNames(Meta.prototype).sort();
     expect(harcayanlar).toEqual(
       [
         'constructor', 'kayit', 'gun', 'isik', 'ipucuStok', 'seriSayac', 'kademe', 'avantajlar', 'seviyeAcikMi',
         'seviyeBitti', 'seviyeKaybedildi', 'kurtarmaTeklifi', 'seriKurtar', 'yardimEliUygunMu', 'ipucuOde',
         'kalpAl', 'albumGuncelle', 'festivalDostuVer', 'seciliDost', 'dostSec',
+        // Ödüller yalnızca ışık/ipucu verir; hiçbiri açılma, yıldız ya da dost vermez.
+        'ikiKatTeklifi', 'isikIkiKat', 'gunlukHediye', 'gunlukHediyeAl', 'gunlukHediyeReklamEk', 'ipucuEkle',
       ].sort(),
     );
   });

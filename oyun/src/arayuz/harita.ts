@@ -20,6 +20,8 @@ export interface HaritaSecenekleri {
   gecerli: { dunya: number; no: number } | null;
   sec: (dunya: number, no: number) => void;
   album: () => void;
+  /** Günlük hediye: `gorunur()` bugün alınacak bir şey var mı; `ac(bitti)` pencereyi açar, kapanınca `bitti`. */
+  hediye?: { gorunur(): boolean; ac(bitti: () => void): void };
 }
 
 const arkaPlanlar = new Map<number, string>();
@@ -49,7 +51,25 @@ export function haritaAc(kap: HTMLElement, s: HaritaSecenekleri): () => void {
   album.setAttribute('aria-label', t('harita.album'));
   album.title = t('harita.album');
   album.addEventListener('click', s.album);
-  ust.append(isik.kok, seri.kok, album);
+  ust.append(isik.kok, seri.kok);
+  const h = s.hediye;
+  if (h) {
+    const hediye = document.createElement('button');
+    hediye.type = 'button';
+    hediye.className = 'simge-dugme d-hediye';
+    hediye.innerHTML = SIMGE.hediye;
+    hediye.setAttribute('aria-label', t('hediye.baslik'));
+    hediye.title = t('hediye.baslik');
+    hediye.hidden = !h.gorunur();
+    hediye.addEventListener('click', () =>
+      h.ac(() => {
+        isik.ayarla(s.meta.isik, true);
+        hediye.hidden = !h.gorunur();
+      }),
+    );
+    ust.appendChild(hediye);
+  }
+  ust.appendChild(album);
 
   const kaydir = document.createElement('div');
   kaydir.className = 'harita-kaydir';

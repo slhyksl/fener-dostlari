@@ -16,6 +16,12 @@ meta.seriKurtar('isik' | 'reklam');
 meta.ipucuOde({ bedavaHak, isikla });       // 'bedava' | 'stok' | 'isik' | 'yardimEli' | null (→ reklam öner)
 meta.kalpAl();                              // 30 ışıkla +1 kalp
 meta.albumGuncelle(); meta.dostSec(id); meta.seciliDost();
+// Ödüller (odul.ts)
+meta.ikiKatTeklifi(id);                     // son bitişin ×2 eki (0 → düğme yok)
+meta.isikIkiKat(id);                        // ödüllü reklam sonrası; eklenen ışık, bitiş başına bir kez
+meta.gunlukHediye();                        // {bedava, reklamEk, bedavaAlindi, reklamEkAlindi} (UTC günü)
+meta.gunlukHediyeAl(); meta.gunlukHediyeReklamEk();  // verilen ışık; bugün alındıysa 0
+meta.ipucuEkle(n);                          // satın alma / ödül ipucu (saf: ipucuEkle(k, n))
 ```
 Bütün değişiklikler `degistir` üzerinden; seviye sonunda arayüz ayrıca `hemenYaz()` çağırır.
 
@@ -26,7 +32,10 @@ Bütün değişiklikler `degistir` üzerinden; seviye sonunda arayüz ayrıca `h
 - **Seviye başı avantajlar:** `meta.avantajlar()` → `bedavaIpucu` (kademe ≥ 4; arayüz seviye başına 1 hak tutar), `kalkan` (kademe ≥ 2; oturumda uygulanması Ajan 14'e istendi), `gorunum`.
 - **Yardım eli:** stok 0 ve ışık < ipucu fiyatı iken günde 1 bedava ipucu (sorgusuz, reklamsız).
 - **Albüm:** `dunyaGiris` / `dunyaYildiz` koşulları kendiliğinden açılır; `gunlukBulmaca` kayıttaki günlük sonuç sayısıyla hesaplanır (özellik gelene dek arayüz "yakında" yazar); `festival` yalnızca `festivalDostuVer()` ile (60. böcek adımı; hepsi açıksa yedek ışık). Yeni dost / sayfa tamam / bütün albüm ödülü bir kez.
+- **Seviye sonu ×2:** yalnızca seviyenin kendi kazancı (`isikSeviye`, seri çarpanı dahil; dünya bitişi ve albüm ışığı hariç) `seviyeSonuReklamCarpani − 1` kez daha eklenir. Hak yalnızca bellekte, son `seviyeBitti` için ve bir kez (sonuç penceresi kapanınca anlamı kalmaz). Günde 5 sınırı ve `${seviyeId}#${deneme}` bağlamı gelir katmanında.
+- **Günlük hediye:** sabit `kazanc.gunlukHediye` (bedava) ve `kazanc.gunlukHediyeReklamEk` (reklamla), ikisi de UTC gününde bir kez; rastgele hiçbir şey yok.
 - **Para avantaj sağlamaz:** ışık ve ipucu hiçbir açılma koşuluna girmez (testli).
 
 ## Kayıt
 Kayıt V2 alanları (Ajan 16): kaybedilen seri `seriler.kusursuz.kayip`, günlük haklar `gunlukHaklar.seriKurtarma` / `gunlukHaklar.yardimEli` (`{gun: gunNo, sayi}`). V1'deki `basarimlar.sayaclar['meta.*']` değerleri geçişte buraya taşındı (`kayit/gecis.ts`).
+Günlük hediye `gunlukHaklar.gunlukHediye` / `gunlukHaklar.gunlukHediyeReklam` (`gun`: UTC `gunNoUtc`). Şema bu alanları henüz varsayılanla doldurmuyor (Ajan 16'ya istek: `ofis/istekler/2026-12-04-15-16-hediye-alanlari.md`); meta yoksa "alınmadı" sayar, `kayitTamamla` bilinmeyen alanı koruduğu için değer yeniden yüklemede kalır (testli).

@@ -6,6 +6,15 @@ import { albumGuncelle, dostSec, festivalDostuVer, seciliDost, type AlbumGuncell
 import { EKONOMI, gunNo, seviyeKazanci } from './ekonomi.ts';
 import { DUNYA_SEVIYE, kimlikCoz, seviyeAcikMi, seviyeYildizi } from './ilerleme.ts';
 import {
+  gunlukHediyeAl,
+  gunlukHediyeDurumu,
+  gunlukHediyeReklamEkAl,
+  gunNoUtc,
+  ikiKatEki,
+  ipucuEkle,
+  type GunlukHediyeDurumu,
+} from './odul.ts';
+import {
   ipucuOde,
   kademeBilgisi,
   kalpAl,
@@ -22,6 +31,7 @@ import {
 export * from './album.ts';
 export * from './ekonomi.ts';
 export * from './ilerleme.ts';
+export * from './odul.ts';
 export * from './seri.ts';
 
 /** KayitYoneticisi'nin meta katmanının kullandığı kısmı. */
@@ -58,6 +68,8 @@ export interface SeviyeSonucu {
 export class Meta {
   private readonly y: MetaKaydi;
   private readonly saat: () => Date;
+  /** Son seviye bitişinin ×2 hakkı (yalnızca bellekte: sonuç penceresi açıkken geçerli, bir kez). */
+  private ikiKatHakki: { id: string; ek: number } | null = null;
 
   constructor(y: MetaKaydi, saat: () => Date = () => new Date()) {
     this.y = y;
@@ -125,7 +137,64 @@ export class Meta {
         dunyaBitti,
       };
     });
+    const ek = ikiKatEki(sonuc.isikSeviye);
+    this.ikiKatHakki = ek > 0 ? { id: b.id, ek } : null;
     return sonuc;
+  }
+
+  /**
+   * Seviye sonu ×2 (ödüllü reklam) teklifinin ekleyeceği ışık: son bitişin seviye kazancı kadar.
+   * Son biten seviye bu değilse, zaten alındıysa ya da kazanç 0 ise 0 (düğme gösterilmez).
+   */
+  ikiKatTeklifi(seviyeId: string): number {
+    const h = this.ikiKatHakki;
+    return h && h.id === seviyeId ? h.ek : 0;
+  }
+
+  /**
+   * Seviye sonu ×2 ödülünü verir: yalnızca son bitişin seviye kazancı (dünya ve albüm ekleri hariç), bitiş başına bir kez.
+   * Eklenen ışığı döner; verilemezse 0.
+   */
+  isikIkiKat(seviyeId: string): number {
+    const ek = this.ikiKatTeklifi(seviyeId);
+    if (ek <= 0) return 0;
+    this.ikiKatHakki = null;
+    this.y.degistir((k) => {
+      k.ekonomi.isik += ek;
+    });
+    return ek;
+  }
+
+  /** Bugünkü (UTC) günlük hediye durumu: miktarlar sabit ve önceden görünür. */
+  gunlukHediye(): GunlukHediyeDurumu {
+    return gunlukHediyeDurumu(this.y.kayit, gunNoUtc(this.saat()));
+  }
+
+  /** Bedava günlük hediyeyi alır (UTC gününde bir). Verilen ışık; bugün alındıysa 0. */
+  gunlukHediyeAl(): number {
+    let n = 0;
+    this.y.degistir((k) => {
+      n = gunlukHediyeAl(k, gunNoUtc(this.saat()));
+    });
+    return n;
+  }
+
+  /** Reklamla ek günlük hediye (UTC gününde bir; reklam hakkı gelir katmanında). Verilen ışık; alındıysa 0. */
+  gunlukHediyeReklamEk(): number {
+    let n = 0;
+    this.y.degistir((k) => {
+      n = gunlukHediyeReklamEkAl(k, gunNoUtc(this.saat()));
+    });
+    return n;
+  }
+
+  /** Satın alınan ya da ödül ipucunu stoğa ekler. Eklenen sayı (geçersiz n → 0). */
+  ipucuEkle(n: number): number {
+    let e = 0;
+    this.y.degistir((k) => {
+      e = ipucuEkle(k, n);
+    });
+    return e;
   }
 
   /** Seviye kaybedildi (kalpler bitti; baştan başlandı ya da çıkıldı): seri sıfırlanır. */

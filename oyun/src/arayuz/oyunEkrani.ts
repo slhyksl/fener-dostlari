@@ -62,6 +62,11 @@ export interface OyunEkonomisi {
   bedavaIpucu: boolean;
   /** İpucu için ödeme (gerekirse pencereyle sorar). null: oyuncu vazgeçti. */
   ipucuIzni(bedavaHak: boolean): Promise<IpucuKaynagi | null>;
+  /**
+   * Seviye sonu ×2 (ödüllü reklam; ekonomi.md §7): `teklif()` son bitişin eklenecek ışığı (0 → düğme yok),
+   * `uygula()` ödülü verir (eklenen ışık; 0 = verilmedi), `baglam` reklamın tek seferlik bağlamı.
+   */
+  ikiKat?: { teklif(): number; uygula(): number; baglam: string };
 }
 
 /** Bir seviyeyi oynatan ekran. `yokEt()` ile kaldırılır. */
@@ -528,7 +533,9 @@ export class OyunEkrani {
       if (i < yildiz) oynat('yildiz', { adim: i + 1, gecikme: this.s.hareketAzalt() ? i * 0.12 : 0.5 + i * 0.18 });
     }
     p.govde.append(dost, yildizlar);
-    if (odul) p.govde.appendChild(this.odulSatiri(odul, yildiz));
+    const satir = odul ? this.odulSatiri(odul, yildiz) : null;
+    if (satir) p.govde.appendChild(satir.kutu);
+    if (satir) this.ikiKatDugmesi(p, satir.ekle);
     const sonraki = dugme(t('sonuc.sonraki'), () => this.s.sonraki(), 'birincil');
     const tekrar = dugme(t('sonuc.tekrar'), () => this.s.tekrar());
     const harita = dugme(t('sonuc.harita'), () => this.s.harita(), 'ikincil');
@@ -536,8 +543,51 @@ export class OyunEkrani {
     sonraki.focus();
   }
 
-  /** Sonuç penceresinde ışık kazancı (sayarak), seri artışı ve yeni dostlar. */
-  private odulSatiri(o: SeviyeSonucu, yildiz: number): HTMLElement {
+  /**
+   * Sonuç penceresinde isteğe bağlı "Reklam izle: ışığı ikiye katla". Yalnızca oyuncu basınca reklam açılır; düğmeye
+   * basılmazsa (Sonraki / Tekrar / Harita) kazanılmış hiçbir şey kaybolmaz. Kalan hak 0 ya da teklif yoksa düğme yok.
+   */
+  private ikiKatDugmesi(p: Pencere, ekle: (n: number) => void): void {
+    const ik = this.s.ekonomi?.ikiKat;
+    const teklif = ik?.teklif() ?? 0;
+    const kalan = this.s.odullu.kalan('seviyeSonuIkiKat');
+    if (!ik || teklif <= 0 || kalan <= 0) return;
+    const alt = document.createElement('small');
+    alt.className = 'dugme-aciklama';
+    alt.textContent = t('odullu.kalan', { sayi: kalan });
+    const d = dugme(t('odullu.ikiKat', { sayi: teklif }), async () => {
+      d.disabled = true;
+      let eklenen = 0;
+      const sonuc = await this.s.odullu.izle(
+        'seviyeSonuIkiKat',
+        () => {
+          eklenen = ik.uygula();
+          return eklenen > 0;
+        },
+        ik.baglam,
+      );
+      if (this.bitti) return;
+      if (sonuc === 'odul' && eklenen > 0) {
+        d.remove();
+        alt.remove();
+        ekle(eklenen);
+        const m = t('sonuc.ikiKatAlindi', { sayi: eklenen });
+        this.duyur(m);
+        bildirim(m, 2200);
+        oynat('tik');
+        return;
+      }
+      d.disabled = false;
+      const a = odulluSonucAnahtari(sonuc);
+      if (a) bildirim(t(a), 2600);
+    });
+    d.classList.add('isikli', 'd-iki-kat');
+    d.prepend(document.createRange().createContextualFragment(isikSvg(20)));
+    p.govde.append(d, alt);
+  }
+
+  /** Sonuç penceresinde ışık kazancı (sayarak), seri artışı ve yeni dostlar. `ekle`: ×2 sonrası toplamı büyütür. */
+  private odulSatiri(o: SeviyeSonucu, yildiz: number): { kutu: HTMLElement; ekle: (n: number) => void } {
     const az = this.s.hareketAzalt();
     const kutu = document.createElement('div');
     kutu.className = 'sonuc-odul';
@@ -569,25 +619,33 @@ export class OyunEkrani {
     for (const id of o.album.yeniDostlar) not(t('sonuc.yeniDost', { ad: t(dostMetinleri(id).ad) }), 'dost-not');
     for (const aile of o.album.tamamSayfalar) not(t('album.sayfaTamam', { aile: t(`aile.${aile}.ad`) }), 'dost-not');
     kutu.appendChild(notlar);
+    let toplam = o.isik;
+    let sayildi = false;
+    const ekle = (n: number) => {
+      toplam += n;
+      isik.kok.setAttribute('aria-label', t('sonuc.isikEtiket', { sayi: toplam }));
+      if (sayildi) isik.kok.querySelector('.isik-sayi')!.textContent = `+${toplam}`;
+    };
     window.setTimeout(() => {
       if (this.bitti) return;
       const sayi = isik.kok.querySelector('.isik-sayi')!;
-      if (az || o.isik <= 0) sayi.textContent = `+${o.isik}`;
+      sayildi = true;
+      if (az || toplam <= 0) sayi.textContent = `+${toplam}`;
       else {
         let n = 0;
-        const adim = Math.max(1, Math.ceil(o.isik / 16));
+        const adim = Math.max(1, Math.ceil(toplam / 16));
         isik.kok.classList.add('parla');
         const z = window.setInterval(() => {
-          n = Math.min(o.isik, n + adim);
+          n = Math.min(toplam, n + adim);
           sayi.textContent = `+${n}`;
-          if (n >= o.isik || this.bitti) window.clearInterval(z);
+          if (n >= toplam || this.bitti) window.clearInterval(z);
         }, 40);
       }
       if (o.isik > 0) oynat('tik');
       seri.ayarla(o.seri.sayac, !az && o.seri.buyudu);
       notlar.classList.add('gorunur');
     }, gecikme);
-    return kutu;
+    return { kutu, ekle };
   }
 
   yokEt(): void {

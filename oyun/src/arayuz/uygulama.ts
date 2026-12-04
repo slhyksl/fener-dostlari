@@ -16,7 +16,7 @@ import { haritaAc } from './harita.ts';
 import type { OyunKaydi } from './kayitKoprusu.ts';
 import { OyunEkrani } from './oyunEkrani.ts';
 import { bildirim } from './bildirim.ts';
-import { cozulenSeviyeSayisi, GelirKoprusu, odulluSonucAnahtari } from './gelirKoprusu.ts';
+import { cozulenSeviyeSayisi, GelirKoprusu, gunlukHediyeSecenekleri, odulluSonucAnahtari } from './gelirKoprusu.ts';
 import { dugme, pencereAc } from './pencere.ts';
 import { paketEkle, paketliDunyalar, paketYukle, yukluPaket, type DunyaPaketi } from './seviyePaketleri.ts';
 import { isikSvg } from './ustSerit.ts';
@@ -122,6 +122,8 @@ export class Uygulama {
     this.kayit.seviyeAcildi(veri.id);
     const avantaj = this.meta.avantajlar();
     const ilk = dunya === 1 && no === 1 && !this.meta.kayit.ilerleme[veri.id]?.cozuldu;
+    // ×2 reklamının tek seferlik bağlamı: bu deneme (gelir katmanı aynı bağlamı ikinci kez ödüllendirmez).
+    const ikiKatBaglam = `${veri.id}#${this.meta.kayit.ilerleme[veri.id]?.deneme ?? 1}`;
     this.oyun = new OyunEkrani(this.kap, {
       veri,
       dunya,
@@ -154,6 +156,15 @@ export class Uygulama {
         },
         bedavaIpucu: avantaj.bedavaIpucu,
         ipucuIzni: (bedavaHak) => this.ipucuIzni(bedavaHak),
+        ikiKat: {
+          teklif: () => this.meta.ikiKatTeklifi(veri.id),
+          uygula: () => {
+            const n = this.meta.isikIkiKat(veri.id);
+            if (n > 0) void this.kayit.hemenYaz();
+            return n;
+          },
+          baglam: ikiKatBaglam,
+        },
       },
       // Bitiş ekranından çıkış: geçiş reklamı (kurallar izin verirse) sonraki ekran açılmadan önce.
       sonraki: () => void this.bitistenCik(() => this.sonrakiSeviye()),
@@ -197,6 +208,13 @@ export class Uygulama {
       gecerli: this.gecerliSeviye(),
       sec: (d, no) => void this.seviyeAc(d, no),
       album: () => this.albumAc(),
+      hediye: {
+        gorunur: () => {
+          const s = gunlukHediyeSecenekleri(this.meta.gunlukHediye(), this.gelir.kalan('gunlukHediye'));
+          return s.bedava || s.reklam;
+        },
+        ac: (bitti) => this.gunlukHediyeAc(bitti),
+      },
     });
     this.guvenliAnBildir();
   }
@@ -272,6 +290,69 @@ export class Uygulama {
       }
       p.govde.appendChild(dugme(t('genel.iptal'), () => p.kapat(), 'ikincil'));
     });
+  }
+
+  /**
+   * Günlük hediye (ekonomi.md §2): sabit ve önceden görünür; çark/kutu yok. Bedava hediye tek dokunuşla alınır;
+   * reklamla ek hediye isteğe bağlıdır ve kalan hak görünür. Pencereyi kapatmak hiçbir şey kaybettirmez.
+   * `bitti`: pencere kapanınca (harita ışık sayacını ve düğmeyi günceller).
+   */
+  gunlukHediyeAc(bitti: () => void = () => {}): void {
+    this.acikPencere++;
+    const p = pencereAc({
+      baslik: t('hediye.baslik'),
+      kapatilabilir: true,
+      sinif: 'pencere-hediye',
+      kapaninca: () => {
+        this.acikPencere--;
+        bitti();
+      },
+    });
+    const ciz = () => {
+      p.govde.replaceChildren();
+      const d = this.meta.gunlukHediye();
+      const kalan = this.gelir.kalan('gunlukHediye');
+      const sec = gunlukHediyeSecenekleri(d, kalan);
+      const m = document.createElement('p');
+      m.textContent = sec.bedava ? t('hediye.metin', { sayi: d.bedava }) : t('hediye.alindi');
+      p.govde.appendChild(m);
+      if (sec.bedava) {
+        const al = dugme(t('hediye.al', { sayi: d.bedava }), () => {
+          const n = this.meta.gunlukHediyeAl();
+          if (n > 0) {
+            void this.kayit.hemenYaz();
+            bildirim(t('hediye.verildi', { sayi: n }), 2200);
+          }
+          ciz();
+        }, 'birincil');
+        al.classList.add('isikli', 'd-hediye-al');
+        al.prepend(document.createRange().createContextualFragment(isikSvg(20)));
+        p.govde.appendChild(al);
+      }
+      if (sec.reklam) {
+        const reklam = dugme(t('odullu.hediye', { sayi: d.reklamEk }), async () => {
+          reklam.disabled = true;
+          let n = 0;
+          const r = await this.gelir.izle('gunlukHediye', () => {
+            n = this.meta.gunlukHediyeReklamEk();
+            return n > 0;
+          });
+          if (r === 'odul' && n > 0) {
+            void this.kayit.hemenYaz();
+            bildirim(t('hediye.verildi', { sayi: n }), 2200);
+            ciz();
+            return;
+          }
+          reklam.disabled = false;
+          const a = odulluSonucAnahtari(r);
+          if (a) bildirim(t(a), 2600);
+        }, sec.bedava ? undefined : 'birincil');
+        reklam.classList.add('d-hediye-reklam');
+        p.govde.append(reklam, kalanYazisi(kalan));
+      }
+      p.govde.appendChild(dugme(t('genel.tamam'), () => p.kapat(), 'ikincil'));
+    };
+    ciz();
   }
 
   /** Seviye kaybı: seri sıfırlanır; kurtarılabilirse (kademe ≥ 1) zaman baskısız teklif. */
