@@ -4,9 +4,15 @@
   "kisa": "kayit-muhendisi",
   "oda": "Mühendislik Odası",
   "hayvan": "🐢",
-  "durum": "bekliyor",
-  "is": "",
-  "guncelleme": "2026-12-04T16:20:10.432Z",
-  "teslimler": [],
+  "durum": "inceleniyor",
+  "is": "K2: kayıt sistemi teslim edildi, inceleme bekliyor",
+  "guncelleme": "2026-12-04T17:23:15.204Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:23:15.204Z",
+      "is": "K2 kayıt sistemi",
+      "ozet": "oyun/src/kayit/: IndexedDB→localStorage→bellek depo, KayitV1 şeması, V0→V1 geçişi (K1 localStorage), döner 3 yedek + bozuk kayıt kurtarma, 1 sn birleştirilmiş yazım, yedek dışa/içe aktarma; 26 test"
+    }
+  ],
   "dinleniyor": false
 }

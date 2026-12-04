@@ -1,0 +1,146 @@
+// Kayıt geçiş zinciri (Ajan 16). Kural: hiçbir geçiş ilerlemeyi silmez; bilinmeyen alanlar taşınır.
+import {
+  KAYIT_SURUM,
+  YAZI_OLCEK_EN_AZ,
+  YAZI_OLCEK_EN_COK,
+  kayitDenetle,
+  kayitTamamla,
+  nesneMi,
+  yeniKayit,
+  type Kayit,
+  type SeviyeIlerlemesi,
+} from './sema.ts';
+
+/** Arayüzün K1'deki geçici `localStorage` ilerleme anahtarı (`oyun/src/arayuz/ilerleme.ts`). */
+export const V0_ILERLEME_ANAHTARI = 'fener-dostlari.ilerleme';
+/** Arayüzün K1'deki geçici `localStorage` ayar anahtarı (`oyun/src/arayuz/ayarlar.ts`). */
+export const V0_AYAR_ANAHTARI = 'fener-dostlari.ayarlar';
+
+/** V0: K1'in geçici localStorage verisi (ilerleme + ayarlar), tek nesnede toplanmış hâli. */
+export interface KayitV0 {
+  surum: 0;
+  seviyeler: Record<string, { yildiz?: number; cozuldu?: boolean; deneme?: number }>;
+  /** En son açılan seviye. */
+  son: string | null;
+  ayarlar: { hareketAzalt?: boolean; solEl?: boolean; yaziOlcek?: number };
+}
+
+/** Bir geçiş: n sürümündeki ham kaydı n+1 sürümüne taşır. Girdi bir kopyadır. */
+export type Gecis = (kayit: Record<string, unknown>, simdi: Date) => Record<string, unknown>;
+
+function tamSayi(x: unknown): number | null {
+  if (typeof x === 'number' && Number.isFinite(x)) return Math.trunc(x);
+  if (typeof x === 'string' && x.trim() !== '' && Number.isFinite(Number(x))) return Math.trunc(Number(x));
+  return null;
+}
+
+/** Tek bir V0 seviye girdisini (sayı ya da nesne) V1 ilerlemesine çevirir. Tanınmazsa null. */
+function v0Girdisi(x: unknown): SeviyeIlerlemesi | null {
+  let yildiz: number | null = null;
+  let cozuldu: boolean | null = null;
+  let deneme: number | null = null;
+  if (typeof x === 'boolean') cozuldu = x;
+  else if (nesneMi(x)) {
+    yildiz = tamSayi(x.yildiz);
+    cozuldu = typeof x.cozuldu === 'boolean' ? x.cozuldu : null;
+    deneme = tamSayi(x.deneme);
+  } else yildiz = tamSayi(x);
+  if (yildiz === null && cozuldu === null && deneme === null) return null;
+  const y = Math.min(3, Math.max(0, yildiz ?? 0));
+  const c = cozuldu === true || y > 0;
+  const d = Math.max(c ? 1 : 0, deneme ?? 0);
+  return { yildiz: y, cozuldu: c, deneme: d };
+}
+
+function jsonCoz(metin: string | null | undefined): unknown {
+  if (metin === null || metin === undefined) return undefined;
+  try {
+    return JSON.parse(metin);
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * K1'in geçici `localStorage` metinlerini V0 kaydına ayrıştırır.
+ * İlerleme biçimi: `{surum, seviyeler:{id:{yildiz}}, son}`; hoşgörü için düz `{id: yildiz}` ve `[{id, yildiz}]` de okunur.
+ * Ayar biçimi: `{hareketAzalt, solEl, yaziOlcek}`. İkisi de yoksa ya da çözülemezse null.
+ */
+export function v0Ayristir(ilerlemeMetni: string | null, ayarMetni: string | null = null): KayitV0 | null {
+  const ham = jsonCoz(ilerlemeMetni);
+  const ayarHam = jsonCoz(ayarMetni);
+  if (ham === undefined && ayarHam === undefined) return null;
+
+  let harita: Record<string, unknown> = {};
+  let son: string | null = null;
+  if (Array.isArray(ham)) {
+    for (const g of ham) if (nesneMi(g) && typeof g.id === 'string') harita[g.id] = g;
+  } else if (nesneMi(ham)) {
+    harita = nesneMi(ham.seviyeler) ? ham.seviyeler : ham;
+    if (typeof ham.son === 'string') son = ham.son;
+  }
+  const seviyeler: KayitV0['seviyeler'] = {};
+  for (const [id, g] of Object.entries(harita)) {
+    if (id === 'surum' || id === 'son') continue;
+    const s = v0Girdisi(g);
+    if (s) seviyeler[id] = s;
+  }
+
+  const ayarlar: KayitV0['ayarlar'] = {};
+  if (nesneMi(ayarHam)) {
+    if (typeof ayarHam.hareketAzalt === 'boolean') ayarlar.hareketAzalt = ayarHam.hareketAzalt;
+    if (typeof ayarHam.solEl === 'boolean') ayarlar.solEl = ayarHam.solEl;
+    if (typeof ayarHam.yaziOlcek === 'number' && Number.isFinite(ayarHam.yaziOlcek)) ayarlar.yaziOlcek = ayarHam.yaziOlcek;
+  }
+  return { surum: 0, seviyeler, son, ayarlar };
+}
+
+/** gecisler[n]: n sürümünden n+1'e. */
+export const gecisler: Gecis[] = [
+  // V0 → V1: geçici ilerlemeyi ve ayarları yeni kayda taşı.
+  (k, simdi) => {
+    const v1 = yeniKayit(simdi);
+    const seviyeler = nesneMi(k.seviyeler) ? k.seviyeler : {};
+    for (const [id, g] of Object.entries(seviyeler)) {
+      const s = v0Girdisi(g);
+      if (s) v1.ilerleme[id] = s;
+    }
+    if (typeof k.son === 'string') v1.sonSeviye = k.son;
+    const a = nesneMi(k.ayarlar) ? k.ayarlar : {};
+    if (typeof a.hareketAzalt === 'boolean') v1.ayarlar.hareketAzalt = a.hareketAzalt;
+    if (typeof a.solEl === 'boolean') v1.ayarlar.solEl = a.solEl;
+    if (typeof a.yaziOlcek === 'number' && Number.isFinite(a.yaziOlcek))
+      v1.ayarlar.yaziOlcek = Math.min(YAZI_OLCEK_EN_COK, Math.max(YAZI_OLCEK_EN_AZ, a.yaziOlcek));
+    return v1 as unknown as Record<string, unknown>;
+  },
+];
+
+export class GecisHatasi extends Error {
+  readonly kod: 'bicim' | 'surum' | 'dogrulama';
+  constructor(kod: 'bicim' | 'surum' | 'dogrulama', ileti: string) {
+    super(ileti);
+    this.kod = kod;
+  }
+}
+
+/**
+ * Herhangi bir sürümdeki ham kaydı en yeni sürüme taşır, eksikleri tamamlar ve doğrular.
+ * Girdiye dokunmaz. Geçersizse `GecisHatasi` atar.
+ */
+export function enYeniyeTasi(ham: unknown, simdi: Date = new Date()): Kayit {
+  if (!nesneMi(ham)) throw new GecisHatasi('bicim', 'Kayıt nesne değil');
+  const surum = ham.surum;
+  if (typeof surum !== 'number' || !Number.isInteger(surum) || surum < 0) throw new GecisHatasi('surum', 'Sürüm alanı yok');
+  if (surum > KAYIT_SURUM) throw new GecisHatasi('surum', `Kayıt daha yeni bir sürümden: ${surum}`);
+  let k = structuredClone(ham) as Record<string, unknown>;
+  for (let n = surum; n < KAYIT_SURUM; n++) {
+    const g = gecisler[n];
+    if (!g) throw new GecisHatasi('surum', `Geçiş yok: ${n}`);
+    k = g(k, simdi);
+    k.surum = n + 1;
+  }
+  kayitTamamla(k, simdi);
+  const hatalar = kayitDenetle(k);
+  if (hatalar.length > 0) throw new GecisHatasi('dogrulama', `Geçersiz alanlar: ${hatalar.slice(0, 5).join(', ')}`);
+  return k as unknown as Kayit;
+}

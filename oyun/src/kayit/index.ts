@@ -1,0 +1,46 @@
+// Kayıt modülünün dışa açık yüzü (Ajan 16). Ayrıntı: BENIOKU.md
+import { depoSec } from './depo.ts';
+import { V0_AYAR_ANAHTARI, V0_ILERLEME_ANAHTARI } from './gecis.ts';
+import { KayitYoneticisi, type V0Metinleri, type YuklemeSonucu } from './yonetici.ts';
+
+export { BellekDeposu, IndexedDbDeposu, YerelDepo, depoSec, type KayitDeposu, type DepoOrtami } from './depo.ts';
+export { GecisHatasi, V0_AYAR_ANAHTARI, V0_ILERLEME_ANAHTARI, enYeniyeTasi, gecisler, v0Ayristir, type KayitV0 } from './gecis.ts';
+export {
+  BASLANGIC,
+  KAYIT_SURUM,
+  kayitDenetle,
+  yeniKayit,
+  type AyarlarV1,
+  type GorevKaydi,
+  type GunlukSonuc,
+  type Kayit,
+  type KayitV1,
+  type SeviyeIlerlemesi,
+  YAZI_OLCEK_EN_AZ,
+  YAZI_OLCEK_EN_COK,
+} from './sema.ts';
+export { YEDEK_TURU, kayittanYedek, yedektenKayit } from './yedek.ts';
+export { KayitYoneticisi, type V0Metinleri, type YuklemeKaynagi, type YuklemeSonucu } from './yonetici.ts';
+
+/** Tarayıcıda K1 geçici verisini okur. Silmez (geçişten sonra da yerinde kalır). */
+function tarayicidaV0Oku(): V0Metinleri {
+  try {
+    const d = globalThis.localStorage;
+    if (d) return { ilerleme: d.getItem(V0_ILERLEME_ANAHTARI), ayarlar: d.getItem(V0_AYAR_ANAHTARI) };
+  } catch {
+    /* erişim yok */
+  }
+  return { ilerleme: null, ayarlar: null };
+}
+
+/**
+ * Tarayıcıda kaydı başlatır: depoyu seçer, kaydı yükler (gerekirse geçirir ya da kurtarır),
+ * sayfa gizlenince yazmayı bağlar. Asla hata atmaz.
+ */
+export async function kayitBaslat(): Promise<{ yonetici: KayitYoneticisi; sonuc: YuklemeSonucu }> {
+  const depo = await depoSec();
+  const yonetici = new KayitYoneticisi(depo, { v0Oku: tarayicidaV0Oku });
+  const sonuc = await yonetici.yukle();
+  if (typeof document !== 'undefined' && typeof window !== 'undefined') yonetici.sayfaGizlenincekiYaziyaBagla();
+  return { yonetici, sonuc };
+}
