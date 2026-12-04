@@ -15,6 +15,7 @@ export const SIMGE = {
   harita: sar('<path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2Z"/><path d="M9 4v14M15 6v14"/>'),
   sol: sar('<path d="m15 5-7 7 7 7"/>'),
   sag: sar('<path d="m9 5 7 7-7 7"/>'),
+  kalkan: sar('<path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 9.5 4.1-1.3 7-5.1 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/>'),
   izgara: sar('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'),
 } as const;
 

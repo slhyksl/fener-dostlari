@@ -4,10 +4,14 @@
   "kisa": "yerellestirme-uzmani",
   "oda": "Büyüme Ofisi",
   "hayvan": "🐧",
-  "durum": "bekliyor",
-  "is": "",
-  "guncelleme": "2026-12-04T17:30:44.525Z",
+  "durum": "inceleniyor",
+  "is": "Gelir ve kalkan metinleri eklendi",
+  "guncelleme": "2026-12-04T18:23:06.661Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T18:23:06.661Z",
+      "ozet": "gelir.* (test reklamı, geri yükle, bildir, nedenler, satın alma durumları, reklamsız notu), odullu.* (Reklam izle düğmeleri, kalan hak), oyun.kalkanKarsiladi/kalkanHazir — tr/en"
+    },
     {
       "zaman": "2026-12-04T17:30:44.525Z",
       "ozet": "B7: t() Object.hasOwn ile yalnızca kendi anahtarlarını okur; prototip adları anahtara düşer; 5 test"

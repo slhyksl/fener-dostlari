@@ -5,9 +5,13 @@
   "oda": "Mühendislik Odası",
   "hayvan": "🦡",
   "durum": "inceleniyor",
-  "is": "K3 harita, albüm, üst şerit, sonuç ödülleri ve PWA bağlama teslim edildi",
-  "guncelleme": "2026-12-04T18:01:00.283Z",
+  "is": "Gelir, kayıt V2 gelir deposu ve seri kalkanı arayüze bağlandı",
+  "guncelleme": "2026-12-04T18:23:06.661Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T18:23:06.661Z",
+      "ozet": "Gelir bağlama: tarayiciGeliri + kayitGelirDeposu + teslimEt→kozmetikEkle; seviye bitişinde seviyeBitti/gecisDene sırası; ödüllü reklam düğmeleri (ipucu, kalp, seri; kalan hak görünür; odulVer köprüsü); menüde Satın almaları geri yükle (üretimde gizli) ve Uygunsuz reklamı bildir; seri kalkanı (simge + kalkan metni); 11 test; başsız Chrome doğrulaması"
+    },
     {
       "zaman": "2026-12-04T18:01:00.283Z",
       "ozet": "K3: yolculuk haritası, albüm (8×8, seçim), ışık sayacı + Kusursuz Seri göstergesi, sonuçta ışık/seri/yeni dost animasyonu, ipucu/kalp/seri kurtarma ödeme pencereleri, tahtada seçili dost + bilgi şeridi, dünya paketleri tembel; dostlar/dünya metinleri dil dosyalarına; PWA bağlama (manifest, Yenilikler, guncellemeBaslat); 19 test"

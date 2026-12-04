@@ -4,9 +4,12 @@
 
 import './arayuz/stil.css';
 import { aktifDil, dilSec } from './dil/dil.ts';
-import { acilisYenilikleri, guncellemeBaslat, gunlukIsaretiniKaldir, gunlukIstendi } from './guncelleme/index.ts';
-import { kayitBaslat } from './kayit/index.ts';
+import { reklamAyariOlustur } from './gelir/index.ts';
+import { tarayiciGeliri } from './gelir/tarayici.ts';
+import { acilisYenilikleri, ayarYukle, guncellemeBaslat, gunlukIsaretiniKaldir, gunlukIstendi } from './guncelleme/index.ts';
+import { kayitBaslat, kayitGelirDeposu } from './kayit/index.ts';
 import { sesAyarlariniUygula, sesKur } from './ses/index.ts';
+import { GelirKoprusu, teslimUygula } from './arayuz/gelirKoprusu.ts';
 import { OyunKaydi } from './arayuz/kayitKoprusu.ts';
 import { Uygulama } from './arayuz/uygulama.ts';
 
@@ -20,7 +23,26 @@ async function baslat(): Promise<void> {
   const dil = yonetici.kayit.ayarlar.dil;
   if (dil) dilSec(dil);
   document.documentElement.lang = aktifDil();
-  const uygulama = new Uygulama(kap, null, new OyunKaydi(yonetici));
+  // Gelir katmanı (Ajan 21): sahte reklam; satın alma yalnızca geliştirme kipinde. Durum oyuncu kaydında (yedekle taşınır).
+  const gelirKoprusu = new GelirKoprusu();
+  const gelir = tarayiciGeliri({
+    depo: kayitGelirDeposu(yonetici),
+    odulVer: gelirKoprusu.odulVer,
+    teslimEt: (tes) => {
+      yonetici.degistir((k) => teslimUygula(k, tes));
+      void yonetici.hemenYaz();
+    },
+  });
+  gelirKoprusu.bagla(gelir);
+  gelir.oturumBasladi(); // her açılışta bir kez: ilk oturumda geçiş reklamı yok
+  void gelir.bekleyenleriIsle();
+  // Uzak ayar gelirse reklam sıklığı ondan (yalnızca seyrekleşebilir; tabanlar gelir/ayar.ts'de).
+  void ayarYukle()
+    .then((u) => {
+      if (u.veri?.reklam) gelir.ayarGuncelle(reklamAyariOlustur(u.veri.reklam));
+    })
+    .catch(() => undefined);
+  const uygulama = new Uygulama(kap, null, new OyunKaydi(yonetici), gelirKoprusu);
 
   // /gunluk: .../gunluk/ → ../?gunluk=1. Günlük ekranı ayrı iş; şimdilik harita açılır.
   const gunluk = gunlukIstendi(location.href);

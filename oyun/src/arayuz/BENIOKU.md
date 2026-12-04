@@ -5,7 +5,9 @@
 - `oyunEkrani.ts` — üstte kalpler, seviye no, menü; ortada tahta (`oyun/src/tahta`); altta geri al, ileri al, yaprak kipi, ipucu. Sonuç ve kalp bitti pencereleri, kutlama (`oyun/src/efekt`).
 - `seviyeSecimi.ts` — 30 seviyelik ızgara (açık / kilitli / yıldızlar).
 - `pencere.ts` — pencere yardımcısı (kapatılabilir pencerede kapatma düğmesi her zaman görünür).
-- `sahteReklam.ts` — sahte ödüllü reklam (1 sn, "deneme" olduğunu söyler, kapatılırsa ödül yok). Gelir katmanı (Ajan 21) gelince `OdulluReklam` arayüzüne bağlanır.
+- `sahteReklam.ts` — K1'in geçici sahte reklamı; artık hiçbir yerden içe aktarılmıyor (yerini `gelir/` aldı). Silme kullanıcı onayı ister.
+- `gelirKoprusu.ts` — gelir katmanı (Ajan 21) köprüsü, DOM'suz: `GelirKoprusu` (ödüllü reklam `izle/kalan`, `odulVer`, `seviyeBitti`, `bitisSonrasi`), `teslimUygula`, `cozulenSeviyeSayisi`, `odulluSonucAnahtari`.
+- `bildirim.ts` — kısa bildirim (uygulama ve oyun ekranı ortak).
 - `ipucu.ts` — öğretici işaretin hedefi (ve ipucu motoru hata verirse yedek). Asıl ipucu: `bulmaca/ipucu/ipucu.ts` `ipucuVer`.
 
 ## Kalıcı veri
@@ -45,3 +47,11 @@ Biçimi kanıtlayan yazıcılar (`ilerlemeKaydet`, `ayarlarKaydet`) yalnızca ge
 - Açılış: süren oturum → o seviye; hiç çözülmüş seviye yok → D1-1; değilse harita. Tahtadaki bütün fenerleri seçili dost taşır.
 - Ekonomi pencereleri `uygulama.ts`: ipucu (bedava hak / stok / yardım eli sorgusuz; yoksa reklam ya da 20 ışık), kalp bitti (reklam ya da 30 ışık), seri kurtarma (kalpler bittikten sonra baştan başlayınca ya da çıkınca; süre baskısı yok).
 - Güncelleme (Ajan 19): `guvenliAnMi()` (seviye ortasında değil, pencere yok), `guvenliAnDinle()`, `yeniliklerGoster()`, `gunlukAc()` (şimdilik harita).
+
+## Gelir bağlantısı (Ajan 21 katmanı; şartname 2.9, 2.10)
+- `main.ts`: `tarayiciGeliri({ depo: kayitGelirDeposu(yonetici), odulVer: kopru.odulVer, teslimEt })`; `teslimEt` → `teslimUygula` (ipucu + `kozmetikEkle`, eşgüçlü) + `hemenYaz`. Açılışta bir kez `oturumBasladi()`, `bekleyenleriIsle()`; uzak ayar gelirse `ayarGuncelle`.
+- Seviye çözülünce `seviyeBitti()`. Bitiş ekranında Sonraki / Tekrar / Harita → önce `bitisSonrasi(cozulen)` (`gecisDene`, an `seviyeBitisiSonrasi`), reklam kapanınca sonraki ekran. Başka hiçbir yerde geçiş reklamı sorulmaz.
+- Ödüllü reklam yalnızca düğmeyle: ipucu ödeme, kalp bitti, seri kurtarma pencerelerinde `kalan(k) > 0` iken "Reklam izle: …" düğmesi ve altında "Bugün N reklam hakkın kaldı". Ödülü düğmenin bıraktığı iş verir (`odulVer` → tam bir kez); yarıda kapatma sessiz; yok/hata → `gelir.videoYok`.
+- Menü (ayarlar): "Satın almaları geri yükle" yalnızca `satinAlmaGorunur()` (üretim web'de gizli); "Uygunsuz reklamı bildir" `bildirmeYolu() === 'oyunIci'` iken, son reklam yoksa pasif + açıklama; neden penceresi → `reklamBildir`.
+- Seri kalkanı: `yeniOturum(veri, { kalkan: meta.avantajlar().kalkan })`; hazırken kalplerin yanında kalkan simgesi; kalkanlı yanlışta `oyun.kalkanKarsiladi` bildirimi, kalp kaybı sesi/duyurusu yok, dost şaşırır.
+- Seviye sonu ×2 ve günlük hediye düğmeleri meta API'si gelince (istek: `ofis/istekler/2026-12-04-17-15-odul-api.md`).

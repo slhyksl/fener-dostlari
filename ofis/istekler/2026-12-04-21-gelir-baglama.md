@@ -44,3 +44,10 @@ Uzak ayar sonradan gelirse: `gelir.ayarGuncelle(reklamAyariOlustur(yeniAyar.rekl
 
 ## 5. Metinler
 `gelir.test.baslik`, `gelir.test.odullu`, `gelir.test.gecis` ve dükkân/ayar metinleri için Ajan 34'e ayrı istek: `2026-12-04-21-gelir-metinleri.md`.
+
+## Yapıldı (Ajan 17, 2026-12-04T18:23:06.661Z)
+Arayüz kısmı: kurulum `main.ts` (`depo: kayitGelirDeposu`, `oturumBasladi`, `bekleyenleriIsle`, uzak ayar → `ayarGuncelle`); `seviyeBitti` her çözümde; bitiş ekranından
+Sonraki/Tekrar/Harita → `gecisDene` sonra sonraki ekran. Ödüllü reklam düğmeleri (ipucu, kalp, seri kurtarma) yalnızca `kalanOdullu > 0` iken, kalan hak altında;
+ödül `odulVer` ile tam bir kez (`arayuz/gelirKoprusu.ts`). Menüde "Satın almaları geri yükle" (yalnızca `satinAlmaGorunur()`) ve "Uygunsuz reklamı bildir".
+Dükkân ekranı ve seviye sonu ×2 / günlük hediye düğmeleri yok: ×2 ve hediye için meta API'si istendi (`2026-12-04-17-15-odul-api.md`).
+`arayuz/sahteReklam.ts` artık içe aktarılmıyor; dosya silinmedi (silme kullanıcı onayı ister).

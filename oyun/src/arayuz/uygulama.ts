@@ -15,8 +15,9 @@ import { ayarlariUygula } from './ayarlar.ts';
 import { haritaAc } from './harita.ts';
 import type { OyunKaydi } from './kayitKoprusu.ts';
 import { OyunEkrani } from './oyunEkrani.ts';
+import { bildirim } from './bildirim.ts';
+import { cozulenSeviyeSayisi, GelirKoprusu, odulluSonucAnahtari } from './gelirKoprusu.ts';
 import { dugme, pencereAc } from './pencere.ts';
-import { sahteOdulluReklam } from './sahteReklam.ts';
 import { paketEkle, paketliDunyalar, paketYukle, yukluPaket, type DunyaPaketi } from './seviyePaketleri.ts';
 import { isikSvg } from './ustSerit.ts';
 
@@ -40,10 +41,14 @@ export class Uygulama {
   private arkaDunya = 0;
   private acikPencere = 0;
   private readonly guvenliDinleyiciler: (() => void)[] = [];
+  /** Gelir katmanı (reklam, satın alma); main.ts bağlar. */
+  readonly gelir: GelirKoprusu;
+  private bitistenCikiliyor = false;
 
   /** `paket`: giriş noktasının önceden yüklediği dünya paketi (yoksa null; paketler tembel yüklenir). */
-  constructor(kap: HTMLElement, paket: DunyaPaketi | null, kayit: OyunKaydi) {
+  constructor(kap: HTMLElement, paket: DunyaPaketi | null, kayit: OyunKaydi, gelir: GelirKoprusu = new GelirKoprusu()) {
     this.kap = kap;
+    this.gelir = gelir;
     this.kayit = kayit;
     this.meta = kayit.meta;
     if (paket) paketEkle(paket);
@@ -125,13 +130,15 @@ export class Uygulama {
       dost: this.meta.seciliDost(),
       ilerleme: t('oyun.ilerleme', { dunya, no, toplam: paket.seviyeler.length }),
       hareketAzalt: this.hareketAzalt,
-      odulluReklam: sahteOdulluReklam,
+      odullu: this.gelir,
+      kalkan: avantaj.kalkan,
       anlik,
       oturumDegisti: (a) => this.kayit.surenOturumKaydet(veri.id, a),
       cozuldu: (y, kalpAlindi) => {
         const id = veri.id || seviyeKimligi(dunya, no);
         const sonuc = this.meta.seviyeBitti({ id, yildiz: y, kalpAlindi });
         void this.kayit.seviyeCozuldu(id, y);
+        this.gelir.seviyeBitti();
         this.guvenliAnBildir();
         return sonuc;
       },
@@ -148,12 +155,28 @@ export class Uygulama {
         bedavaIpucu: avantaj.bedavaIpucu,
         ipucuIzni: (bedavaHak) => this.ipucuIzni(bedavaHak),
       },
-      sonraki: () => void this.sonrakiSeviye(),
-      tekrar: () => void this.seviyeAc(dunya, no, true),
-      harita: () => void this.haritaAc(),
+      // Bitiş ekranından çıkış: geçiş reklamı (kurallar izin verirse) sonraki ekran açılmadan önce.
+      sonraki: () => void this.bitistenCik(() => this.sonrakiSeviye()),
+      tekrar: () => void this.bitistenCik(() => this.seviyeAc(dunya, no, true)),
+      harita: () => void this.bitistenCik(() => this.haritaAc()),
       menu: () => this.menuAc(),
     });
     return true;
+  }
+
+  /**
+   * Seviye bitiş ekranından sonraki ekrana geçiş. Geçiş reklamı yalnızca burada sorulur (şartname 2.9; ilk oturum,
+   * ilk 15 seviye, aralık ve günlük sınır gelir/reklamPolitikasi.ts'de). Reklam kapanmadan sonraki ekran açılmaz.
+   */
+  private async bitistenCik(git: () => Promise<unknown>): Promise<void> {
+    if (this.bitistenCikiliyor) return;
+    this.bitistenCikiliyor = true;
+    try {
+      await this.gelir.bitisSonrasi(cozulenSeviyeSayisi(this.meta.kayit));
+      await git();
+    } finally {
+      this.bitistenCikiliyor = false;
+    }
   }
 
   private async sonrakiSeviye(): Promise<void> {
@@ -213,14 +236,25 @@ export class Uygulama {
       });
       const m = document.createElement('p');
       m.textContent = t('ipucuOde.metin');
-      const reklam = dugme(t('ipucuOde.reklam'), async () => {
-        reklam.disabled = true;
-        const odul = await sahteOdulluReklam(t('reklam.testMetinOdul'));
-        reklam.disabled = false;
-        if (!odul) return;
-        sonuc = 'reklam';
-        p.kapat();
-      }, 'birincil');
+      p.govde.appendChild(m);
+      const kalan = this.gelir.kalan('ipucu');
+      if (kalan > 0) {
+        const reklam = dugme(t('odullu.ipucu'), async () => {
+          reklam.disabled = true;
+          const d = await this.gelir.izle('ipucu', () => {
+            sonuc = 'reklam';
+            return true;
+          });
+          reklam.disabled = false;
+          if (d === 'odul') {
+            p.kapat();
+            return;
+          }
+          const a = odulluSonucAnahtari(d);
+          if (a) bildirim(t(a), 2600);
+        }, 'birincil');
+        p.govde.append(reklam, kalanYazisi(kalan));
+      }
       const fiyat = EKONOMI.harcama.ipucu;
       const isikla = dugme(t('ipucuOde.isik', { fiyat }), () => {
         sonuc = this.meta.ipucuOde({ bedavaHak: false, isikla: true });
@@ -229,7 +263,7 @@ export class Uygulama {
       isikla.prepend(document.createRange().createContextualFragment(isikSvg(20)));
       isikla.classList.add('isikli');
       isikla.disabled = this.meta.isik < fiyat;
-      p.govde.append(m, reklam, isikla);
+      p.govde.append(isikla);
       if (isikla.disabled) {
         const y = document.createElement('small');
         y.className = 'dugme-aciklama';
@@ -264,12 +298,19 @@ export class Uygulama {
       bildirim(t('seri.kurtarildi'), 2600);
       void this.kayit.hemenYaz();
     };
-    const reklam = dugme(t('seri.kurtar.reklam'), async () => {
-      reklam.disabled = true;
-      const odul = await sahteOdulluReklam(t('reklam.testMetinOdul'));
-      reklam.disabled = false;
-      if (odul && this.meta.seriKurtar('reklam')) tamam();
-    }, 'birincil');
+    p.govde.appendChild(m);
+    const kalan = this.gelir.kalan('seriKurtarma');
+    if (kalan > 0) {
+      const reklam = dugme(t('odullu.seri'), async () => {
+        reklam.disabled = true;
+        const d = await this.gelir.izle('seriKurtarma', () => this.meta.seriKurtar('reklam'));
+        reklam.disabled = false;
+        if (d === 'odul') return tamam();
+        const a = odulluSonucAnahtari(d);
+        if (a) bildirim(t(a), 2600);
+      }, 'birincil');
+      p.govde.append(reklam, kalanYazisi(kalan));
+    }
     const isikla = dugme(t('seri.kurtar.isik', { fiyat: teklif.fiyat }), () => {
       if (this.meta.seriKurtar('isik')) tamam();
     });
@@ -277,7 +318,7 @@ export class Uygulama {
     isikla.classList.add('isikli');
     isikla.disabled = this.meta.isik < teklif.fiyat;
     const vazgec = dugme(t('seri.kurtar.vazgec'), () => p.kapat(), 'ikincil');
-    p.govde.append(m, reklam, isikla, vazgec);
+    p.govde.append(isikla, vazgec);
   }
 
   // ---------------------------------------------------------------- güncelleme (Ajan 19) bağlantısı
@@ -379,7 +420,67 @@ export class Uygulama {
       return l;
     };
     const kapat = dugme(t('ayarlar.kapat'), () => p.kapat(), 'birincil');
-    p.govde.append(harita, album, bastan, sesSatiri('ses', 'ayarlar.ses'), sesSatiri('muzik', 'ayarlar.muzik'), etiket, kapat);
+    p.govde.append(harita, album, bastan, sesSatiri('ses', 'ayarlar.ses'), sesSatiri('muzik', 'ayarlar.muzik'), etiket, ...this.gelirAyarlari(), kapat);
+  }
+
+  /** Ayarlarda gelir satırları: "Satın almaları geri yükle" (Apple 3.1.1) ve "Uygunsuz reklamı bildir" (Apple 2.5.18). */
+  private gelirAyarlari(): HTMLElement[] {
+    const g = this.gelir.yonetici;
+    if (!g) return [];
+    const ogeler: HTMLElement[] = [];
+    // Üretim web sürümünde satın alma kapalı: geri yükleme düğmesi de gizli.
+    if (g.satinAlmaGorunur()) {
+      const geri = dugme(t('gelir.geriYukle'), async () => {
+        geri.disabled = true;
+        const r = await g.geriYukle();
+        geri.disabled = false;
+        if (r.durum !== 'tamam') return bildirim(t('gelir.satin.hata'), 3200);
+        void this.kayit.hemenYaz();
+        bildirim(r.geriGelen.length > 0 ? t('gelir.geriYuklendi', { sayi: r.geriGelen.length }) : t('gelir.geriYukleYok'), 3200);
+      }, 'ikincil');
+      ogeler.push(geri);
+    }
+    if (this.gelir.bildirmeOyunIci()) {
+      const son = g.sonReklam();
+      const bildir = dugme(t('gelir.bildir'), () => this.reklamBildirAc(), 'ikincil');
+      bildir.disabled = son === null;
+      ogeler.push(bildir);
+      if (!son) {
+        const y = document.createElement('small');
+        y.className = 'dugme-aciklama';
+        y.textContent = t('gelir.bildirReklamYok');
+        ogeler.push(y);
+      }
+    }
+    return ogeler;
+  }
+
+  /** Son gösterilen reklamı bildirme penceresi: neden seçilir, gönderilir. */
+  private reklamBildirAc(): void {
+    const g = this.gelir.yonetici;
+    if (!g) return;
+    this.acikPencere++;
+    const p = pencereAc({
+      baslik: t('gelir.bildir'),
+      kapatilabilir: true,
+      sinif: 'pencere-bildir',
+      kapaninca: () => {
+        this.acikPencere--;
+      },
+    });
+    const m = document.createElement('p');
+    m.textContent = t('gelir.bildirMetin');
+    p.govde.appendChild(m);
+    for (const neden of ['uygunsuz', 'yasaUygunDegil', 'yaniltici', 'diger'] as const) {
+      const b = dugme(t(`gelir.neden.${neden}`), async () => {
+        for (const x of p.govde.querySelectorAll('button')) x.disabled = true;
+        const oldu = await g.reklamBildir(neden);
+        p.kapat();
+        bildirim(t(oldu ? 'gelir.bildirildi' : 'gelir.satin.hata'), 3200);
+      });
+      p.govde.appendChild(b);
+    }
+    p.govde.appendChild(dugme(t('genel.iptal'), () => p.kapat(), 'ikincil'));
   }
 
   private ekranlariKapat(): void {
@@ -392,12 +493,12 @@ export class Uygulama {
   }
 }
 
-/** Kısa, kendiliğinden kaybolan bildirim (ekran okuyucuya da duyurulur). */
-export function bildirim(metin: string, sureMs = 4200): void {
-  const b = document.createElement('div');
-  b.className = 'bildirim';
-  b.setAttribute('role', 'status');
-  b.textContent = metin;
-  document.body.appendChild(b);
-  window.setTimeout(() => b.remove(), sureMs);
+export { bildirim };
+
+/** Ödüllü reklam düğmesinin altındaki "bugün kalan" yazısı. */
+function kalanYazisi(kalan: number): HTMLElement {
+  const y = document.createElement('small');
+  y.className = 'dugme-aciklama';
+  y.textContent = t('odullu.kalan', { sayi: kalan });
+  return y;
 }

@@ -52,6 +52,7 @@ button { font: inherit; color: inherit; }
 .ust-cubuk { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; }
 .kalpler { display: flex; gap: 2px; min-width: 96px; }
 .kalp { display: inline-grid; width: 30px; height: 30px; place-items: center; }
+.kalpler .kalkan { display: inline-grid; width: 30px; height: 30px; place-items: center; color: var(--dunya-vurgu, #ffd27a); opacity: .9; }
 .kalp.kirildi { animation: kalp-kirilma 300ms ease-out 1; }
 @keyframes kalp-kirilma { 0% { transform: scale(1.25) rotate(0); } 40% { transform: scale(.85) rotate(-12deg); } 100% { transform: scale(1) rotate(0); } }
 .seviye-no { font-weight: 700; font-size: 1.1rem; letter-spacing: .02em; font-variant-numeric: tabular-nums; }

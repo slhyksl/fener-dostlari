@@ -15,7 +15,8 @@ import { dostMetinleri } from './metaGorunum.ts';
 import { IsikSayaci, SeriGostergesiOgesi, isikSvg } from './ustSerit.ts';
 import { ipucuHucresi } from './ipucu.ts';
 import { dugme, pencereAc, type Pencere } from './pencere.ts';
-import type { OdulluReklam } from './sahteReklam.ts';
+import { bildirim } from './bildirim.ts';
+import { odulluSonucAnahtari, type OdulluBaglanti } from './gelirKoprusu.ts';
 import { kalpSvg, SIMGE, yildizSvg } from './simgeler.ts';
 
 export interface OyunEkraniSecenekleri {
@@ -26,7 +27,10 @@ export interface OyunEkraniSecenekleri {
   /** Öğretici işaret gösterilsin mi (ilk seviye, henüz çözülmemiş). */
   ogretici: boolean;
   hareketAzalt: () => boolean;
-  odulluReklam: OdulluReklam;
+  /** Ödüllü reklam (yalnızca oyuncu düğmeye basınca; kalan hak 0 ise düğme yok). */
+  odullu: OdulluBaglanti;
+  /** Kusursuz Seri kalkanı (kademe ≥ 2): seviyedeki ilk yanlış kalp götürmez. */
+  kalkan?: boolean;
   /** Seviye çözüldü; meta sonucu (ışık, seri, yeni dost) sonuç penceresinde gösterilir. */
   cozuldu: (yildiz: 1 | 2 | 3, kalpAlindi: boolean) => SeviyeSonucu | null | void;
   /** Tahtada feneri taşıyan (seçili) dost. */
@@ -94,7 +98,7 @@ export class OyunEkrani {
 
   constructor(kap: HTMLElement, s: OyunEkraniSecenekleri) {
     this.s = s;
-    this.oturum = yeniOturum(s.veri);
+    this.oturum = yeniOturum(s.veri, { kalkan: s.kalkan === true });
     if (s.anlik) {
       try {
         this.oturum.geriYukle(s.anlik);
@@ -230,8 +234,16 @@ export class OyunEkrani {
         this.s.oturumDegisti?.(this.oturum.cozuldu ? null : this.oturum.anlikGoruntu());
         break;
       case 'yanlis':
-        this.duyur(t('oyun.kalpKaybedildi'));
         this.dostIfade('saskin');
+        if (o.kalkan) {
+          // Kalkan karşıladı: kalp gitmedi, azarlama yok.
+          const m = t('oyun.kalkanKarsiladi');
+          this.duyur(m);
+          bildirim(m, 2600);
+          this.guncelle();
+          break;
+        }
+        this.duyur(t('oyun.kalpKaybedildi'));
         if (this.oturum.kip === 'yolculuk') oynat('kalpKaybi', { gecikme: 0.25 });
         break;
       case 'kalpBitti':
@@ -259,8 +271,10 @@ export class OyunEkrani {
       const kirildi = i >= kalp && i < this.oncekiKalp;
       html += `<span class="kalp${i < kalp ? ' dolu' : ''}${kirildi ? ' kirildi' : ''}">${kalpSvg(i < kalp)}</span>`;
     }
+    if (o.kalkanHazir) html += `<span class="kalkan" title="${t('oyun.kalkanHazir')}">${SIMGE.kalkan}</span>`;
     this.kalpler.innerHTML = html;
-    this.kalpler.setAttribute('aria-label', t('oyun.kalpDurumu', { sayi: kalp }));
+    const kalpEtiket = t('oyun.kalpDurumu', { sayi: kalp });
+    this.kalpler.setAttribute('aria-label', o.kalkanHazir ? `${kalpEtiket}. ${t('oyun.kalkanHazir')}` : kalpEtiket);
     this.oncekiKalp = kalp;
     this.dGeri.disabled = !o.geriAlinabilir || o.cozuldu;
     this.dIleri.disabled = !o.ileriAlinabilir || o.cozuldu;
@@ -404,20 +418,34 @@ export class OyunEkrani {
     this.pencere = p;
     const metin = document.createElement('p');
     metin.textContent = t('kalpBitti.metin');
-    const al = dugme(t('kalpBitti.kalpAl'), async () => {
-      al.disabled = true;
-      const odul = await this.s.odulluReklam();
-      al.disabled = false;
-      if (!odul || this.bitti) return;
-      this.pencere = null;
-      p.kapat();
-      this.oturum.kalpEkle(1);
-      this.duyur(t('reklam.tamam'));
-    }, 'birincil');
-    const alt = document.createElement('small');
-    alt.className = 'dugme-aciklama';
-    alt.textContent = t('kalpBitti.reklam');
-    p.govde.append(metin, al, alt);
+    p.govde.append(metin);
+    const kalan = this.s.odullu.kalan('kalp');
+    if (kalan > 0) {
+      // Ödül düğmeden önce açıkça yazılı; düğme "reklam izle" der; kalan hak görünür.
+      const al = dugme(t('odullu.kalp'), async () => {
+        al.disabled = true;
+        const d = await this.s.odullu.izle('kalp', () => {
+          if (this.bitti || !this.oturum.kilitli) return false;
+          this.oturum.kalpEkle(1);
+          return true;
+        });
+        al.disabled = false;
+        if (this.bitti) return;
+        if (d === 'odul') {
+          this.pencere = null;
+          p.kapat();
+          this.duyur(t('reklam.tamam'));
+          bildirim(t('reklam.tamam'), 2000);
+          return;
+        }
+        const a = odulluSonucAnahtari(d);
+        if (a) bildirim(t(a), 2600);
+      }, 'birincil');
+      const alt = document.createElement('small');
+      alt.className = 'dugme-aciklama';
+      alt.textContent = t('odullu.kalan', { sayi: kalan });
+      p.govde.append(al, alt);
+    }
     const e = this.s.ekonomi;
     if (e) {
       const yeter = e.isik() >= e.kalpFiyati;

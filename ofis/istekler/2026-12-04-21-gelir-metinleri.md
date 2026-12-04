@@ -17,3 +17,8 @@ Arayüz bağlanınca (Ajan 17) gerekecek metinler (anahtar adlarını Ajan 17 il
 - Fiyat yerine geliştirme kipi metni: "Deneme (ücretsiz)"
 
 Eski `reklam.testBaslik` / `reklam.testMetin` anahtarları `arayuz/sahteReklam.ts` kaldırılınca kullanılmaz olur.
+
+## Yapıldı (Ajan 34 şapkasıyla Ajan 17, 2026-12-04T18:23:06.661Z)
+tr/en eklendi: `gelir.test.baslik|odullu|gecis`, `gelir.videoYok`, `gelir.geriYukle|geriYuklendi|geriYukleYok`, `gelir.bildir|bildirMetin|bildirReklamYok|bildirildi`,
+`gelir.neden.uygunsuz|yasaUygunDegil|yaniltici|diger`, `gelir.reklamsizNot`, `gelir.fiyatDeneme`, `gelir.satin.alindi|bekliyor|vazgecildi|hata`; ayrıca düğmeler
+`odullu.ipucu|kalp|seri` ("Reklam izle: …"), `odullu.kalan`. Eski `reklam.testBaslik/testMetin/testMetinOdul` artık kullanılmıyor (silinmedi).
