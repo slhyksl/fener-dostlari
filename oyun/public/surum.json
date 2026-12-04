@@ -1,16 +1,16 @@
 {
-  "surum": "0.2.0",
+  "surum": "0.3.0",
   "tarih": "2026-12-04",
   "yenilikler": {
     "tr": [
-      "Oyun artık oynanabilir: Ateş Böceği Ormanı'nın ilk 30 seviyesi.",
-      "Fener koy, ışığın akışını izle; her köşeyi aydınlat.",
-      "Nedenini anlatan ipuçları, sınırsız geri al ve yaprak notları."
+      "8 dünya ve 600 seviye: su, baykuş, ayna, mum, çit, kovuk ve renkli fener kuralları.",
+      "Yolculuk haritası, fener dostu albümü, ışık tanesi ve Kusursuz Seri.",
+      "Oyun internetsiz de açılır ve kendini güncel tutar."
     ],
     "en": [
-      "The game is now playable: the first 30 levels of Firefly Forest.",
-      "Place lanterns, watch the light flow, brighten every corner.",
-      "Hints that explain why, unlimited undo and leaf notes."
+      "8 worlds and 600 levels: water, owls, mirrors, candles, fences, hollows and colored lanterns.",
+      "Journey map, lantern pal album, light motes and the Perfect Streak.",
+      "The game opens offline and keeps itself up to date."
     ]
   }
 }

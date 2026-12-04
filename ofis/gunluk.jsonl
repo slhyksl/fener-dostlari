@@ -92,3 +92,61 @@
 {"zaman":"2026-12-04T17:39:24.677Z","ajan":"24","olay":"STIL.md süreleri kurallar.md §7'ye bağlandı (istek 05-his-sayilari yapıldı)"}
 {"zaman":"2026-12-04T17:39:24.867Z","ajan":"26","olay":"EFEKT.md süreleri kurallar.md §7'ye bağlandı (istek 26-kutlama-ve-efekt-sureleri yapıldı)"}
 {"zaman":"2026-12-04T17:40:32.577Z","ajan":"01","olay":"K1 tamamlandı, 0.2.0 yayında"}
+{"zaman":"2026-12-04T17:41:16.528Z","ajan":"15","olay":"K3 meta mantığına başladı"}
+{"zaman":"2026-12-04T17:42:42.000Z","ajan":"21","olay":"Gelir katmanı işine başladı (oyun/src/gelir)"}
+{"zaman":"2026-12-04T17:47:51.432Z","ajan":"15","olay":"K3 meta mantığı teslim (oyun/src/meta, 32 test); ekranlar için devir","hedef":"17"}
+{"zaman":"2026-12-04T17:47:51.432Z","ajan":"15","olay":"İstekler: 14 seri kalkanı, 16 meta V2 alanları","hedef":"14"}
+{"zaman":"2026-12-04T17:47:51.439Z","ajan":"17","olay":"K3 harita ve albüm ekranlarına başladı"}
+{"zaman":"2026-12-04T17:49:20.000Z","ajan":"19","olay":"PWA bitti: SW çevrimdışı açılış ve güncelleme devri Chrome'da denendi; oyuna bağlama isteği bırakıldı","hedef":"17"}
+{"zaman":"2026-12-04T17:49:20.000Z","ajan":"19","olay":"Günlük bulmaca paketleri ve gömülü yedek paket istendi","hedef":"11"}
+{"zaman":"2026-12-04T17:49:20.000Z","ajan":"19","olay":"PNG ve apple-touch simgeleri istendi (SVG geçici)","hedef":"27"}
+{"zaman":"2026-12-04T17:49:20.000Z","ajan":"22","olay":"npm run surum betiği eklendi (surum.json, package.json, DEGISIKLIKLER.md)"}
+{"zaman":"2026-12-04T17:50:04.000Z","ajan":"21","olay":"Gelir katmanını arayüze bağlama isteği (ofis/istekler/2026-12-04-21-gelir-baglama.md)","hedef":"17"}
+{"zaman":"2026-12-04T17:50:04.000Z","ajan":"21","olay":"Gelir metinleri isteği (gelir.test.*)","hedef":"34"}
+{"zaman":"2026-12-04T17:50:04.000Z","ajan":"21","olay":"Gelir durumunu kayda alma isteği","hedef":"16"}
+{"zaman":"2026-12-04T17:50:04.000Z","ajan":"21","olay":"Gelir katmanı teslim edildi (oyun/src/gelir, 50 test)"}
+{"zaman":"2026-12-04T17:50:51.000Z","ajan":"27","olay":"Uygulama simgesi işine başladı"}
+{"zaman":"2026-12-04T17:51:11.205Z","ajan":"37","olay":"bekci.ps1 ve ofis sekmeleri işine başladı"}
+{"zaman":"2026-12-04T17:55:54.000Z","ajan":"27","olay":"Uygulama simgesi teslim edildi: 3 alternatif, A seçildi, 5 PNG, manifest icons"}
+{"zaman":"2026-12-04T17:55:54.000Z","ajan":"27","olay":"index.html favicon/apple-touch-icon bağlantı isteği","hedef":"17"}
+{"zaman":"2026-12-04T17:55:54.000Z","ajan":"27","olay":"Simge ve manifest testleri isteği","hedef":"28"}
+{"zaman":"2026-12-04T17:57:44.554Z","ajan":"37","olay":"bekci.ps1 ve ofis sekmeleri (raporlar, istekler) teslim edildi"}
+{"zaman":"2026-12-04T17:57:44.554Z","ajan":"37","olay":"Ofis sunucusu uç testleri isteği bırakıldı","hedef":"28"}
+{"zaman":"2026-12-04T17:57:56.000Z","ajan":"28","olay":"Simge ve manifest testleri yazıldı (16 test, yeşil)"}
+{"zaman":"2026-12-04T17:57:56.000Z","ajan":"28","olay":"simge-png.mjs için .d.mts tür bildirimi isteği","hedef":"27"}
+{"zaman":"2026-12-04T17:58:57.000Z","ajan":"25","olay":"dostAnimasyonCss süreleri §7 ile eşitleme başladı"}
+{"zaman":"2026-12-04T18:00:44.000Z","ajan":"25","olay":"Dost animasyon süreleri §7 ile eşitlendi (sevinç 400 ms); titreme/nefes süresi için §7 isteği","hedef":"05"}
+{"zaman":"2026-12-04T18:01:00.283Z","ajan":"17","olay":"K3 harita/albüm/üst şerit teslim; 03-34 dil taşıma ve 19-pwa-baglama istekleri kapatıldı; uçtan uca Chrome denemesi konsol hatasız","hedef":"30"}
+{"zaman":"2026-12-04T18:01:43.000Z","ajan":"05","olay":"§7 dost titreme/nefes süreleri işine başladı (istek 25)"}
+{"zaman":"2026-12-04T18:02:16.000Z","ajan":"05","olay":"kurallar.md v1.2 §7 dost titreme/nefes/şaşkın süreleri; 25 isteği kapatıldı; sabitleri zamanlama.ts'e taşıma isteği","hedef":"13"}
+{"zaman":"2026-12-04T18:02:24.000Z","ajan":"28","olay":"Ofis sunucusu uç testleri işine başladı (istek 37-28)"}
+{"zaman":"2026-12-04T18:03:43.000Z","ajan":"16","olay":"KayitV2 işine başladı (istekler 15-16 meta alanları, 21 gelir kaydı)"}
+{"zaman":"2026-12-04T18:04:02.808Z","ajan":"13","olay":"Dost titreme/nefes süreleri zamanlama.ts içine taşındı (DOST_TITREME_MS, DOST_NEFES_MS); Ajan 25 adımıyla DOST_SURELERI bağlandı; istek 2026-12-04-05 yapıldı"}
+{"zaman":"2026-12-04T18:04:03.000Z","ajan":"28","olay":"Ofis sunucusu uç testleri teslim (10 test); 37-28 isteği kapatıldı","hedef":"37"}
+{"zaman":"2026-12-04T18:08:50.000Z","ajan":"14","olay":"Seri kalkanı işine başladı (istek 15-14)"}
+{"zaman":"2026-12-04T18:11:21.626Z","ajan":"16","olay":"KayitV2 (meta alanları, gelir, kozmetik) teslim edildi","hedef":"17"}
+{"zaman":"2026-12-04T18:11:21.830Z","ajan":"14","olay":"Seri kalkanı oturumda teslim edildi","hedef":"17"}
+{"zaman":"2026-12-04T18:12:20.852Z","ajan":"17","olay":"Gelir bağlama, kayıt V2 gelir deposu ve seri kalkanı arayüz işine başladı"}
+{"zaman":"2026-12-04T18:23:06.661Z","ajan":"17","olay":"Gelir katmanı, kayıt V2 gelir deposu, seri kalkanı ve gelir metinleri arayüze bağlandı; ×2/günlük hediye için meta API istendi","hedef":"15"}
+{"zaman":"2026-12-04T18:24:54.009Z","ajan":"15","olay":"Ödül API'si: seviye sonu ×2, günlük hediye, ipucuEkle (istek 17-15)"}
+{"zaman":"2026-12-04T18:24:54.169Z","ajan":"17","olay":"Seviye sonu ×2 ve günlük hediye düğmeleri (Ajan 15 şapkasıyla)"}
+{"zaman":"2026-12-04T18:35:36.442Z","ajan":"15","olay":"Ödül API'si teslim edildi (×2, günlük hediye, ipucuEkle); şema alanları Ajan 16'da"}
+{"zaman":"2026-12-04T18:35:36.523Z","ajan":"17","olay":"Seviye sonu ×2 ve günlük hediye arayüze bağlandı"}
+{"zaman":"2026-12-04T18:35:36.000Z","ajan":"15","olay":"Günlük hediye kayıt alanları için istek","hedef":"16"}
+{"zaman":"2026-12-04T18:39:26.418Z","ajan":"16","olay":"Kayıt V2: günlük hediye hakları şemaya alındı (istek 15-16 hediye-alanlari yapıldı)","hedef":"15"}
+{"zaman":"2026-12-04T18:53:51.380Z","ajan":"10","olay":"K2 Ajan 10 işleri bitti: B2 hücre düzeyi, kurala özgü gerekçeler (ozel.ts), B8 imza; ipucu cümleleri için istek","hedef":"12"}
+{"zaman":"2026-12-04T18:53:51.380Z","ajan":"11","olay":"K2 Ajan 11 işleri bitti: 600 seviye, 427 günlük, seviye:dogrula 1881/1881, bot 2 tur ayar; kalan eğri bulguları için istek","hedef":"06"}
+{"zaman":"2026-12-04T18:55:37Z","ajan":"30","olay":"K2 kod incelemesi başladı (79713b2..HEAD)"}
+{"zaman":"2026-12-04T18:57:42.000Z","ajan":"12","olay":"Başladı: kurala özgü ipucu cümleleri (11 tür) ve D2–D8 kural kartları + Kurallar menüsü (17 şapkasıyla)"}
+{"zaman":"2026-12-04T19:01:59Z","ajan":"30","olay":"K2 inceleme: kayıt kurtarma tek geçersiz alanda ilerlemeyi sıfırlıyor (B1, önemli) isteği","hedef":"16"}
+{"zaman":"2026-12-04T19:01:59Z","ajan":"30","olay":"K2 inceleme: güncelleme yenilemesi kutlama sırasında (B2, önemli) isteği","hedef":"17"}
+{"zaman":"2026-12-04T19:01:59Z","ajan":"30","olay":"K2 kod incelemesi bitti: engelleyici yok; rapor ofis/raporlar/inceleme/2026-12-04-k2.md"}
+{"zaman":"2026-12-04T19:04:50.385Z","ajan":"16","olay":"B1 kayıt kurtarma işine başladı"}
+{"zaman":"2026-12-04T19:09:05.209Z","ajan":"16","olay":"B1 kayıt kurtarma bitti: alan düzeyinde onarım, salt okunur ileri sürüm, kurtarmaOncesi yedek kopyası; 13 yeni test"}
+{"zaman":"2026-12-04T19:09:05.334Z","ajan":"16","olay":"İstek: salt okunur kayıt için güncelle bildirimi ve içe aktarma sonrası yenileme","hedef":"17"}
+{"zaman":"2026-12-04T19:17:58.000Z","ajan":"12","olay":"Teslim: kurala özgü ipucu cümleleri + D2–D8 kural kartları + Kurallar menüsü + mum/renk tür rozeti; tsc/test/derle/dogrula geçti, başsız Chrome D2–D8 doğrulandı"}
+{"zaman":"2026-12-04T19:17:58.000Z","ajan":"12","olay":"İstek: kural kartı görüldü bilgisi için kayıt alanı (şimdilik basarimlar.sayaclar)","hedef":"16"}
+{"zaman":"2026-12-04T19:17:58.000Z","ajan":"12","olay":"İstek: D2-1 ve D6-1 öğretici tahtalarında kurala özgü ipucu çıkmıyor","hedef":"10"}
+{"zaman":"2026-12-04T19:17:58.000Z","ajan":"12","olay":"Bilgi/onay: mum ve renkli fenere tür rozeti (ortam.ts + tahta.ts)","hedef":"26"}
+{"zaman":"2026-12-04T19:23:24.000Z","ajan":"17","olay":"K2 B2/B3/B4 + salt okunur kayıt bildirimi teslim; testler ve derleme geçti"}
+{"zaman":"2026-12-04T19:23:24.000Z","ajan":"17","olay":"guncelleme/BENIOKU.md güvenli an örneği için istek","hedef":"19"}
