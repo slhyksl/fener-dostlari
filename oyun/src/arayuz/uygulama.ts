@@ -7,6 +7,7 @@ import { dusukGucMu, sistemHareketAzalt } from '../efekt/cihaz.ts';
 import { dostAnimasyonCss } from '../sanat/dostlar.ts';
 import { dunyaArkaPlanSvg } from '../sanat/ortam.ts';
 import { dunyaPaleti } from '../sanat/palet.ts';
+import { sesAyarlariniUygula } from '../ses/index.ts';
 import type { TahtaSeviyesi } from '../tahta/index.ts';
 import { ayarlariUygula } from './ayarlar.ts';
 import { acilisSeviyesi, seviyeAcikMi } from './ilerleme.ts';
@@ -125,8 +126,23 @@ export class Uygulama {
     const yazi = document.createElement('span');
     yazi.textContent = t('ayarlar.hareketAzalt');
     etiket.append(kutu, yazi);
+    const sesSatiri = (tur: 'ses' | 'muzik', anahtar: string) => {
+      const l = document.createElement('label');
+      l.className = 'ayar-satiri';
+      const k = document.createElement('input');
+      k.type = 'checkbox';
+      k.checked = this.kayit.sesAyarlari()[tur] > 0;
+      k.addEventListener('change', () => {
+        this.kayit.sesAnahtari(tur, k.checked);
+        sesAyarlariniUygula(this.kayit.sesAyarlari());
+      });
+      const y = document.createElement('span');
+      y.textContent = t(anahtar);
+      l.append(k, y);
+      return l;
+    };
     const kapat = dugme(t('ayarlar.kapat'), () => p.kapat(), 'birincil');
-    p.govde.append(seviyeler, bastan, etiket, kapat);
+    p.govde.append(seviyeler, bastan, sesSatiri('ses', 'ayarlar.ses'), sesSatiri('muzik', 'ayarlar.muzik'), etiket, kapat);
   }
 
   private ekranlariKapat(): void {

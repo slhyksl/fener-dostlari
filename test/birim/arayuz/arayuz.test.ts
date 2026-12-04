@@ -115,6 +115,17 @@ describe('kayıt köprüsü', () => {
     expect(s.kayit.ayarlar.hareketAzalt).toBe(true);
     expect(s.k.ayarlar().hareketAzalt).toBe(true);
   });
+  it('ses/müzik anahtarı: kapalı 0, açılınca önceki düzey ya da varsayılan', () => {
+    const s = sahte();
+    s.kayit.ayarlar.ses = 0.5;
+    s.k.sesAnahtari('ses', false);
+    expect(s.k.sesAyarlari().ses).toBe(0);
+    s.k.sesAnahtari('ses', true);
+    expect(s.k.sesAyarlari().ses).toBe(yeniKayit().ayarlar.ses);
+    s.k.sesAnahtari('muzik', true);
+    expect(s.k.sesAyarlari().muzik).toBe(s.kayit.ayarlar.muzik);
+    expect(s.k.sesAyarlari().muzik).toBeGreaterThan(0);
+  });
   it('içe aktarma hataları dil anahtarlarına eşlenir ve anahtarlar iki dilde var', () => {
     for (const kod of ['bicim', 'surum', 'dogrulama'] as const) {
       const a = iceAktarmaHataAnahtari(new GecisHatasi(kod, 'x'));

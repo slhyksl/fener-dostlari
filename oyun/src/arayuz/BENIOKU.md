@@ -27,3 +27,11 @@ Biçimi kanıtlayan yazıcılar (`ilerlemeKaydet`, `ayarlarKaydet`) yalnızca ge
 - `--yazi-olcek` (0.85–1.4): kök yazı boyutu çarpanı.
 - `--el-yonu` (`row` / `row-reverse`) ve kök sınıf `sol-el`: alt düğmeler aynalanır.
 - Kök sınıf `hareket-azalt`: CSS animasyonları kapanır; tahta ve efektler `hareketAzalt()` ile ayrıca anında akar.
+
+## Ses (oyun/src/ses, Ajan 18)
+- `main.ts`: `sesKur()` + `sesAyarlariniUygula(kayit.ayarlar)`.
+- Oyun ekranı açılınca `muzikBaslat(dunya)`; çözülünce `seviyeTamam` + `muzikYukselis()`; sonuç yıldızları CSS düşüşüyle eş `yildiz` 1..3.
+- Geri al / ileri al: `oynat('geriAl')`, hamle `tahta.sessizce()` içinde yapılır (tahtanın kondu/kaldirildi sesi çift çalmasın).
+- `ipucu`, `kalpKaybi` (0,25 sn gecikme, yalnızca yolculuk), `tik` (menü, yaprak kipi, pencere düğmeleri).
+- Tahta sesleri (kondu + ışık akışı, kalktı, yanlış, konamaz, yaprak) `TahtaGorunumu` içinde (`ses` seçeneği).
+- Menüde Ses / Müzik anahtarı: kapalı = 0, açık = önceki düzey ya da varsayılan (`OyunKaydi.sesAnahtari`, kayda yazılır).

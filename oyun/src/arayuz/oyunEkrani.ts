@@ -7,6 +7,7 @@ import { dusukGucMu } from '../efekt/cihaz.ts';
 import { Kutlama } from '../efekt/kutlama.ts';
 import { yeniOturum, type AnlikGoruntu, type Oturum, type OyunOlayi } from '../oynanis/index.ts';
 import { dostSvg } from '../sanat/dostlar.ts';
+import { muzikBaslat, muzikYukselis, oynat } from '../ses/index.ts';
 import { dunyaPaleti, ORTAK } from '../sanat/palet.ts';
 import { TahtaGorunumu, varsayilanDost, type TahtaSeviyesi } from '../tahta/index.ts';
 import { ipucuHucresi } from './ipucu.ts';
@@ -100,7 +101,10 @@ export class OyunEkrani {
     const menu = bul<HTMLButtonElement>('.d-menu');
     menu.innerHTML = SIMGE.menu;
     menu.setAttribute('aria-label', t('oyun.menu'));
-    menu.addEventListener('click', () => s.menu());
+    menu.addEventListener('click', () => {
+      oynat('tik');
+      s.menu();
+    });
     const kapat = bul<HTMLButtonElement>('.d-ipucu-kapat');
     kapat.innerHTML = SIMGE.kapat;
     kapat.setAttribute('aria-label', t('oyun.ipucuKapat'));
@@ -114,9 +118,13 @@ export class OyunEkrani {
       b.addEventListener('click', f);
       return b;
     };
-    this.dGeri = alt('.d-geri', SIMGE.geriAl, t('oyun.geriAl'), () => this.oturum.geriAl());
-    this.dIleri = alt('.d-ileri', SIMGE.ileriAl, t('oyun.ileriAl'), () => this.oturum.ileriAl());
-    this.dYaprak = alt('.d-yaprak', SIMGE.yaprak, t('oyun.notKipi'), () => this.oturum.notKipiAyarla());
+    // Geri al / ileri al kendi sesini çalar; yaydığı kondu/kaldirildi olaylarının sesi susturulur.
+    this.dGeri = alt('.d-geri', SIMGE.geriAl, t('oyun.geriAl'), () => this.gecmisHamlesi(() => this.oturum.geriAl()));
+    this.dIleri = alt('.d-ileri', SIMGE.ileriAl, t('oyun.ileriAl'), () => this.gecmisHamlesi(() => this.oturum.ileriAl()));
+    this.dYaprak = alt('.d-yaprak', SIMGE.yaprak, t('oyun.notKipi'), () => {
+      oynat('tik');
+      this.oturum.notKipiAyarla();
+    });
     this.dIpucu = alt('.d-ipucu', SIMGE.ipucu, t('oyun.ipucu'), () => this.ipucuIste());
 
     kap.replaceChildren(kok);
@@ -125,6 +133,7 @@ export class OyunEkrani {
       dunya: s.dunya,
       hareketAzalt: s.hareketAzalt,
       dostSec: (h) => varsayilanDost(s.dunya, h),
+      ses: oynat,
       dokunuldu: () => this.isaretGizle(),
     });
 
@@ -144,6 +153,7 @@ export class OyunEkrani {
     }
 
     this.abonelik = this.oturum.abone((o) => this.olay(o));
+    muzikBaslat(s.dunya);
     document.addEventListener('visibilitychange', this.gorunurlukDegisti);
     this.guncelle();
   }
@@ -159,6 +169,7 @@ export class OyunEkrani {
         break;
       case 'yanlis':
         this.duyur(t('oyun.kalpKaybedildi'));
+        if (this.oturum.kip === 'yolculuk') oynat('kalpKaybi', { gecikme: 0.25 });
         break;
       case 'kalpBitti':
         window.setTimeout(() => this.kalpBittiAc(), 450);
@@ -199,6 +210,11 @@ export class OyunEkrani {
   private duyur(m: string): void {
     this.canli.textContent = '';
     window.setTimeout(() => (this.canli.textContent = m), 30);
+  }
+
+  private gecmisHamlesi(f: () => boolean): void {
+    const oldu = this.tahta.sessizce(f);
+    if (oldu) oynat('geriAl');
   }
 
   // ---------------------------------------------------------------- öğretici
@@ -266,9 +282,11 @@ export class OyunEkrani {
       ip = { tur: 'koy', hucreler: [h], vurgula: [], anahtar: '', degiskenler: {} };
     }
     if (ip.tur === 'bitti' || ip.tur === 'yok') {
+      oynat('tik');
       this.baloncukGoster(t(ip.anahtar, ip.degiskenler));
       return;
     }
+    oynat('ipucu');
     this.tahta.ipucuGoster(ip.hucreler, ip.vurgula, ip.tur);
     if (ip.anahtar) this.baloncukGoster(t(ip.anahtar, ip.degiskenler));
     o.ipucuKullanildi();
@@ -324,6 +342,8 @@ export class OyunEkrani {
 
   private cozuldu(yildiz: 1 | 2 | 3): void {
     this.s.cozuldu(yildiz);
+    oynat('seviyeTamam');
+    muzikYukselis();
     this.ipucuKapat();
     this.isaretGizle();
     this.duyur(t('oyun.cozuldu'));
@@ -366,6 +386,8 @@ export class OyunEkrani {
       y.style.setProperty('--sira', String(i));
       y.innerHTML = yildizSvg(44);
       yildizlar.appendChild(y);
+      // CSS yıldız düşüşüyle eş: 500 ms + sıra × 180 ms (hareket azaltmada beklemeden)
+      if (i < yildiz) oynat('yildiz', { adim: i + 1, gecikme: this.s.hareketAzalt() ? i * 0.12 : 0.5 + i * 0.18 });
     }
     const sonraki = dugme(t('sonuc.sonraki'), () => this.s.sonraki(), 'birincil');
     const tekrar = dugme(t('sonuc.tekrar'), () => this.s.tekrar());

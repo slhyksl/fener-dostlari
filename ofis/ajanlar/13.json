@@ -5,9 +5,13 @@
   "oda": "Mühendislik Odası",
   "hayvan": "✨",
   "durum": "inceleniyor",
-  "is": "Tahta teslim edildi (ekranla birlikte tarayıcıda denendi)",
-  "guncelleme": "2026-12-04T17:32:55.482Z",
+  "is": "Tahta sesleri teslim edildi",
+  "guncelleme": "2026-12-04T17:37:33.335Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T17:37:33.335Z",
+      "ozet": "Tahta sesleri: fenerKondu (yeni aydınlanan sayısı), ışık akışı gecikmeli, kalktı/yanlış/konamaz/yaprak; sessizce() ile geri al çift ses yok; 4 test"
+    },
     {
       "zaman": "2026-12-04T17:17:37.253Z",
       "ozet": "oyun/src/tahta: Canvas 2D tahta, kare kare ışık akışı, birikim, geri çekilme, çakışma hattı, verilen parça kaidesi, Pointer Events + uzun basma + oturma, durağan döngü; 28 test"

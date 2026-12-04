@@ -5,6 +5,7 @@ import './arayuz/stil.css';
 import dunya1 from '../../tasarim/seviyeler/dunya-1.json';
 import { aktifDil, dilSec } from './dil/dil.ts';
 import { kayitBaslat } from './kayit/index.ts';
+import { sesAyarlariniUygula, sesKur } from './ses/index.ts';
 import { OyunKaydi } from './arayuz/kayitKoprusu.ts';
 import { Uygulama, type DunyaPaketi } from './arayuz/uygulama.ts';
 
@@ -12,6 +13,9 @@ async function baslat(): Promise<void> {
   const kap = document.getElementById('uygulama');
   if (!kap) return;
   const { yonetici, sonuc } = await kayitBaslat();
+  // Ses: ilk dokunuşta açılır (tarayıcı kuralı); düzeyler kayıttan.
+  sesKur();
+  sesAyarlariniUygula(yonetici.kayit.ayarlar);
   const dil = yonetici.kayit.ayarlar.dil;
   if (dil) dilSec(dil);
   document.documentElement.lang = aktifDil();

@@ -2,6 +2,7 @@
 // düğmesi her zaman görünür; odak pencereye alınır ve kapanınca geri verilir.
 
 import { t } from '../dil/dil.ts';
+import { oynat } from '../ses/index.ts';
 import { SIMGE } from './simgeler.ts';
 
 export interface PencereSecenekleri {
@@ -74,6 +75,9 @@ export function dugme(metin: string, tiklaninca: () => void, sinif = ''): HTMLBu
   b.type = 'button';
   b.className = `dugme ${sinif}`.trim();
   b.textContent = metin;
-  b.addEventListener('click', tiklaninca);
+  b.addEventListener('click', () => {
+    oynat('tik');
+    tiklaninca();
+  });
   return b;
 }

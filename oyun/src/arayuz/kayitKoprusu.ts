@@ -2,7 +2,7 @@
 // Ajan 16'nın KayitYoneticisi üzerinden okur/yazar (ofis/istekler/2026-12-04-16-kayit-baglama.md).
 
 import type { AnlikGoruntu } from '../oynanis/index.ts';
-import type { GecisHatasi, Kayit } from '../kayit/index.ts';
+import { yeniKayit, type GecisHatasi, type Kayit } from '../kayit/index.ts';
 import type { GorunumAyarlari } from './ayarlar.ts';
 import { kayittanIlerleme, type Ilerleme } from './ilerleme.ts';
 
@@ -28,6 +28,21 @@ export class OyunKaydi {
   ayarlar(): GorunumAyarlari {
     const a = this.y.kayit.ayarlar;
     return { hareketAzalt: a.hareketAzalt, solEl: a.solEl, yaziOlcek: a.yaziOlcek };
+  }
+
+  /** Ses ve müzik düzeyleri (0..1). */
+  sesAyarlari(): { ses: number; muzik: number } {
+    const a = this.y.kayit.ayarlar;
+    return { ses: a.ses, muzik: a.muzik };
+  }
+
+  /** Menüdeki açık/kapalı anahtarı: kapalı = 0, açık = önceki düzey (0 ise varsayılan). */
+  sesAnahtari(tur: 'ses' | 'muzik', acik: boolean): void {
+    this.y.degistir((k) => {
+      const varsayilan = yeniKayit().ayarlar[tur];
+      const once = k.ayarlar[tur];
+      k.ayarlar[tur] = acik ? (once > 0 ? once : varsayilan) : 0;
+    });
   }
 
   ayarDegistir(a: Partial<GorunumAyarlari>): void {

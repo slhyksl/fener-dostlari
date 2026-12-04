@@ -5,9 +5,13 @@
   "oda": "Mühendislik Odası",
   "hayvan": "🦡",
   "durum": "inceleniyor",
-  "is": "K1 oynanabilir ilk ekran teslim edildi",
-  "guncelleme": "2026-12-04T17:32:55.313Z",
+  "is": "Arayüz sesleri ve menü ses/müzik anahtarı teslim edildi",
+  "guncelleme": "2026-12-04T17:37:33.558Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T17:37:33.558Z",
+      "ozet": "Arayüz sesleri: sesKur + kayıttan düzey, dünya müziği, geri al/ipucu/kalp/yıldız/tik, seviyeTamam + yükseliş; menüde kayda yazılan ses/müzik anahtarı; 1 test"
+    },
     {
       "zaman": "2026-12-04T17:32:55.313Z",
       "ozet": "oyun/src/arayuz: oyun ekranı (kalpler, ipucu baloncuğu, geri/ileri/yaprak), öğretici işaret, sonuç + kalp bitti + sahte reklam, 30 seviyelik seçim, KayitYoneticisi köprüsü (ilerleme, ayarlar, süren oturum), CSS değişkenleri; main.ts"

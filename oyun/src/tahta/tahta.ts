@@ -12,6 +12,7 @@ import { t as metin } from '../dil/dil.ts';
 import { cakismaCiftleri, gorunurlukOlustur } from './cakisma.ts';
 import { CizimDongusu, tarayiciZamanlayici, type KareZamanlayici } from './dongu.ts';
 import { DokunusYoneticisi } from './dokunus.ts';
+import { konmaSesleri, type SesCalici } from './ses.ts';
 import { GorselOnbellek, tuvalOlustur } from './gorsel.ts';
 import { birikimParlakligi, IsikDurumu, type IsikCiktisi } from './isikDurumu.ts';
 import { dprSinirla, hucreKosesi, hucreMerkezi, noktadanHucre, tahtaOlcegi, type Olcek } from './olcek.ts';
@@ -37,6 +38,8 @@ export interface TahtaSecenekleri {
   hareketAzalt?: () => boolean;
   /** Hücredeki parçayı taşıyan dostun kimliği. */
   dostSec?: (hucre: number) => string;
+  /** Ses çalıcı (`oyun/src/ses` `oynat`); verilmezse tahta sessizdir. */
+  ses?: SesCalici;
   /** Oyuncu tahtaya dokundu (öğretici işareti gizlemek için). */
   dokunuldu?: (hucre: number) => void;
   /** Testte sahte kare zamanlayıcısı. */
@@ -122,6 +125,7 @@ export class TahtaGorunumu {
   private klavyeKullanildi = false;
   private haleRaster: { px: number; c: HTMLCanvasElement | OffscreenCanvas } | null = null;
   private bitti = false;
+  private sessizDerinlik = 0;
   /** Son konan parçanın hücresi (kutlama dalgası buradan başlar). */
   sonKonan = -1;
 
@@ -168,7 +172,10 @@ export class TahtaGorunumu {
         donguluMu: () => oturum.seviye.dongu.length > 1,
         oturmaMs: OTURMA_MS,
         izinli: (h) => this.verilenler[h] == null,
-        engellendi: (h) => this.titret(h),
+        engellendi: (h) => {
+          this.titret(h);
+          this.cal('konamaz');
+        },
         basildi: (h) => {
           this.basili = h;
           this.klavyeKullanildi = false;
@@ -269,6 +276,39 @@ export class TahtaGorunumu {
     this.dongu.uyandir();
   }
 
+  /**
+   * `f` çalışırken oturum olaylarının seslerini susturur (geri al / ileri al: arayüz kendi `geriAl`
+   * sesini çalar, çift ses olmasın). Görsel animasyonlar sürer.
+   */
+  sessizce<T>(f: () => T): T {
+    this.sessizDerinlik++;
+    try {
+      return f();
+    } finally {
+      this.sessizDerinlik--;
+    }
+  }
+
+  private cal(ad: Parameters<SesCalici>[0], secenek?: Parameters<SesCalici>[1]): void {
+    if (this.sessizDerinlik > 0 || !this.s.ses) return;
+    try {
+      this.s.ses(ad, secenek);
+    } catch {
+      /* ses oyunu durdurmaz */
+    }
+  }
+
+  /** Şu an (oturmuş parçalarca) aydınlatılan hücreler; `haric` hücresinin parçası sayılmaz. */
+  private aydinlikKume(haric: number): Set<number> {
+    const l = new Set<number>();
+    for (let h = 0; h < this.model.n; h++) {
+      const p = this.kaynakTur[h];
+      if (p == null || h === haric) continue;
+      for (const x of this.gorunurluk(h, p)) l.add(x);
+    }
+    return l;
+  }
+
   /** Bir kare çizilmesini ister (dışarıdan durum değiştiğinde). */
   uyandir(): void {
     this.dongu.uyandir();
@@ -311,6 +351,10 @@ export class TahtaGorunumu {
         this.ipucu = null;
         this.belirme[o.hucre] = t;
         this.sonKonan = o.hucre;
+        if (this.sessizDerinlik === 0 && this.s.ses) {
+          const once = this.aydinlikKume(o.hucre);
+          for (const i of konmaSesleri(isikYollari(this.model, o.hucre, o.parca), once, this.azalt())) this.cal(i.ad, i.secenek);
+        }
         this.esitle(t);
         {
           const son = this.isik.akisBitisi(o.hucre);
@@ -320,6 +364,7 @@ export class TahtaGorunumu {
       case 'kaldirildi':
         this.ipucu = null;
         this.kaldirmalar.push({ hucre: o.hucre, parca: o.parca, bas: t });
+        this.cal('fenerKalkti');
         this.esitle(t);
         break;
       case 'bekliyor':
@@ -330,13 +375,16 @@ export class TahtaGorunumu {
         this.sekme = { hucre: o.hucre, parca: o.parca, bas: t };
         this.saskin[o.hucre] = t;
         this.titreme[o.hucre] = t;
+        this.cal('yanlis');
         break;
       case 'konamaz':
         this.titret(o.hucre);
+        this.cal('konamaz');
         break;
       case 'yaprak':
         if (this.ipucu && (this.ipucu.tur !== 'yaprak' || this.ipucu.ana.every((h) => h === o.hucre || this.oturum.yaprak(h)))) this.ipucu = null;
         this.yaprakBas[o.hucre] = o.var ? t : BOS;
+        this.cal('yaprak', { adim: o.var ? 1 : 0 });
         break;
       case 'degisti':
         this.esitle(t);
