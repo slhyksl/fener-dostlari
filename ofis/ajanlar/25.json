@@ -6,11 +6,15 @@
   "hayvan": "🐼",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T17:12:22.877Z",
+  "guncelleme": "2026-12-04T18:00:44.000Z",
   "teslimler": [
     {
       "zaman": "2026-12-04T17:12:22.877Z",
       "is": "dostlar.ts: 64 dost x 4 ifade, renkli fener A/B, DOST_LISTESI, dostAnimasyonCss"
+    },
+    {
+      "zaman": "2026-12-04T18:00:44.000Z",
+      "is": "dostAnimasyonCss: süreler DOST_SURELERI + CSS değişkeni, sevinç §7 400 ms (SEVINC_MS), hareket azaltmada parlama; simge-png.d.mts"
     }
   ],
   "dinleniyor": false

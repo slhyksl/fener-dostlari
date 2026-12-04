@@ -4,16 +4,8 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-// Betiğin tür bildirimi (.d.mts) yok; literal olmayan yol TS7016 hatasını önler, türü burada veriyoruz.
-// Bildirim eklenince düz `import { ... } from '../../../sanat/araclar/simge-png.mjs'` yazılabilir.
-interface SimgeBetigi {
-  maskableYap(svg: string): string;
-  pngBoyutu(dosya: string): { en: number; boy: number };
-  MASKABLE_OLCEK: number;
-}
-const betikYolu: string = '../../../sanat/araclar/simge-png.mjs';
-const { maskableYap, pngBoyutu, MASKABLE_OLCEK } = (await import(betikYolu)) as SimgeBetigi;
+// Türler: sanat/araclar/simge-png.d.mts.
+import { maskableYap, pngBoyutu, MASKABLE_OLCEK } from '../../../sanat/araclar/simge-png.mjs';
 
 const kok = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const pub = join(kok, 'oyun/public');

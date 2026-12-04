@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { DOST_LISTESI, dostSvg, dostVarMi, dostAnimasyonCss, type Ifade } from '../../../oyun/src/sanat/dostlar.ts';
+import { DOST_LISTESI, DOST_SURELERI, dostSvg, dostVarMi, dostAnimasyonCss, type Ifade } from '../../../oyun/src/sanat/dostlar.ts';
+import { SEVINC_MS } from '../../../oyun/src/tahta/zamanlama.ts';
 import { svgSorunlari } from './svg-denetim.ts';
 
 const IFADELER: Ifade[] = ['normal', 'sevinc', 'saskin', 'uyku'];
@@ -59,9 +60,65 @@ describe('fener dostları', () => {
     expect(dostSvg('<script>', 'normal')).not.toContain('<script');
   });
 
-  it('animasyon CSS hareket azaltma tercihine uyar', () => {
-    const css = dostAnimasyonCss();
-    expect(css).toContain('prefers-reduced-motion');
-    expect(css).not.toMatch(/@import|url\(/);
+  it('animasyon CSS dış kaynak içermez', () => {
+    expect(dostAnimasyonCss()).not.toMatch(/@import|url\(/);
+  });
+});
+
+/** `@media (prefers-reduced-motion:reduce){...}` bloğunun içi ve bloğun dışında kalan CSS. */
+function hareketAzaltmaBlogu(css: string): { ic: string; dis: string } {
+  const bas = css.indexOf('@media (prefers-reduced-motion:reduce){');
+  expect(bas).toBeGreaterThanOrEqual(0);
+  const ac = css.indexOf('{', bas);
+  let derinlik = 0;
+  let son = -1;
+  for (let i = ac; i < css.length; i++) {
+    if (css[i] === '{') derinlik++;
+    else if (css[i] === '}' && --derinlik === 0) {
+      son = i;
+      break;
+    }
+  }
+  expect(son).toBeGreaterThan(ac);
+  return { ic: css.slice(ac + 1, son), dis: css.slice(0, bas) + css.slice(son + 1) };
+}
+
+/** Kural gövdesi: `.secici{...}` içindeki metin (ilk eşleşme). */
+function kural(css: string, secici: string): string {
+  const m = new RegExp(`(?:^|[}\\s])${secici.replace(/[.-]/g, '\\$&')}\\{([^}]*)\\}`).exec(css);
+  expect(m, `${secici} kuralı yok`).not.toBeNull();
+  return m![1]!;
+}
+
+describe('dost animasyon süreleri (tasarim/kurallar.md §7)', () => {
+  it('sevinç süresi §7 ile aynı: 400 ms, koddaki tek kaynak SEVINC_MS', () => {
+    expect(SEVINC_MS).toBe(400);
+    expect(DOST_SURELERI.sevinc).toBe(SEVINC_MS);
+  });
+
+  it('süreler .dost üzerindeki CSS değişkenlerinden gelir, animasyonlarda sabit süre yok', () => {
+    const { dis } = hareketAzaltmaBlogu(dostAnimasyonCss());
+    const dost = kural(dis, '.dost');
+    expect(dost).toContain(`--dost-sevinc:${DOST_SURELERI.sevinc}ms`);
+    expect(dost).toContain(`--dost-titreme:${DOST_SURELERI.titreme}ms`);
+    expect(dost).toContain(`--dost-nefes:${DOST_SURELERI.nefes}ms`);
+    expect(kural(dis, '.dost--sevinc')).toMatch(/animation:dost-zipla var\(--dost-sevinc\) /);
+    expect(kural(dis, '.dost--saskin')).toMatch(/animation:dost-titre var\(--dost-titreme\) /);
+    expect(kural(dis, '.dost--uyku')).toMatch(/animation:dost-nefes var\(--dost-nefes\) /);
+    // animation kısaltmalarında sayı olarak süre yazılmaz (s/ms ile biten sayı yok).
+    for (const m of dis.matchAll(/animation:([^;}]*)/g)) expect(m[1]).not.toMatch(/\d(?:\.\d+)?m?s\b/);
+  });
+
+  it('hareket azaltmada: zıplama yerine yerinde hafif parlama, titreme ve nefes kapalı', () => {
+    const { ic } = hareketAzaltmaBlogu(dostAnimasyonCss());
+    const sevinc = kural(ic, '.dost--sevinc');
+    expect(sevinc).toMatch(/animation:dost-parla var\(--dost-sevinc\) /);
+    expect(sevinc).not.toContain('dost-zipla');
+    expect(ic).toMatch(/\.dost--saskin,\.dost--uyku\{animation:none\}/);
+    // parlama yalnızca ışıkla oynar, dostu yerinden oynatmaz.
+    const parla = /@keyframes dost-parla\{(.*?)\}\}/.exec(dostAnimasyonCss());
+    expect(parla).not.toBeNull();
+    expect(parla![1]).toContain('filter');
+    expect(parla![1]).not.toContain('transform');
   });
 });

@@ -6,6 +6,7 @@
 // `tur` alanları yalnızca iç koddur.
 
 import { ORTAK, koyulastir, aclastir } from './palet.ts';
+import { SEVINC_MS } from '../tahta/zamanlama.ts';
 
 export type Ifade = 'normal' | 'sevinc' | 'saskin' | 'uyku';
 export type RenkSecimi = 'A' | 'B';
@@ -1208,19 +1209,37 @@ export function dostSvg(id: string, ifade: Ifade = 'normal', renkSecimi?: RenkSe
 }
 
 /**
+ * Dost animasyon süreleri (ms). Tek kaynak: `tasarim/kurallar.md` §7 "Dokunuş hissi hedefleri".
+ * - `sevinc`: §7 "Dost sevinci (doğru parça) … 400 ms sürer"; koddaki karşılığı `SEVINC_MS`
+ *   (oyun/src/tahta/zamanlama.ts), oradan okunur, burada yeniden yazılmaz.
+ * - `titreme`, `nefes`: §7'de karşılığı YOK; mevcut değer korunur, §7'ye eklenmesi için
+ *   Ajan 05'e istek bırakıldı (ofis/istekler/2026-12-04-25-dost-titreme-nefes-suresi.md).
+ *   §7'ye girince buradaki sayılar oradaki değerle değiştirilir.
+ */
+export const DOST_SURELERI = {
+  sevinc: SEVINC_MS,
+  titreme: 360,
+  nefes: 3200,
+} as const;
+
+/**
  * Dost animasyonları için CSS. Animasyon, SVG'yi saran öğeye sınıfla verilir:
  * `dost dost--sevinc` (tek zıplama), `dost dost--saskin` (3 küçük titreme),
- * `dost dost--uyku` (sürekli yavaş nefes). Hareket azaltma tercihinde kapanır.
+ * `dost dost--uyku` (sürekli yavaş nefes). Süreler `.dost` üzerindeki CSS değişkenlerinden
+ * (`--dost-sevinc`, `--dost-titreme`, `--dost-nefes`) okunur; değerleri `DOST_SURELERI`.
+ * Hareket azaltma tercihinde (§7): zıplama yerine yerinde hafif parlama, titreme ve nefes kapalı.
  */
 export function dostAnimasyonCss(): string {
+  const s = DOST_SURELERI;
   return `
-.dost{display:inline-block;transform-origin:50% 92%;will-change:transform}
-.dost--sevinc{animation:dost-zipla .62s cubic-bezier(.2,.8,.2,1) 1}
-.dost--saskin{animation:dost-titre .36s ease-in-out 1}
-.dost--uyku{animation:dost-nefes 3.2s ease-in-out infinite}
+.dost{display:inline-block;transform-origin:50% 92%;will-change:transform;--dost-sevinc:${s.sevinc}ms;--dost-titreme:${s.titreme}ms;--dost-nefes:${s.nefes}ms}
+.dost--sevinc{animation:dost-zipla var(--dost-sevinc) cubic-bezier(.2,.8,.2,1) 1}
+.dost--saskin{animation:dost-titre var(--dost-titreme) ease-in-out 1}
+.dost--uyku{animation:dost-nefes var(--dost-nefes) ease-in-out infinite}
 @keyframes dost-zipla{0%{transform:translateY(0) scale(1,1)}16%{transform:translateY(0) scale(1.08,.9)}48%{transform:translateY(-16%) scale(.95,1.07)}74%{transform:translateY(0) scale(1.06,.94)}88%{transform:translateY(-2%) scale(.99,1.01)}100%{transform:translateY(0) scale(1,1)}}
 @keyframes dost-titre{0%,100%{transform:translateX(0) rotate(0)}17%{transform:translateX(-4%) rotate(-3deg)}34%{transform:translateX(4%) rotate(3deg)}51%{transform:translateX(-3%) rotate(-2deg)}68%{transform:translateX(3%) rotate(2deg)}85%{transform:translateX(-1%) rotate(0)}}
 @keyframes dost-nefes{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.965)}}
-@media (prefers-reduced-motion:reduce){.dost--sevinc,.dost--saskin,.dost--uyku{animation:none}}
+@keyframes dost-parla{0%,100%{filter:none}50%{filter:brightness(1.18)}}
+@media (prefers-reduced-motion:reduce){.dost{will-change:auto}.dost--saskin,.dost--uyku{animation:none}.dost--sevinc{animation:dost-parla var(--dost-sevinc) ease-in-out 1}}
 `.trim();
 }

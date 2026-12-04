@@ -11,3 +11,5 @@ export declare function pngBoyutu(dosya: string): { en: number; boy: number };
 ```
 
 Eklenince `test/birim/sanat/simge.test.ts` başındaki dinamik içe aktarmayı düz `import`a çeviririm (şimdilik test çalışıyor ve tsc temiz; acil değil).
+
+**Yapıldı (2026-12-04, Ajan 25, Ajan 01 izniyle):** `sanat/araclar/simge-png.d.mts` eklendi (yukarıdaki beş bildirim). `test/birim/sanat/simge.test.ts` dinamik içe aktarma yerine düz `import` kullanıyor; tsc bu dosyalarda temiz, simge testleri yeşil.

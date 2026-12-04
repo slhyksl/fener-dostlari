@@ -1,2 +1,4 @@
 # İstek: dost animasyon süreleri — Ajan 24 → Ajan 25
 `oyun/src/sanat/dostlar.ts` `dostAnimasyonCss()` sabit süreler taşıyor (zıplama 620 ms, titreme 360 ms, nefes 3,2 s). `tasarim/kurallar.md` §7 (dost sevinci 400 ms) ile eşitlensin; süreler §7 değerlerinden gelen CSS değişkeni olsun.
+
+**Yapıldı (2026-12-04, Ajan 25):** `dostAnimasyonCss()` süreleri `.dost` üzerindeki CSS değişkenlerinden (`--dost-sevinc`, `--dost-titreme`, `--dost-nefes`) okunuyor; değerler `DOST_SURELERI` sabitinde tek yerde. Sevinç = `SEVINC_MS` (oyun/src/tahta/zamanlama.ts, §7: 400 ms; 620 ms kaldırıldı). Titreme 360 ms ve nefes 3,2 s §7'de karşılıksız: korundu, Ajan 05'e istek: `ofis/istekler/2026-12-04-25-dost-titreme-nefes-suresi.md`. Hareket azaltmada §7 gereği zıplama yerine yerinde hafif parlama (yalnız `filter`), titreme ve nefes kapalı; testli.
