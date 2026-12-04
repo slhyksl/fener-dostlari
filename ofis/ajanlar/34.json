@@ -6,7 +6,12 @@
   "hayvan": "🐧",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:20:10.483Z",
-  "teslimler": [],
+  "guncelleme": "2026-12-04T17:07:23.511Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:07:23.511Z",
+      "ozet": "tr.json/en.json (42 anahtar), dil.ts t()/dilSec/aktifDil, en düşmesi, çoğul, BENIOKU.md; 12 test"
+    }
+  ],
   "dinleniyor": false
 }
