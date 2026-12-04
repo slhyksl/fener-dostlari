@@ -1,0 +1,17 @@
+{
+  "durum": "calisiyor",
+  "esZamanliAjan": 4,
+  "otomatikGonderim": true,
+  "odaOnceligi": {
+    "Yönetim Katı": 3,
+    "Tasarım Odası": 3,
+    "Bulmaca Laboratuvarı": 3,
+    "Mühendislik Odası": 3,
+    "Sanat Atölyesi": 3,
+    "Kalite Laboratuvarı": 3,
+    "Büyüme Ofisi": 3,
+    "Ofis Hizmetleri": 3
+  },
+  "dinlenenAjanlar": [],
+  "komutlar": []
+}

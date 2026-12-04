@@ -1,0 +1,16 @@
+{
+  "isler": [
+    {"id": "K0-01", "baslik": "Depo, klasörler, 38 ajan dosyası", "ajan": "01", "kilometre": "K0", "durum": "bitti", "oncelik": 1, "bagimli": []},
+    {"id": "K0-02", "baslik": "CLAUDE.md ve mimari belge", "ajan": "04", "kilometre": "K0", "durum": "suruyor", "oncelik": 1, "bagimli": []},
+    {"id": "K0-03", "baslik": "Sanal ofis ilk sürüm (sunucu + ağaç ev)", "ajan": "37", "kilometre": "K0", "durum": "suruyor", "oncelik": 1, "bagimli": []},
+    {"id": "K0-04", "baslik": "Boş oyun iskeleti (Vite + TypeScript)", "ajan": "22", "kilometre": "K0", "durum": "suruyor", "oncelik": 1, "bagimli": []},
+    {"id": "K0-05", "baslik": "GitHub deposu ve Pages yayını", "ajan": "22", "kilometre": "K0", "durum": "bekliyor", "oncelik": 1, "bagimli": ["K0-04"]},
+    {"id": "K1-01", "baslik": "Ortak bulmaca modeli ve kesin çözücü", "ajan": "10", "kilometre": "K1", "durum": "bekliyor", "oncelik": 2, "bagimli": ["K0-04"]},
+    {"id": "K1-02", "baslik": "Seviye şeması (SEMA.md)", "ajan": "11", "kilometre": "K1", "durum": "bekliyor", "oncelik": 2, "bagimli": []},
+    {"id": "K1-03", "baslik": "Tahta çizimi ve ışık akışı", "ajan": "13", "kilometre": "K1", "durum": "bekliyor", "oncelik": 2, "bagimli": ["K0-04"]},
+    {"id": "K1-04", "baslik": "Kural motoru: kalp, geri al, not kipi", "ajan": "14", "kilometre": "K1", "durum": "bekliyor", "oncelik": 2, "bagimli": ["K1-01"]},
+    {"id": "K1-05", "baslik": "Stil rehberi ve ilk dost çizimi", "ajan": "24", "kilometre": "K1", "durum": "bekliyor", "oncelik": 2, "bagimli": []},
+    {"id": "K1-06", "baslik": "30 doğrulanmış seviye", "ajan": "11", "kilometre": "K1", "durum": "bekliyor", "oncelik": 2, "bagimli": ["K1-01", "K1-02"]},
+    {"id": "K1-07", "baslik": "Ad çakışması araştırması", "ajan": "33", "kilometre": "K1", "durum": "bekliyor", "oncelik": 3, "bagimli": []}
+  ]
+}

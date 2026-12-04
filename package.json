@@ -1,0 +1,25 @@
+{
+  "name": "fener-dostlari",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Fener Dostları — hibrit-casual mantık bulmacası (Novaglyph Games)",
+  "scripts": {
+    "gelistir": "vite --config oyun/vite.config.ts",
+    "derle": "tsc --noEmit -p tsconfig.json && vite build --config oyun/vite.config.ts",
+    "onizle": "vite preview --config oyun/vite.config.ts",
+    "test": "vitest run",
+    "seviye:uret": "node bulmaca/araclar/uret.ts",
+    "seviye:dogrula": "node bulmaca/araclar/dogrula.ts",
+    "ofis": "node ofis/sunucu.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
