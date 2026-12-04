@@ -41,3 +41,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-24-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Kodla çizilen görseli başsız Chrome ile PNG'ye çevirip bakmak, metin denetiminin yakalayamadığı kopuk parçaları gösteriyor.

@@ -43,3 +43,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-38-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Açık istekleri kapatırken istek dosyasına değil kanıta bakmak gerekir (ör. STIL.md'de 45 ms hâlâ duruyor mu, `ilerleme.ts` kayıt köprüsünü kullanıyor mu); günlükte "teslim" yazması isteğin kapandığını göstermiyor.

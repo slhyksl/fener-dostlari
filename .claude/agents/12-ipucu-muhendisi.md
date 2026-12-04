@@ -42,3 +42,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-12-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Dil anahtarlarında her bölüm küçük harfle başlamak zorunda (`ipucu.t1.x`).

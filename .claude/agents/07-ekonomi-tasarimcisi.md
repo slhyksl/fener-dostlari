@@ -41,3 +41,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-07-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Kozmetik alımı benzetime girmeden ekonomi fazlası görünmüyor; benzetim harcama kalemlerinin hepsini içermeli.

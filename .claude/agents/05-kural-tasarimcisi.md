@@ -41,3 +41,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-05-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) His sayıları (süreler) tek yerde, `tasarim/kurallar.md` §7, tutulmalı; sanat belgeleri (STIL.md, EFEKT.md) süre yazmaz, bağlantı verir.

@@ -43,3 +43,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-37-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Node'da `listen` EADDRINUSE ile yeniden denenirse 'listening' dinleyicileri birikir; `once` ile bağlayıp hata olunca kaldırmak gerekir.

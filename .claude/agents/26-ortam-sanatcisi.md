@@ -42,3 +42,6 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-26-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Kurallara özgü karolar her dünyada kendi asıl dünyasının rengini taşırsa sonraki dünyalarda da tanınıyor.
+- (2026-12-04, döngü 1) Sürekli dönen ortam süsünü CSS'e vermek durağan-döngü kuralını korumanın en ucuz yolu.

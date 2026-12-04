@@ -43,3 +43,6 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-11-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Sayısız tahtalar 5×5'te pratikte tek çözüm vermiyor (200 000 denemede 0); tekliği sayılı kütükler ya da verilen parçalar sağlıyor.
+- (2026-12-04, döngü 1) Verilen parçaları kesin çözücüde `baslangic` dizisi olarak vermek, kısıt modelini yeniden kurmadan tekliği sınamaya yetiyor.

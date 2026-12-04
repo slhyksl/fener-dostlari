@@ -41,3 +41,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-35-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) "Yarım" denen işte önce günlüğe ve teslimlere bakmak, işin ne kadarının eksik olduğunu hemen gösteriyor.

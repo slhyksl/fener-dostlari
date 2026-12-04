@@ -41,3 +41,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-03-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Yarıda kalan işi devralırken önce makine dosyalarını (json, eğri denetimi) betikle denetlemek, belgeleri baştan okumaktan hızlı.

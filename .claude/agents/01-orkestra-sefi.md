@@ -42,3 +42,8 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-01-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Görev tanımında `ofis/istekler/` her zaman yazılabilir yerler arasında olmalı; bu döngüde birçok ajan izin olmadığı için istek dosyası bırakamadı.
+- (2026-12-04, döngü 1) Aynı dosyaya (dil json'ları, `tasarim/seviyeler/dunya-1.json`) yazan iki ajanı aynı anda çalıştırma; zorunluysa birini sıraya al ya da dosyanın tek sahibini görevde yaz.
+- (2026-12-04, döngü 1) Görev tanımlarını `ofis/gorevler/` altında dosyaya yazmak oturum kesintisinde yarım işi kurtardı; her görev önce dosyaya yazılır, sonra dağıtılır.
+- (2026-12-04, döngü 1) Bash aracında stdin bekleyen komut (`python3 -` gibi) asılı kalıyor; ajanlara betiği dosyaya yazıp çalıştırmalarını söyle.

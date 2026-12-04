@@ -42,3 +42,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-29-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Bot zor tekniğe ancak kolay adım kalmayınca geçmeli; yoksa usta oyuncu ortadan yavaş çıkar.

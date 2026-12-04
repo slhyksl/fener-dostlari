@@ -41,3 +41,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-06-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Tablo ile JSON'u aynı betik üretiyorsa başlık özetlerini de o betik yazmalı; elle yazılan özet ilk düzeltmede ayrışıyor.

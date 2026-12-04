@@ -41,3 +41,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-10-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Git Bash heredoc'u bu makinede `\\` dizisini tek `\` yapıyor; ters bölü içeren dosyalar Write aracıyla yazılmalı.

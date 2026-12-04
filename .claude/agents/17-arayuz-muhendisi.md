@@ -41,3 +41,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-17-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Başka ajanın testi geçici biçim yazıcılarını kullanıyorsa onları kaldırmadan önce grep ile kullanıcılarını aramak gerekir.

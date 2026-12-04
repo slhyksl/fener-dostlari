@@ -6,7 +6,12 @@
   "hayvan": "🐐",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:20:10.494Z",
-  "teslimler": [],
+  "guncelleme": "2026-12-04T17:36:46.562Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:36:46.562Z",
+      "ozet": "Döngü 1 geriye bakış: 24 ajana 29 ders, CLAUDE.md 8 ortak ders, ofis/raporlar/dongu/dongu-001.md"
+    }
+  ],
   "dinleniyor": false
 }

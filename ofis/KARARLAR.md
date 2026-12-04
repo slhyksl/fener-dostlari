@@ -18,3 +18,4 @@ Her satır bir karar: tarih — ajan — karar — gerekçe.
 - 2026-12-04 — 13 — Yanlış hamlede tahta sallanmaz, yalnızca o kare hafifçe titrer. — kurallar.md "tahta sallanmaz" ile görevdeki "hafif sarsıntı" uzlaştırıldı; azarlayıcı his yok.
 - 2026-12-04 — 26 — Arka plan ateş böcekleri CSS animasyonuyla döner (JS döngüsü yok). — "Durağanken çizim döngüsü durur" pil kuralı.
 - 2026-12-04 — 24 — K1 görsel onayı: tahta, ışık akışı, yanlış hamle, yaprak, kutlama ekran görüntüleriyle onaylandı. Not: dikey ekranda tahta ile düğmeler arasında büyük boşluk var; K4 cilasında ilerleme/dost alanıyla doldurulacak.
+- 2026-12-04 — 04 — .gitattributes ile satır sonları LF'ye sabitlendi. — Windows'ta CRLF farkı diff'leri şişiriyordu.

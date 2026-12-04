@@ -41,3 +41,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-30-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Kural kodunu incelerken kurallar belgesinden bağımsız kaba kuvvet çözücü yazıp karşılaştırmak, satır satır okumaktan güçlü kanıt veriyor.

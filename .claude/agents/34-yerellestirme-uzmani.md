@@ -41,3 +41,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-34-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Düz JSON'da noktalı anahtar kullanmak eksik anahtar denetimini tek satıra indiriyor; anahtar bölümleri küçük harfle başlar.

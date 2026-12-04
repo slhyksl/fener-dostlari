@@ -41,3 +41,5 @@ Başka bir ajanın alanında değişiklik gerekiyorsa `ofis/istekler/<tarih>-16-
 - **Öğrendiğim:** bir dahaki sefere işe yarayacak tek cümle (yoksa boş)
 
 ## Öğrendiklerim
+
+- (2026-12-04, döngü 1) Geçici biçimi tahmin etmek yerine başka ajanın gerçek yazma fonksiyonunu testte içe aktarmak, biçimler ayrışınca testi hemen kırar.
