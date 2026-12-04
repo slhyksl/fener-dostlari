@@ -6,7 +6,12 @@
   "hayvan": "🦚",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:20:10.452Z",
-  "teslimler": [],
+  "guncelleme": "2026-12-04T17:12:23.163Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:12:23.163Z",
+      "is": "STIL.md + palet.ts tamamlandı; 25 ve 26 teslimleri onaylandı; onizleme.mjs denetim aracı"
+    }
+  ],
   "dinleniyor": false
 }

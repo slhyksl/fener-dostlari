@@ -6,7 +6,12 @@
   "hayvan": "⭐",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T16:20:10.457Z",
-  "teslimler": [],
+  "guncelleme": "2026-12-04T17:12:23.035Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:12:23.035Z",
+      "is": "ortam.ts: 8 dünya karoları, sayiliKutukSvg, dunyaArkaPlanSvg; sanat/EFEKT.md"
+    }
+  ],
   "dinleniyor": false
 }
