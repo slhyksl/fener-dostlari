@@ -4,9 +4,19 @@
   "kisa": "ses-muhendisi",
   "oda": "Mühendislik Odası",
   "hayvan": "🦗",
-  "durum": "bekliyor",
-  "is": "",
-  "guncelleme": "2026-12-04T16:20:10.438Z",
-  "teslimler": [],
+  "durum": "inceleniyor",
+  "is": "Ses motoru, 12 efekt ve 8 dünya ortam müziği teslim edildi; bağlama Ajan 13/17 işi",
+  "guncelleme": "2026-12-04T17:34:09.496Z",
+  "teslimler": [
+    {
+      "zaman": "2026-12-04T17:34:09.496Z",
+      "is": "Ses modülü: motor (tek AudioContext, ilk dokunuşta açılır, gizlenince askı), 12 sentez efekt + aynı anda ses sınırı, 8 dünya tohumlu döngüsel ortam müziği + seviye sonu yükselişi",
+      "dosyalar": [
+        "oyun/src/ses/",
+        "test/birim/ses/"
+      ],
+      "test": "test/birim/ses (34 test)"
+    }
+  ],
   "dinleniyor": false
 }
