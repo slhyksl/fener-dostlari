@@ -8,6 +8,8 @@ const DUNYA = 1;
 const ADET = 30;
 /** Arka arkaya en fazla iki "zor" seviye (zor = kademe ≥ ZOR_ESIK). */
 const ZOR_ESIK = 4;
+/** Öğretici (yalnızca temel kurallı) seviyelerde oyuncuya kalan hamle aralığı. */
+const OGRETICI_HAMLE: Record<number, [number, number]> = { 1: [1, 2], 2: [2, 3], 3: [3, 4] };
 
 interface PlanSeviye {
   no: number;
@@ -44,34 +46,24 @@ function planOku(): PlanSeviye[] {
 const plan = planOku();
 const seviyeler: Seviye[] = [];
 const imzalar = new Set<string>();
-const uyarilar: string[] = [];
 const bas = performance.now();
 
 for (const p of plan) {
   const kutuk = p.kurallar.includes('kutuk');
   const id = `d${DUNYA}-${String(p.no).padStart(3, '0')}`;
   let bulunan: Seviye | null = null;
-  // Kütüksüz deneme başarısızsa kütüğe geri düşülür (bkz. aşağıdaki uyarı).
-  const denemeler: { kurallar: UretecKurallari; enFazla: number }[] = kutuk
-    ? [{ kurallar: { kutuk: true }, enFazla: 2000 }]
-    : [
-        { kurallar: { kutuk: false, engelOrani: [0.2, 0.3] }, enFazla: 300 },
-        { kurallar: { kutuk: true, silmeOrani: [0.9, 1] }, enFazla: 2000 },
-      ];
-  for (const [di, deneme] of denemeler.entries()) {
-    for (let ek = 0; ek < 50 && !bulunan; ek++) {
-      const tohum = DUNYA * 1_000_000 + p.no * 1000 + ek;
-      const s = seviyeUret({ tohum, g: p.g, y: p.y, hedefKademe: p.kademe, kurallar: deneme.kurallar, enFazlaDeneme: deneme.enFazla, id });
-      if (!s) continue;
-      const imza = kanonikImza(s.g, s.y, s.tahta);
-      if (imzalar.has(imza)) continue;
-      imzalar.add(imza);
-      bulunan = s;
-    }
-    if (bulunan) {
-      if (di > 0) uyarilar.push(`${id}: yalnızca temel kuralla tek çözümlü ${p.g}×${p.y} tahta bulunamadı; sayılı kütükle üretildi.`);
-      break;
-    }
+  // Yalnızca temel kurallı seviyeler sayısız tahtada tek çözümlü olamaz (ölçüldü); öğretici kipiyle
+  // birkaç çözüm parçası `verilen` olarak baştan konur (KARARLAR.md, Ajan 04). Kalan hamle seviyeyle artar.
+  const kalanHamle = OGRETICI_HAMLE[p.no] ?? [3, 5];
+  const kurallar: UretecKurallari = kutuk ? { kutuk: true } : { kutuk: false, ogretici: { kalanHamle } };
+  for (let ek = 0; ek < 50 && !bulunan; ek++) {
+    const tohum = DUNYA * 1_000_000 + p.no * 1000 + ek;
+    const s = seviyeUret({ tohum, g: p.g, y: p.y, hedefKademe: p.kademe, kurallar, enFazlaDeneme: 2000, id });
+    if (!s) continue;
+    const imza = kanonikImza(s.g, s.y, s.tahta);
+    if (imzalar.has(imza)) continue;
+    imzalar.add(imza);
+    bulunan = s;
   }
   if (!bulunan) {
     console.error(`HATA ${id}: ${p.g}×${p.y}, kademe ${p.kademe.join('–')} için seviye üretilemedi.`);
@@ -90,6 +82,5 @@ for (let i = 2; i < seviyeler.length; i++) {
 
 const paket = { sema: 1, dunya: DUNYA, seviyeler };
 writeFileSync(cikti, JSON.stringify(paket, null, 1) + '\n');
-for (const u of uyarilar) console.warn(`UYARI ${u}`);
 console.log(`Üretilen seviye: ${seviyeler.length} (${Math.round(performance.now() - bas)} ms)`);
 console.log(`Kademeler: ${seviyeler.map((s) => s.kademe).join(' ')}`);

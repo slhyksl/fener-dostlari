@@ -1,6 +1,7 @@
 // `npm run seviye:dogrula`: depodaki her seviyeyi yeniden kanıtlar. Bir hata bile varsa çıkış kodu 1.
 // Denetimler: şema, tek çözüm, `cozum` eşleşmesi, tahminsiz (T1–T5) çözülebilirlik, kademe ve teknik
-// eşleşmesi, kopya yokluğu (döndürme/aynalama dahil kanonik imza).
+// eşleşmesi, kopya yokluğu (döndürme/aynalama dahil kanonik imza), `verilen` parçalar (çözümün alt kümesi,
+// verilenlerle tek çözüm, oyuncuya en az bir hamle).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { seviyeDenetle } from '../uretec/denetim.ts';
 import { kanonikImza } from '../uretec/uretec.ts';

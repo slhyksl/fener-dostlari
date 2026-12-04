@@ -22,6 +22,18 @@ export function seviyeDenetle(s: Seviye): string[] {
   if (!s.teknikler || typeof s.teknikler !== 'object') h.push('teknikler yok');
   if (typeof s.cozum !== 'string' || s.cozum.length !== s.g * s.y) h.push('cozum uzunluğu g×y değil');
   if (s.mumlar && s.renkli) h.push('mum ve renkli aynı seviyede olamaz');
+  if (s.verilen !== undefined) {
+    if (typeof s.verilen !== 'string' || s.verilen.length !== s.g * s.y) h.push('verilen uzunluğu g×y değil');
+    else if (typeof s.cozum === 'string' && s.cozum.length === s.verilen.length) {
+      for (let i = 0; i < s.verilen.length; i++) {
+        if (s.verilen[i] !== '.' && s.verilen[i] !== s.cozum[i]) {
+          h.push(`verilen çözümün parçası değil (hücre ${i})`);
+          break;
+        }
+      }
+      if (s.verilen === s.cozum) h.push('verilen bütün çözümü kapsıyor, oyuncuya hamle kalmıyor');
+    }
+  }
   if (h.length) return h;
 
   let km;
@@ -32,7 +44,8 @@ export function seviyeDenetle(s: Seviye): string[] {
   }
   const n = cozumSay(km, 2);
   if (n !== 1) {
-    h.push(n === 0 ? 'çözümü yok' : 'birden çok çözümü var');
+    const ek = s.verilen !== undefined ? ' (verilenlerle birlikte)' : '';
+    h.push((n === 0 ? 'çözümü yok' : 'birden çok çözümü var') + ek);
     return h;
   }
   const c = coz(km)!;

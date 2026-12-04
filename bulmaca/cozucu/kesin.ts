@@ -158,11 +158,13 @@ function dalSec(a: Arama): number {
   return -1;
 }
 
-/** Başlangıç durumunu kurar (yasaklar kapalı, verilen açık/kapalılar); çelişkide null. */
+/** Başlangıç durumunu kurar (yasaklar kapalı, seviyenin verilen parçaları açık, `baslangic` açık/kapalıları); çelişkide null. */
 function baslat(km: KisitModeli, baslangic?: Int8Array): Arama | null {
   const a = aramaKur(km);
   for (let k = 0; k < km.kisitlar.length; k++) kEkle(a, k);
   for (let s = 0; s < km.m; s++) if (km.yasak[s]) ata(a, s, KAPALI);
+  // verilen parçalar baştan açık (yasaklıysa ya da birbiriyle çakışıyorsa çözüm yok)
+  for (const s of km.verilen) if (!ata(a, s, ACIK)) return null;
   if (baslangic) {
     for (let s = 0; s < km.m; s++) {
       const v = baslangic[s]!;

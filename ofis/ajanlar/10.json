@@ -6,8 +6,12 @@
   "hayvan": "🐜",
   "durum": "bekliyor",
   "is": "",
-  "guncelleme": "2026-12-04T17:08:13.127Z",
+  "guncelleme": "2026-12-04T17:14:20.484Z",
   "teslimler": [
+    {
+      "zaman": "2026-12-04T17:14:20.484Z",
+      "is": "verilen desteği: model/kısıt/kesin/insan çözücü verilen parçaları baştan açık sayıyor"
+    },
     {
       "zaman": "2026-12-04T17:08:13.127Z",
       "is": "K1 çözücü: model/ışık/kısıt, kesin çözücü (kaba kuvvetle doğrulandı), insan çözücüsü T1–T5 + kademe formülü + sonrakiAdim"

@@ -423,9 +423,10 @@ export function kademeHesapla(enYuksek: number, teknikler: Record<string, number
 
 // ---------------------------------------------------------------- dışa açık
 
-/** Kısıt modelini insan teknikleriyle çözer. `baslangic` verilirse oradan başlar. */
+/** Kısıt modelini insan teknikleriyle çözer. `baslangic` verilirse oradan başlar; seviyenin verilen parçaları her durumda açıktır. */
 export function insanCoz(km: KisitModeli, baslangic?: Int8Array): InsanSonuc {
   const d = baslangic ? baslangic.slice() : new Int8Array(km.m);
+  for (const s of km.verilen) d[s] = ACIK; // verilen parçalar baştan konmuş
   const adimlar: Adim[] = [];
   while (bilinmeyenVar(d)) {
     const a = sonrakiTeknikAdimi(km, d);
@@ -445,7 +446,7 @@ export function insanCoz(km: KisitModeli, baslangic?: Int8Array): InsanSonuc {
 }
 
 /** Seviyeyi (şema kaydı) insan çözücüsüyle çözer. */
-export function seviyeInsanCoz(seviye: Pick<Seviye, 'g' | 'y' | 'tahta' | 'mumlar' | 'renkli'>): InsanSonuc {
+export function seviyeInsanCoz(seviye: Pick<Seviye, 'g' | 'y' | 'tahta' | 'mumlar' | 'renkli' | 'verilen'>): InsanSonuc {
   return insanCoz(kisitModeliKur(seviyeAyristir(seviye)));
 }
 
@@ -461,7 +462,7 @@ export type SonrakiAdimSonucu =
  * Oyuncunun çözümde olmayan parçaları varsa `yanlis` döner. Bütün çözüm parçaları konmuşsa `bitti`.
  */
 export function sonrakiAdim(
-  seviye: Pick<Seviye, 'g' | 'y' | 'tahta' | 'mumlar' | 'renkli' | 'cozum'> | Pick<Seviye, 'g' | 'y' | 'tahta' | 'mumlar' | 'renkli'>,
+  seviye: Pick<Seviye, 'g' | 'y' | 'tahta' | 'mumlar' | 'renkli' | 'verilen' | 'cozum'> | Pick<Seviye, 'g' | 'y' | 'tahta' | 'mumlar' | 'renkli' | 'verilen'>,
   acikSecenekler: readonly { hucre: number; tur: ParcaTuru }[],
 ): SonrakiAdimSonucu {
   const km = kisitModeliKur(seviyeAyristir(seviye));
@@ -472,6 +473,7 @@ export function sonrakiAdim(
     cozum = new Set(coz(km) ?? []);
   }
   const d = new Int8Array(km.m);
+  for (const s of km.verilen) d[s] = ACIK;
   const yanlislar: SecenekRef[] = [];
   for (const p of acikSecenekler) {
     const s = secenekBul(km, p.hucre, p.tur);

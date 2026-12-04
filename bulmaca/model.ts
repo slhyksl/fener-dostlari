@@ -44,6 +44,8 @@ export interface Seviye {
   mumlar?: boolean;
   /** D8: renkli fenerler (fenerA/fenerB) kullanılır. */
   renkli?: boolean;
+  /** Öğretici: başta yerinde duran, kaldırılamayan parçalar (`cozum` biçiminde). Çözücüde baştan açık. */
+  verilen?: string;
 }
 
 /** Ayrıştırılmış tahta. Bütün diziler hücre indeksiyle (satır * g + sütun). */
@@ -64,6 +66,8 @@ export interface Tahta {
   cicekRenk: Int8Array;
   /** Bu seviyede kullanılabilen parça türleri. */
   parcalar: ParcaTuru[];
+  /** Verilen (baştan konmuş, kaldırılamaz) parçalar; yoksa boş. */
+  verilen: { hucre: number; tur: ParcaTuru }[];
 }
 
 const CIT_KARAKTER: Record<string, number> = { '^': YUKARI, '>': SAG, v: ASAGI, '<': SOL };
@@ -74,7 +78,7 @@ export function gecerliKarakter(c: string): boolean {
 }
 
 /** Seviyeyi (ya da yalnızca tahta satırlarını) tahta modeline çevirir. Hatalı girdide istisna atar. */
-export function seviyeAyristir(seviye: Pick<Seviye, 'g' | 'y' | 'tahta' | 'mumlar' | 'renkli'>): Tahta {
+export function seviyeAyristir(seviye: Pick<Seviye, 'g' | 'y' | 'tahta' | 'mumlar' | 'renkli' | 'verilen'>): Tahta {
   const { g, y, tahta } = seviye;
   if (!Number.isInteger(g) || !Number.isInteger(y) || g < 1 || y < 1) throw new Error('geçersiz boyut');
   if (tahta.length !== y) throw new Error(`tahta ${y} satır olmalı, ${tahta.length} var`);
@@ -123,7 +127,16 @@ export function seviyeAyristir(seviye: Pick<Seviye, 'g' | 'y' | 'tahta' | 'mumla
   }
   const parcalar: ParcaTuru[] = seviye.renkli ? ['fenerA', 'fenerB'] : ['fener'];
   if (seviye.mumlar) parcalar.push('mum');
-  return { g, y, n, tur, sayi, citYon, kovukEs, kovukHarf, cicekRenk, parcalar };
+  let verilen: { hucre: number; tur: ParcaTuru }[] = [];
+  if (seviye.verilen !== undefined) {
+    if (typeof seviye.verilen !== 'string' || seviye.verilen.length !== n) throw new Error('verilen uzunluğu g×y olmalı');
+    verilen = cozumuAyristir(seviye.verilen);
+    for (const v of verilen) {
+      if (tur[v.hucre] !== BOS) throw new Error(`verilen parça boş çimende değil (${v.hucre})`);
+      if (!parcalar.includes(v.tur)) throw new Error(`verilen parça türü bu seviyede yok (${v.tur})`);
+    }
+  }
+  return { g, y, n, tur, sayi, citYon, kovukEs, kovukHarf, cicekRenk, parcalar, verilen };
 }
 
 /** Hücreye parça konabilir mi? (yalnızca boş çimen) */

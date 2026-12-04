@@ -18,6 +18,11 @@ export interface UretecKurallari {
   engelOrani?: [number, number];
   /** Tek çözümü bozmayan sayıların silinme olasılığı aralığı (varsayılan [0.6, 1]). Düşük = daha çok ipucu, daha kolay. */
   silmeOrani?: [number, number];
+  /**
+   * Öğretici kipi (SEMA `verilen`): tahta sayısız kalır (kütük kapalı); tek çözüm, çözüm parçalarının
+   * bir kısmı baştan konarak (`verilen`) sağlanır. Oyuncuya kalan hamle sayısı bu aralıkta olur.
+   */
+  ogretici?: { kalanHamle: [number, number] };
 }
 
 export interface UretecAyari {
@@ -116,8 +121,42 @@ function satirlar(g: number, y: number, h: string[]): string[] {
   return r;
 }
 
-function modelKur(g: number, y: number, h: string[]): KisitModeli {
-  return kisitModeliKur(seviyeAyristir({ g, y, tahta: satirlar(g, y, h) }));
+function modelKur(g: number, y: number, h: string[], verilen?: string): KisitModeli {
+  return kisitModeliKur(seviyeAyristir({ g, y, tahta: satirlar(g, y, h), verilen }));
+}
+
+/**
+ * Öğretici kipi: dizilimin parçalarından en az sayıda olanı `verilen` yaparak tek çözüm kurar
+ * (rastgele sırayla ekle, sonra gereksizleri çıkar), ardından kalan hamle hedef aralığa inene kadar
+ * birkaç parça daha verir. Kalan hamle alt sınırın altındaysa null.
+ */
+function verilenSec(rng: Rastgele, km: KisitModeli, dizilim: Int8Array, kalanHamle: [number, number]): number[] | null {
+  const parcalar = rng.karistir(Array.from({ length: km.m }, (_, i) => i).filter((s) => dizilim[s] === ACIK));
+  const b = new Int8Array(km.m);
+  const tek = (): boolean => cozumSay(km, 2, b) === 1;
+  const verilen: number[] = [];
+  for (const s of parcalar) {
+    if (tek()) break;
+    b[s] = ACIK;
+    verilen.push(s);
+  }
+  if (!tek()) return null;
+  // gereksiz verilenleri çıkar (en az sayıda)
+  for (const s of [...verilen]) {
+    b[s] = 0;
+    if (tek()) verilen.splice(verilen.indexOf(s), 1);
+    else b[s] = ACIK;
+  }
+  const hedef = rng.aralik(kalanHamle[0], kalanHamle[1]);
+  for (const s of parcalar) {
+    if (parcalar.length - verilen.length <= hedef) break;
+    if (b[s] === ACIK) continue;
+    b[s] = ACIK;
+    verilen.push(s);
+  }
+  const kalan = parcalar.length - verilen.length;
+  if (kalan < kalanHamle[0] || kalan > kalanHamle[1]) return null;
+  return verilen;
 }
 
 /** Tek bir alt tohumla üretim denemesi; geçersizse null. */
@@ -132,7 +171,12 @@ function birDeneme(tohum: number, ayar: UretecAyari): Omit<Seviye, 'id' | 'tohum
   const dizilim = dizilimKur(rng, km0);
   if (!dizilim) return null;
 
-  if (kurallar.kutuk ?? true) {
+  let verilenDizi: string | undefined;
+  if (kurallar.ogretici) {
+    const v = verilenSec(rng, km0, dizilim, kurallar.ogretici.kalanHamle);
+    if (!v) return null;
+    verilenDizi = cozumuDiziyeCevir(km0, v);
+  } else if (kurallar.kutuk ?? true) {
     // bütün engellere (en az bir boş komşusu olanlara) sayı yaz
     const sayililar: number[] = [];
     for (let i = 0; i < g * y; i++) {
@@ -157,7 +201,7 @@ function birDeneme(tohum: number, ayar: UretecAyari): Omit<Seviye, 'id' | 'tohum
     }
   } else if (cozumSay(km0, 2) !== 1) return null;
 
-  const km = modelKur(g, y, h);
+  const km = modelKur(g, y, h, verilenDizi);
   const insan = insanCoz(km);
   if (!insan.cozuldu) return null;
   if (insan.kademe < ayar.hedefKademe[0] || insan.kademe > ayar.hedefKademe[1]) return null;
@@ -170,6 +214,7 @@ function birDeneme(tohum: number, ayar: UretecAyari): Omit<Seviye, 'id' | 'tohum
     kademe: insan.kademe,
     teknikler: insan.teknikler,
     cozum: cozumuDiziyeCevir(km, cozum),
+    ...(verilenDizi !== undefined ? { verilen: verilenDizi } : {}),
   };
 }
 

@@ -40,6 +40,8 @@ export interface KisitModeli {
   yasakBaykus: Int32Array;
   /** Hücredeki seçenekler. */
   hucreSecenek: Int32Array[];
+  /** Verilen (baştan açık, kaldırılamaz) seçenekler. */
+  verilen: Int32Array;
 }
 
 /** İki parça türü aynı çakışma grubunda mı? Renksiz parça herkesle; renkli yalnızca kendi rengiyle. */
@@ -133,6 +135,13 @@ export function kisitModeliKur(t: Tahta): KisitModeli {
     yasak,
     yasakBaykus,
     hucreSecenek: hucreSecenekL.map((l) => Int32Array.from(l)),
+    verilen: Int32Array.from(
+      t.verilen.map((v) => {
+        const s = hucreSecenekL[v.hucre]!.find((x) => secTur[x] === v.tur);
+        if (s === undefined) throw new Error(`verilen parça için seçenek yok (${v.hucre})`);
+        return s;
+      }),
+    ),
   };
 }
 
